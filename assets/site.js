@@ -50,6 +50,23 @@
     });
   });
 
+  // Language choice: remember it (the root page uses it instead of the browser language)
+  // and close the language menu on outside click or Escape.
+  document.addEventListener('click', function (e) {
+    var pick = e.target.closest && e.target.closest('a[data-set-lang]');
+    if (pick) { try { localStorage.setItem('maki-lang', pick.getAttribute('data-set-lang')); } catch (err) {} }
+    document.querySelectorAll('details.lang-menu[open]').forEach(function (d) {
+      if (!d.contains(e.target)) d.removeAttribute('open');
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('details.lang-menu[open]').forEach(function (d) {
+      d.removeAttribute('open');
+      d.querySelector('summary').focus();
+    });
+  });
+
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
