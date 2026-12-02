@@ -9,7 +9,7 @@ create table if not exists public.maki_newsletter (
   source text,
   created_at timestamptz not null default now(),
   constraint maki_newsletter_email_format check (char_length(email) <= 254 and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]{2,}$'),
-  constraint maki_newsletter_lang check (lang in ('ko', 'en')),
+  constraint maki_newsletter_lang check (lang in ('ko', 'en', 'ja', 'zh-hans', 'fr', 'es', 'ms', 'hi', 'vi', 'de', 'it', 'pt-br')),
   constraint maki_newsletter_consent check (consent = true),
   constraint maki_newsletter_source_len check (source is null or char_length(source) <= 120)
 );
@@ -27,3 +27,8 @@ create policy "anon can sign up"
   for insert
   to anon
   with check (consent = true);
+
+-- 2026-12-02: the site now has 12 language pages. To update an existing table:
+-- alter table public.maki_newsletter drop constraint maki_newsletter_lang;
+-- alter table public.maki_newsletter add constraint maki_newsletter_lang
+--   check (lang in ('ko', 'en', 'ja', 'zh-hans', 'fr', 'es', 'ms', 'hi', 'vi', 'de', 'it', 'pt-br'));
