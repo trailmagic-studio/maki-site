@@ -150,7 +150,7 @@ def page(L):
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=2">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=2">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="/assets/site.css?v=3">
+  <link rel="stylesheet" href="/assets/site.css?v=4">
   <script type="application/ld+json">
   {ld_json}
   </script>
@@ -300,13 +300,13 @@ def page(L):
   </footer>
 
   <script src="/assets/config.js"></script>
-  <script src="/assets/site.js?v=3" defer></script>
+  <script src="/assets/site.js?v=4" defer></script>
 </body>
 </html>
 """
 
 
-RETIRED = ["ms"]
+RETIRED = []  # codes whose old pages should redirect to /en/
 RETIRED_PAGE = """<!doctype html>
 <html lang="en">
 <head>

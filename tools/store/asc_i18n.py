@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""App Store Connect copy for the 11 app languages that had no store localization (Dutch had only an accidental English copy).
+"""App Store Connect copy for the 11 app languages that had no store localization (Dutch had only an accidental English copy), plus Malay (store and website only).
 Source: the en-US 1.0.5 listing in App Store Connect (2026-12-02). Effect and tab names stay in English, as in the app.
 """
 import json, os
@@ -326,6 +326,71 @@ maki gratis diunduh. maki Pro adalah pembelian sekali.
 
 Situs web: {site}
 Kontak: admin@trailmagic.co.kr""")
+
+# Malay: a store and website language only (the app UI has no Malay yet).
+L["ms"] = dict(asc="말레이어", path="/ms/",
+subtitle="Jadual, aliran set & mikser",
+promo="Pemasa set DJ, jadual, FX dan rakaman dalam satu aplikasi.",
+keywords="set,line-up,kira detik,kesan,efek,rakaman,booth,bpm,echo,reverb,delay,kelab,persembahan",
+whats_new="""FX baharu gaya mikser
+• 18 kesan dalam lima tab: DELAY, REVERB, MOD, FILTER dan GLITCH.
+• Kesan baharu: Shift Echo, Multi Tap, Space dan Chorus.
+• Delay dengan lima karakter (Tape, BBD, Hi-Fi, Clean dan Ghost); reverb dan echo kedengaran lebih penuh dan lembut.
+• Pilih kesan dan rentak, kemudian mainkan dengan LEVEL/DEPTH, TAP dan pad ON yang besar.
+• Pad rentak yang ditekan dan ditahan untuk fill pantas, serta kesan kedua secara bersiri jika perlu.
+• Kad kesan menerangkan setiap bunyi, dan lawatan ringkas membimbing anda pada kali pertama.
+
+Tetapan mikser lebih mudah
+• Panduan bergambar untuk menyambungkan Xone:96, dan semakan pantas setiap kali disambungkan.
+• Semakan ringkas sebelum setiap rakaman, dengan petunjuk apabila isyarat master tidak masuk.
+• Penambahbaikan MUTE ALL dan sambungan.
+
+Jadual
+• Mulakan jadual yang disimpan dari sekarang, atau kekalkan masa yang dijadualkan.
+• Susun atur lebih besar dengan jadual pada peranti yang dibuka lipatannya.""",
+description="""Urus masa dan struktur set DJ anda dengan maki, kemudian sambungkan mikser untuk menggunakan FX dan rakaman dalam aplikasi yang sama. Lihat baki masa, jadual dan aliran set dalam satu skrin, dan sambungkan mikser melalui USB untuk menambah kesan dan merakam output master. Boleh digunakan pada iPhone, iPad dan iPhone Duo.
+
+Pemasa set
+• Lihat baki masa set dan segmen semasa pada gelang besar dengan kiraan detik.
+• Tetapkan tempoh set dengan satu ketikan: pratetap 60, 90, 120 dan 240 minit.
+• Lihat cuaca serta waktu matahari terbit dan terbenam di lokasi anda pada skrin pemasa.
+
+Jadual
+• Urus semua DJ dan slot masa barisan dalam satu garis masa.
+• Mulakan mod langsung dan seluruh barisan disusun semula mengikut masa anda mengetik.
+• DJ seterusnya dan masa pertukaran sentiasa dipaparkan, dan anda boleh memilih untuk bermula secara automatik pada masa yang dijadualkan.
+• Jadual tersedia pada iPad dan iPhone Duo yang dibuka lipatannya.
+
+Aliran set
+• Bahagikan gelang kepada intro, membina, puncak dan penutup, kemudian seret untuk melaras.
+• Bermula dengan format terbuka 4 segmen, dan gunakan cadangan mengikut genre bila-bila masa anda mahu.
+
+FX
+• 18 kesan dalam lima tab: DELAY, REVERB, MOD, FILTER dan GLITCH.
+• DELAY: Delay dengan mod Tape, BBD, Hi-Fi, Clean dan Ghost, serta Echo, Dub Echo, Shift Echo, Multi Tap dan Digi Echo.
+• REVERB: Reverb dengan sembilan ruang, dari Room dan Plate hingga Shimmer dan Spring, serta Space untuk suasana panjang yang mengikut rentak.
+• MOD: Chorus, Flanger dan Phaser. FILTER: Filter, Drive, Crush dan Comp. GLITCH: Roll, Grain dan FX-ONE.
+• Mainkan seperti bahagian kesan pada mikser: kesan, rentak, tahap, TAP dan ON/OFF.
+• Pilih dari 1/4 hingga 4 rentak, dan gunakan X-PAD supaya kesan hanya aktif selagi ditekan.
+• Laraskan nilai seperti feedback dan mix, kemudian tambah kesan kedua secara bersiri.
+• Setiap kesan mempunyai kad yang menerangkan bunyinya dan bila hendak menggunakannya, dan panduan langkah demi langkah membantu anda pada kali pertama.
+
+Rakaman
+• Rakam output master mikser, lengkap dengan FX, sebagai fail WAV 48 kHz/24-bit.
+• Pantau rakaman dengan bentuk gelombang langsung 30 saat terakhir, gambaran keseluruhan set dan meter tahap input.
+• Tambah penanda semasa merakam dan kunci skrin.
+
+Sambungan mikser
+• maki mengenal pasti mikser anda sebaik sahaja disambungkan melalui USB.
+• Pada kali pertama, panduan bergambar langkah demi langkah membimbing tetapan; selepas itu, semak semuanya dalam satu skrin.
+• Mikser yang disambungkan dan laluan isyarat dipaparkan di bahagian atas setiap skrin.
+
+Mikser yang disokong
+FX dan rakaman berfungsi dengan Allen & Heath Xone:96 yang disambungkan melalui USB. Sokongan untuk mikser lain sedang dirancang.
+maki percuma untuk dimuat turun. maki Pro ialah pembelian sekali.
+
+Laman web: {site}
+Hubungi: admin@trailmagic.co.kr""")
 
 L["vi"] = dict(asc="베트남어", path="/vi/",
 subtitle="Lịch diễn, dòng chảy & mixer",

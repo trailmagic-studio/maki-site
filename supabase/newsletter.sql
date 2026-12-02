@@ -9,7 +9,7 @@ create table if not exists public.maki_newsletter (
   source text,
   created_at timestamptz not null default now(),
   constraint maki_newsletter_email_format check (char_length(email) <= 254 and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]{2,}$'),
-  constraint maki_newsletter_lang check (lang in ('ko', 'en', 'ja', 'zh-hans', 'zh-hant', 'fr', 'es', 'de', 'it', 'pt-br', 'nl', 'id', 'vi', 'th', 'hi', 'ar')),
+  constraint maki_newsletter_lang check (lang in ('ko', 'en', 'ja', 'zh-hans', 'zh-hant', 'fr', 'es', 'de', 'it', 'pt-br', 'nl', 'id', 'ms', 'vi', 'th', 'hi', 'ar')),
   constraint maki_newsletter_consent check (consent = true),
   constraint maki_newsletter_source_len check (source is null or char_length(source) <= 120)
 );
@@ -28,7 +28,7 @@ create policy "anon can sign up"
   to anon
   with check (consent = true);
 
--- 2026-12-02: the site has a page for each of the app's 16 languages. To update an existing table:
+-- 2026-12-02: the site has a page for each of the app's 16 languages plus Malay (ms). To update an existing table:
 -- alter table public.maki_newsletter drop constraint maki_newsletter_lang;
 -- alter table public.maki_newsletter add constraint maki_newsletter_lang
---   check (lang in ('ko', 'en', 'ja', 'zh-hans', 'zh-hant', 'fr', 'es', 'de', 'it', 'pt-br', 'nl', 'id', 'vi', 'th', 'hi', 'ar'));
+--   check (lang in ('ko', 'en', 'ja', 'zh-hans', 'zh-hant', 'fr', 'es', 'de', 'it', 'pt-br', 'nl', 'id', 'ms', 'vi', 'th', 'hi', 'ar'));
