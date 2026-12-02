@@ -6,7 +6,7 @@
   <script>
   (function () {
     try {
-      var P = {"ko": "/", "en": "/en/", "ja": "/ja/", "zh-hans": "/zh-hans/", "fr": "/fr/", "es": "/es/", "ms": "/ms/", "hi": "/hi/", "vi": "/vi/", "de": "/de/", "it": "/it/", "pt-br": "/pt-br/"};
+      var P = {"ko": "/", "en": "/en/", "ja": "/ja/", "zh-hans": "/zh-hans/", "zh-hant": "/zh-hant/", "fr": "/fr/", "es": "/es/", "de": "/de/", "it": "/it/", "pt-br": "/pt-br/", "nl": "/nl/", "id": "/id/", "vi": "/vi/", "th": "/th/", "hi": "/hi/", "ar": "/ar/"};
       if (/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) return;
       var ref = document.referrer || '';
       if (ref.indexOf(location.origin + '/') === 0) return;
@@ -17,7 +17,8 @@
         var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
         for (var i = 0; i < list.length; i++) {
           var l = String(list[i]).toLowerCase();
-          if (l.indexOf('zh') === 0) { pick = 'zh-hans'; break; }
+          if (l.indexOf('zh') === 0) { pick = /hant|-tw|-hk|-mo/.test(l) ? 'zh-hant' : 'zh-hans'; break; }
+          if (l.indexOf('in') === 0 && (l.length === 2 || l.charAt(2) === '-')) { pick = 'id'; break; }
           if (l.indexOf('pt') === 0) { pick = 'pt-br'; break; }
           if (P[l.split('-')[0]]) { pick = l.split('-')[0]; break; }
         }
@@ -33,14 +34,18 @@
   <link rel="alternate" hreflang="en" href="https://maki-site.onrender.com/en/">
   <link rel="alternate" hreflang="ja" href="https://maki-site.onrender.com/ja/">
   <link rel="alternate" hreflang="zh-Hans" href="https://maki-site.onrender.com/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://maki-site.onrender.com/zh-hant/">
   <link rel="alternate" hreflang="fr" href="https://maki-site.onrender.com/fr/">
   <link rel="alternate" hreflang="es" href="https://maki-site.onrender.com/es/">
-  <link rel="alternate" hreflang="ms" href="https://maki-site.onrender.com/ms/">
-  <link rel="alternate" hreflang="hi" href="https://maki-site.onrender.com/hi/">
-  <link rel="alternate" hreflang="vi" href="https://maki-site.onrender.com/vi/">
   <link rel="alternate" hreflang="de" href="https://maki-site.onrender.com/de/">
   <link rel="alternate" hreflang="it" href="https://maki-site.onrender.com/it/">
   <link rel="alternate" hreflang="pt-BR" href="https://maki-site.onrender.com/pt-br/">
+  <link rel="alternate" hreflang="nl" href="https://maki-site.onrender.com/nl/">
+  <link rel="alternate" hreflang="id" href="https://maki-site.onrender.com/id/">
+  <link rel="alternate" hreflang="vi" href="https://maki-site.onrender.com/vi/">
+  <link rel="alternate" hreflang="th" href="https://maki-site.onrender.com/th/">
+  <link rel="alternate" hreflang="hi" href="https://maki-site.onrender.com/hi/">
+  <link rel="alternate" hreflang="ar" href="https://maki-site.onrender.com/ar/">
   <link rel="alternate" hreflang="x-default" href="https://maki-site.onrender.com/en/">
   <meta name="theme-color" content="#080808">
   <meta name="apple-itunes-app" content="app-id=6826535242">
@@ -50,14 +55,18 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:locale:alternate" content="es_ES">
-  <meta property="og:locale:alternate" content="ms_MY">
-  <meta property="og:locale:alternate" content="hi_IN">
-  <meta property="og:locale:alternate" content="vi_VN">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="ar_AR">
   <meta property="og:url" content="https://maki-site.onrender.com/">
   <meta property="og:title" content="maki — DJ 세트 타이머 · FX · 녹음">
   <meta property="og:description" content="타임테이블 · 세트 구성 · 믹서 연결까지 한 앱에서. iPhone · iPad용 무료 앱.">
@@ -113,14 +122,18 @@
           <li><a href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a></li>
           <li><a href="/ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>
           <li><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-hans">简体中文</a></li>
+          <li><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh-hant">繁體中文</a></li>
           <li><a href="/fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li>
           <li><a href="/es/" hreflang="es" lang="es" data-set-lang="es">Español</a></li>
-          <li><a href="/ms/" hreflang="ms" lang="ms" data-set-lang="ms">Bahasa Melayu</a></li>
-          <li><a href="/hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a></li>
-          <li><a href="/vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a></li>
           <li><a href="/de/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li>
           <li><a href="/it/" hreflang="it" lang="it" data-set-lang="it">Italiano</a></li>
           <li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt-br">Português (Brasil)</a></li>
+          <li><a href="/nl/" hreflang="nl" lang="nl" data-set-lang="nl">Nederlands</a></li>
+          <li><a href="/id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li>
+          <li><a href="/vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a></li>
+          <li><a href="/th/" hreflang="th" lang="th" data-set-lang="th">ไทย</a></li>
+          <li><a href="/hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a></li>
+          <li><a href="/ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a></li>
           </ul>
         </details>
         <a class="get" href="https://apps.apple.com/app/id6826535242" rel="noopener">받기</a>
@@ -217,13 +230,13 @@
             <h3>익숙한 믹서 방식으로 <em>FX</em></h3>
             <p>믹서의 SEND로 보낸 소리에 이펙트를 걸어 RETURN으로 돌려보내요. 조작 순서는 믹서 이펙터와 같아요.</p>
             <ul>
-              <li>Delay, Echo, Dub Echo, Reverb, Filter 등 12가지 이펙트</li>
+              <li>Delay, Echo, Reverb, Chorus, Filter 등 18가지 이펙트</li>
               <li>이펙트 선택 → 박자 → 레벨 → TAP → ON</li>
               <li>X-PAD로 누르는 동안만 걸고, 두 번째 이펙트를 직렬로 추가</li>
               <li>이펙트를 처음 고르면 사용법을 안내</li>
             </ul>
           </div>
-          <div class="media"><div class="tablet"><img src="/assets/img/ko-ipad-fx.webp" width="1700" height="1116" alt="iPad FX 화면: 이펙트 12종, 박자, LEVEL, TAP, ON 패드" loading="lazy"></div></div>
+          <div class="media"><div class="tablet"><img src="/assets/img/ko-ipad-fx.webp" width="1700" height="1116" alt="iPad FX 화면: 이펙트 선택, 박자, LEVEL, TAP, ON 패드" loading="lazy"></div></div>
         </div>
 
         <div class="feature reveal">
@@ -344,14 +357,18 @@
         <a href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a>
         <a href="/ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a>
         <a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-hans">简体中文</a>
+        <a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh-hant">繁體中文</a>
         <a href="/fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a>
         <a href="/es/" hreflang="es" lang="es" data-set-lang="es">Español</a>
-        <a href="/ms/" hreflang="ms" lang="ms" data-set-lang="ms">Bahasa Melayu</a>
-        <a href="/hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a>
-        <a href="/vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a>
         <a href="/de/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a>
         <a href="/it/" hreflang="it" lang="it" data-set-lang="it">Italiano</a>
         <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt-br">Português (Brasil)</a>
+        <a href="/nl/" hreflang="nl" lang="nl" data-set-lang="nl">Nederlands</a>
+        <a href="/id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a>
+        <a href="/vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a>
+        <a href="/th/" hreflang="th" lang="th" data-set-lang="th">ไทย</a>
+        <a href="/hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a>
+        <a href="/ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a>
       </nav>
       <p class="legal">© 2026 Trail Magic · 이민규. Allen &amp; Heath와 Xone은 각 소유자의 상표이며, maki는 Allen &amp; Heath와 제휴 관계가 없습니다. App Store는 Apple Inc.의 서비스 표장입니다.</p>
     </div>
