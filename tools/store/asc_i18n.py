@@ -328,10 +328,11 @@ Situs web: {site}
 Kontak: admin@trailmagic.co.kr""")
 
 # Malay: a store and website language only (the app UI has no Malay yet).
+# Follows the newer en-US copy (2026-12-02 evening) whose section heads are the promo film lines.
 L["ms"] = dict(asc="말레이어", path="/ms/",
-subtitle="Jadual, aliran set & mikser",
-promo="Pemasa set DJ, jadual, FX dan rakaman dalam satu aplikasi.",
-keywords="set,line-up,kira detik,kesan,efek,rakaman,booth,bpm,echo,reverb,delay,kelab,persembahan",
+subtitle="Navigator set langsung anda",
+promo="Tak perlu bawa pemasa, perakam atau unit kesan. Baki masa, aliran set, FX dan rakaman master dalam satu aplikasi di telefon anda. maki, navigator set langsung anda.",
+keywords="set,kira detik,bpm,latihan,persembahan,senarai lagu,mixing,kesan,rakaman,booth,kelab,echo,reverb",
 whats_new="""FX baharu gaya mikser
 • 18 kesan dalam lima tab: DELAY, REVERB, MOD, FILTER dan GLITCH.
 • Kesan baharu: Shift Echo, Multi Tap, Space dan Chorus.
@@ -348,45 +349,50 @@ Tetapan mikser lebih mudah
 Jadual
 • Mulakan jadual yang disimpan dari sekarang, atau kekalkan masa yang dijadualkan.
 • Susun atur lebih besar dengan jadual pada peranti yang dibuka lipatannya.""",
-description="""Urus masa dan struktur set DJ anda dengan maki, kemudian sambungkan mikser untuk menggunakan FX dan rakaman dalam aplikasi yang sama. Lihat baki masa, jadual dan aliran set dalam satu skrin, dan sambungkan mikser melalui USB untuk menambah kesan dan merakam output master. Boleh digunakan pada iPhone, iPad dan iPhone Duo.
+description="""Tinggalkan pemasa, perakam dan unit kesan di rumah. maki memaparkan baki masa, aliran set dan jadual dalam satu skrin, dan apabila anda menyambungkan mikser melalui USB, maki turut mengendalikan FX dan rakaman master, semuanya dari telefon anda. Navigator set langsung anda untuk iPhone, iPad dan iPhone Duo.
 
-Pemasa set
-• Lihat baki masa set dan segmen semasa pada gelang besar dengan kiraan detik.
+Baki masa, sekali pandang.
+• Lihat baki masa set dan peringkat semasa pada gelang besar dengan kiraan detik.
 • Tetapkan tempoh set dengan satu ketikan: pratetap 60, 90, 120 dan 240 minit.
-• Lihat cuaca serta waktu matahari terbit dan terbenam di lokasi anda pada skrin pemasa.
+• Lihat cuaca tempatan serta waktu matahari terbit dan terbenam pada skrin pemasa.
 
-Jadual
-• Urus semua DJ dan slot masa barisan dalam satu garis masa.
-• Mulakan mod langsung dan seluruh barisan disusun semula mengikut masa anda mengetik.
-• DJ seterusnya dan masa pertukaran sentiasa dipaparkan, dan anda boleh memilih untuk bermula secara automatik pada masa yang dijadualkan.
-• Jadual tersedia pada iPad dan iPhone Duo yang dibuka lipatannya.
+Rancang set anda, segmen demi segmen.
+• Bahagikan gelang kepada peringkat intro, membina, puncak dan penutup, kemudian seret untuk melaras.
+• Bermula dengan format terbuka 4 peringkat, dan gunakan cadangan mengikut genre bila-bila masa anda mahu.
 
-Aliran set
-• Bahagikan gelang kepada intro, membina, puncak dan penutup, kemudian seret untuk melaras.
-• Bermula dengan format terbuka 4 segmen, dan gunakan cadangan mengikut genre bila-bila masa anda mahu.
-
-FX
+FX, tanpa unit kesan.
 • 18 kesan dalam lima tab: DELAY, REVERB, MOD, FILTER dan GLITCH.
 • DELAY: Delay dengan mod Tape, BBD, Hi-Fi, Clean dan Ghost, serta Echo, Dub Echo, Shift Echo, Multi Tap dan Digi Echo.
 • REVERB: Reverb dengan sembilan ruang, dari Room dan Plate hingga Shimmer dan Spring, serta Space untuk suasana panjang yang mengikut rentak.
 • MOD: Chorus, Flanger dan Phaser. FILTER: Filter, Drive, Crush dan Comp. GLITCH: Roll, Grain dan FX-ONE.
-• Mainkan seperti bahagian kesan pada mikser: kesan, rentak, tahap, TAP dan ON/OFF.
-• Pilih dari 1/4 hingga 4 rentak, dan gunakan X-PAD supaya kesan hanya aktif selagi ditekan.
-• Laraskan nilai seperti feedback dan mix, kemudian tambah kesan kedua secara bersiri.
+• Mainkan seperti bahagian kesan pada mikser: pilih kesan, rentak, tahap, TAP dan ON/OFF.
+• Pilih dari 1/4 hingga 4 rentak, dan gunakan X-PAD supaya kesan hanya aktif selagi anda menekannya.
+• Laraskan nilai seperti feedback dan mix, dan tambah kesan kedua secara bersiri.
 • Setiap kesan mempunyai kad yang menerangkan bunyinya dan bila hendak menggunakannya, dan panduan langkah demi langkah membantu anda pada kali pertama.
 
-Rakaman
+Rakaman, tanpa perakam.
 • Rakam output master mikser, lengkap dengan FX, sebagai fail WAV 48 kHz/24-bit.
-• Pantau rakaman dengan bentuk gelombang langsung 30 saat terakhir, gambaran keseluruhan set dan meter tahap input.
+• Pantau rakaman dengan bentuk gelombang langsung 30 saat, gambaran keseluruhan set dan meter tahap input.
 • Tambah penanda semasa merakam dan kunci skrin.
+
+Cukup besar untuk dibaca di booth.
+• Pada iPad dan iPhone Duo yang dibuka lipatannya, maki beralih kepada susun atur lebih besar bersama jadual.
+• Apabila dilipat, iPhone Duo masih memaparkan pemasa pada skrin penutupnya.
+• Skrin kekal menyala semasa maki aktif.
+
+Masa set mengikut jadual.
+• Urus DJ dan slot masa barisan dalam satu garis masa.
+• Ketik Start live untuk menyusun semula masa seluruh barisan bermula dari saat anda mengetik.
+• DJ seterusnya dan masa pertukaran sentiasa dipaparkan, dan anda boleh memilih untuk bermula secara automatik pada masa yang dijadualkan.
+• Jadual tersedia pada iPad dan iPhone Duo yang dibuka lipatannya.
 
 Sambungan mikser
 • maki mengenal pasti mikser anda sebaik sahaja disambungkan melalui USB.
 • Pada kali pertama, panduan bergambar langkah demi langkah membimbing tetapan; selepas itu, semak semuanya dalam satu skrin.
-• Mikser yang disambungkan dan laluan isyarat dipaparkan di bahagian atas setiap skrin.
+• Lihat mikser yang disambungkan dan laluan isyarat di bahagian atas setiap skrin.
 
 Mikser yang disokong
-FX dan rakaman berfungsi dengan Allen & Heath Xone:96 yang disambungkan melalui USB. Sokongan untuk mikser lain sedang dirancang.
+FX dan rakaman berfungsi dengan Allen & Heath Xone:96 yang disambungkan melalui USB. Sokongan untuk lebih banyak mikser sedang dirancang.
 maki percuma untuk dimuat turun. maki Pro ialah pembelian sekali.
 
 Laman web: {site}
