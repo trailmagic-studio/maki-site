@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """App Store Connect copy for the 11 app languages that had no store localization (Dutch had only an accidental English copy), plus Malay (store and website only).
-Source: the en-US 1.0.5 listing in App Store Connect (2026-12-02). Effect and tab names stay in English, as in the app.
+Source: the en-US 1.0.5 listing in App Store Connect, rebuilt on 2026-12-02 evening around the promo film lines (section heads match the homepage). Effect and tab names stay in English, as in the app.
 """
 import json, os
 
@@ -8,8 +8,8 @@ SITE = "https://maki-site.onrender.com"
 L = {}
 
 L["nl-NL"] = dict(asc="네덜란드어", path="/nl/",
-subtitle="Timetable, setopbouw & mixer",
-promo="DJ-settimer, timetable, FX en opname in één app.",
+subtitle="Je navigator voor live sets",
+promo="Geen timer, recorder of effectunit mee te sjouwen. Resterende tijd, setopbouw, FX en masteropname in één app op je telefoon. maki, je navigator voor live sets.",
 keywords="set,timetable,line-up,aftellen,effecten,mixer,opname,booth,opbouw,bpm,echo,reverb,dj-set",
 whats_new="""Nieuwe FX zoals op een mixer
 • 18 effecten op vijf tabbladen: DELAY, REVERB, MOD, FILTER en GLITCH.
@@ -27,24 +27,18 @@ Makkelijker de mixer instellen
 Timetable
 • Start een opgeslagen timetable vanaf nu, of houd de geplande tijden aan.
 • Groter scherm met de timetable op opengevouwen toestellen.""",
-description="""Beheer de tijd en opbouw van je DJ-set met maki, en sluit je mixer aan voor FX en opnemen in dezelfde app. Zie de resterende tijd, de timetable en je setopbouw op één scherm, en sluit een mixer aan via USB om effecten toe te voegen en de masteruitgang op te nemen. Voor iPhone, iPad en iPhone Duo.
+description="""Laat de timer, de recorder en de effectunit thuis. maki zet je resterende tijd, setopbouw en timetable op één scherm, en als je je mixer via USB aansluit, regelt het ook FX en masteropname, allemaal vanaf je telefoon. Je navigator voor live sets op iPhone, iPad en iPhone Duo.
 
-Settimer
+Resterende tijd, in één oogopslag.
 • Zie de resterende tijd van je set en van het huidige deel op een grote ring met aftelling.
 • Stel de lengte van je set in met één tik: presets van 60, 90, 120 en 240 minuten.
 • Zie het weer en de tijden van zonsopkomst en zonsondergang op het timerscherm.
 
-Timetable
-• Beheer alle DJ's en tijdsloten van de line-up op één tijdlijn.
-• Start de livemodus en de hele line-up schuift mee naar het moment waarop je tikt.
-• De volgende DJ en het wisselmoment staan altijd in beeld, en je kunt automatisch laten starten op de geplande tijd.
-• De timetable is beschikbaar op iPad en op een opengevouwen iPhone Duo.
-
-Setopbouw
+Plan je set, deel voor deel.
 • Verdeel de ring in intro, opbouw, piek en afsluiting, en sleep om de delen aan te passen.
 • Begin met een open indeling van 4 delen en pas een genresuggestie toe wanneer je wilt.
 
-FX
+FX, zonder effectunit.
 • 18 effecten op vijf tabbladen: DELAY, REVERB, MOD, FILTER en GLITCH.
 • DELAY: Delay met de modi Tape, BBD, Hi-Fi, Clean en Ghost, plus Echo, Dub Echo, Shift Echo, Multi Tap en Digi Echo.
 • REVERB: Reverb met negen ruimtes, van Room en Plate tot Shimmer en Spring, plus Space voor lange sferen die de beat volgen.
@@ -54,10 +48,21 @@ FX
 • Stel waarden zoals feedback en mix fijn af, en voeg een tweede effect in serie toe.
 • Bij elk effect legt een kaart uit hoe het klinkt en wanneer je het gebruikt, en de eerste keer leidt een stappenplan je rond.
 
-Opnemen
+Opnemen, zonder recorder.
 • Neem de masteruitgang van je mixer op, inclusief FX, als WAV-bestand van 48 kHz/24-bit.
 • Volg de opname met een live golfvorm van de laatste 30 seconden, een overzicht van de hele set en een ingangsniveaumeter.
 • Plaats markeringen tijdens het opnemen en vergrendel het scherm.
+
+Groot genoeg om in de booth te lezen.
+• Op iPad en een opengevouwen iPhone Duo schakelt maki over op grotere indelingen met de timetable.
+• Dichtgevouwen toont iPhone Duo de timer nog steeds op het buitenscherm.
+• Het scherm blijft aan zolang maki actief is.
+
+Settijden volgen de timetable.
+• Beheer alle DJ's en tijdsloten van de line-up op één tijdlijn.
+• Start de livemodus en de hele line-up schuift mee naar het moment waarop je tikt.
+• De volgende DJ en het wisselmoment staan altijd in beeld, en je kunt automatisch laten starten op de geplande tijd.
+• De timetable is beschikbaar op iPad en op een opengevouwen iPhone Duo.
 
 Mixerverbinding
 • maki herkent je mixer zodra je hem via USB aansluit.
@@ -72,8 +77,8 @@ Website: {site}
 Contact: admin@trailmagic.co.kr""")
 
 L["de-DE"] = dict(asc="독일어", path="/de/",
-subtitle="Timetable, Ablauf & Mischpult",
-promo="DJ-Set-Timer, Timetable, FX und Aufnahme in einer App.",
+subtitle="Dein Navigator für Live-Sets",
+promo="Kein Timer, Recorder oder Effektgerät im Gepäck. Restzeit, Set-Ablauf, FX und Master-Aufnahme in einer App auf deinem Handy. maki, dein Navigator für Live-Sets.",
 keywords="set,timetable,lineup,countdown,effekte,mischpult,aufnahme,mixer,booth,ablauf,bpm,echo,reverb",
 whats_new="""Neue FX im Mischpult-Stil
 • 18 Effekte auf fünf Tabs: DELAY, REVERB, MOD, FILTER und GLITCH.
@@ -91,24 +96,18 @@ Einfacheres Mischpult-Setup
 Timetable
 • Eine gespeicherte Timetable ab sofort starten oder die geplanten Zeiten behalten.
 • Größeres Layout mit Timetable auf aufgeklappten Geräten.""",
-description="""Behalte Zeit und Aufbau deines DJ-Sets mit maki im Griff und schließ dein Mischpult an, um FX und Aufnahme in derselben App zu nutzen. Restzeit, Timetable und Set-Ablauf siehst du auf einem Bildschirm; per USB angeschlossen, fügst du Effekte hinzu und nimmst den Master-Ausgang auf. Für iPhone, iPad und iPhone Duo.
+description="""Lass Timer, Recorder und Effektgerät zu Hause. maki zeigt Restzeit, Set-Ablauf und Timetable auf einem Bildschirm, und wenn du dein Mischpult per USB anschließt, übernimmt es auch FX und Master-Aufnahme, alles von deinem Handy aus. Dein Navigator für Live-Sets auf iPhone, iPad und iPhone Duo.
 
-Set-Timer
+Restzeit, auf einen Blick.
 • Restzeit des Sets und des aktuellen Abschnitts auf einem großen Ring mit Countdown.
 • Setlänge mit einem Tipp einstellen: Presets für 60, 90, 120 und 240 Minuten.
 • Wetter sowie Sonnenauf- und -untergang am Standort direkt auf dem Timer-Bildschirm.
 
-Timetable
-• Alle DJs und Slots des Line-ups auf einer Zeitleiste verwalten.
-• Starte den Live-Modus, und das ganze Line-up richtet sich nach dem Moment deines Tippens neu aus.
-• Der nächste DJ und die Wechselzeit sind immer sichtbar; optional startet die Timetable automatisch zur geplanten Zeit.
-• Die Timetable gibt es auf dem iPad und auf einem aufgeklappten iPhone Duo.
-
-Set-Ablauf
+Plane dein Set, Abschnitt für Abschnitt.
 • Teile den Ring in Intro, Aufbau, Höhepunkt und Outro und passe die Abschnitte per Ziehen an.
 • Starte mit einem offenen Format aus 4 Abschnitten und übernimm Genre-Vorschläge, wann immer du willst.
 
-FX
+FX, ohne Effektgerät.
 • 18 Effekte auf fünf Tabs: DELAY, REVERB, MOD, FILTER und GLITCH.
 • DELAY: Delay mit den Modi Tape, BBD, Hi-Fi, Clean und Ghost sowie Echo, Dub Echo, Shift Echo, Multi Tap und Digi Echo.
 • REVERB: Reverb mit neun Räumen von Room und Plate bis Shimmer und Spring, dazu Space für lange Flächen, die dem Beat folgen.
@@ -118,10 +117,21 @@ FX
 • Werte wie Feedback und Mix fein einstellen und einen zweiten Effekt in Reihe hinzufügen.
 • Zu jedem Effekt erklärt eine Karte den Sound und den Einsatz, und beim ersten Mal führt dich eine Schritt-für-Schritt-Anleitung herum.
 
-Aufnahme
+Aufnahme, ohne Recorder.
 • Nimm den Master-Ausgang deines Mischpults samt FX als WAV-Datei mit 48 kHz/24 Bit auf.
 • Verfolge die Aufnahme mit einer Live-Wellenform der letzten 30 Sekunden, einer Übersicht über das ganze Set und einer Eingangspegelanzeige.
 • Setze während der Aufnahme Marker und sperre den Bildschirm.
+
+Auch in der DJ-Booth gut lesbar.
+• Auf dem iPad und einem aufgeklappten iPhone Duo wechselt maki zu größeren Layouts mit der Timetable.
+• Zugeklappt zeigt das iPhone Duo den Timer weiterhin auf dem Außendisplay.
+• Der Bildschirm bleibt an, solange maki aktiv ist.
+
+Set-Zeiten folgen der Timetable.
+• Alle DJs und Slots des Line-ups auf einer Zeitleiste verwalten.
+• Starte den Live-Modus, und das ganze Line-up richtet sich nach dem Moment deines Tippens neu aus.
+• Der nächste DJ und die Wechselzeit sind immer sichtbar; optional startet die Timetable automatisch zur geplanten Zeit.
+• Die Timetable gibt es auf dem iPad und auf einem aufgeklappten iPhone Duo.
 
 Mischpult-Verbindung
 • maki erkennt dein Mischpult, sobald du es per USB anschließt.
@@ -136,8 +146,8 @@ Website: {site}
 Kontakt: admin@trailmagic.co.kr""")
 
 L["it"] = dict(asc="이탈리아어", path="/it/",
-subtitle="Programma, flusso e mixer",
-promo="Timer per set DJ, programma, FX e registrazione in un'unica app.",
+subtitle="Il tuo navigatore di set live",
+promo="Niente timer, registratore o multieffetto da portare. Tempo rimanente, flusso del set, FX e registrazione del master in un'app sul telefono. maki, navigatore di set live.",
 keywords="set,programma,line-up,conto alla rovescia,effetti,mixer,registrazione,consolle,flusso,bpm,echo",
 whats_new="""Nuovi FX in stile mixer
 • 18 effetti in cinque schede: DELAY, REVERB, MOD, FILTER e GLITCH.
@@ -155,24 +165,18 @@ Collegamento del mixer più semplice
 Programma
 • Avvia un programma salvato da adesso o mantieni gli orari previsti.
 • Layout più ampio con il programma sui dispositivi aperti.""",
-description="""Gestisci i tempi e la struttura del tuo DJ set con maki e collega il mixer per usare FX e registrazione nella stessa app. Tempo rimanente, programma e flusso del set in un'unica schermata; collega un mixer via USB per aggiungere effetti e registrare l'uscita master. Funziona su iPhone, iPad e iPhone Duo.
+description="""Lascia a casa timer, registratore e multieffetto. maki mostra tempo rimanente, flusso del set e programma in un'unica schermata e, quando colleghi il mixer via USB, gestisce anche FX e registrazione del master, tutto dal telefono. Il tuo navigatore di set live per iPhone, iPad e iPhone Duo.
 
-Timer del set
+Il tempo rimanente, a colpo d'occhio.
 • Il tempo rimanente del set e del segmento attuale su un grande anello con conto alla rovescia.
 • Imposta la durata con un tocco: preset da 60, 90, 120 e 240 minuti.
 • Meteo, alba e tramonto del luogo in cui ti trovi nella schermata del timer.
 
-Programma
-• Gestisci DJ e slot della line-up su un'unica timeline.
-• Avvia la modalità live e l'intera line-up si riallinea al momento del tuo tocco.
-• Il prossimo DJ e l'orario del cambio sono sempre in vista, e puoi scegliere l'avvio automatico all'orario previsto.
-• Il programma è disponibile su iPad e su iPhone Duo aperto.
-
-Flusso del set
+Pianifica il set, sezione per sezione.
 • Dividi l'anello in intro, crescita, picco e finale e regola i segmenti trascinando.
 • Parti da un formato aperto di 4 segmenti e applica un suggerimento per genere quando vuoi.
 
-FX
+FX, senza multieffetto.
 • 18 effetti in cinque schede: DELAY, REVERB, MOD, FILTER e GLITCH.
 • DELAY: Delay con modalità Tape, BBD, Hi-Fi, Clean e Ghost, più Echo, Dub Echo, Shift Echo, Multi Tap e Digi Echo.
 • REVERB: Reverb con nove ambienti, da Room e Plate a Shimmer e Spring, più Space per atmosfere lunghe che seguono il beat.
@@ -182,10 +186,21 @@ FX
 • Regola valori come feedback e mix, e aggiungi un secondo effetto in serie.
 • Ogni effetto ha una scheda che ne spiega il suono e quando usarlo, e la prima volta una guida passo passo ti accompagna.
 
-Registrazione
+Registrazione, senza registratore.
 • Registra l'uscita master del mixer, FX compresi, in un file WAV a 48 kHz/24 bit.
 • Segui la registrazione con una forma d'onda live degli ultimi 30 secondi, una panoramica dell'intero set e un indicatore del livello d'ingresso.
 • Aggiungi marker durante la registrazione e blocca lo schermo.
+
+Abbastanza grande da leggere in consolle.
+• Su iPad e su iPhone Duo aperto, maki passa a layout più grandi con il programma.
+• Da chiuso, iPhone Duo mostra comunque il timer sullo schermo esterno.
+• Lo schermo resta acceso finché maki è attivo.
+
+Gli orari seguono il programma.
+• Gestisci DJ e slot della line-up su un'unica timeline.
+• Avvia la modalità live e l'intera line-up si riallinea al momento del tuo tocco.
+• Il prossimo DJ e l'orario del cambio sono sempre in vista, e puoi scegliere l'avvio automatico all'orario previsto.
+• Il programma è disponibile su iPad e su iPhone Duo aperto.
 
 Collegamento del mixer
 • maki riconosce il mixer appena lo colleghi via USB.
@@ -200,8 +215,8 @@ Sito web: {site}
 Contatti: admin@trailmagic.co.kr""")
 
 L["pt-BR"] = dict(asc="포르투갈어(브라질)", path="/pt-br/",
-subtitle="Programação, fluxo e mixer",
-promo="Timer de set para DJ, programação, FX e gravação em um só app.",
+subtitle="Seu copiloto para sets ao vivo",
+promo="Sem timer, gravador ou multiefeitos na bagagem. Tempo restante, fluxo do set, FX e gravação do master em um só app no seu celular. maki, seu copiloto para sets ao vivo.",
 keywords="set,programação,line-up,contagem regressiva,efeitos,mixer,gravação,cabine,fluxo,bpm,echo",
 whats_new="""Novos FX no estilo de mixer
 • 18 efeitos em cinco abas: DELAY, REVERB, MOD, FILTER e GLITCH.
@@ -219,24 +234,18 @@ Conexão do mixer mais fácil
 Programação
 • Comece uma programação salva a partir de agora ou mantenha os horários previstos.
 • Layout maior com a programação em aparelhos abertos.""",
-description="""Controle o tempo e a estrutura do seu set de DJ com o maki e conecte o mixer para usar FX e gravação no mesmo app. Veja o tempo restante, a programação e o fluxo do set em uma só tela, e conecte um mixer por USB para adicionar efeitos e gravar a saída master. Funciona no iPhone, iPad e iPhone Duo.
+description="""Deixe o timer, o gravador e o multiefeitos em casa. O maki mostra o tempo restante, o fluxo do set e a programação em uma só tela e, quando você conecta o mixer por USB, cuida também dos FX e da gravação do master, tudo pelo celular. Seu copiloto para sets ao vivo no iPhone, iPad e iPhone Duo.
 
-Timer de set
+O tempo restante, num relance.
 • Veja o tempo restante do set e do trecho atual em um anel grande com contagem regressiva.
 • Defina a duração com um toque: predefinições de 60, 90, 120 e 240 minutos.
 • Veja o clima, o nascer e o pôr do sol do local na tela do timer.
 
-Programação
-• Organize os DJs e horários do line-up em uma só linha do tempo.
-• Entre no modo ao vivo e todo o line-up se reajusta ao momento do seu toque.
-• O próximo DJ e o horário da troca ficam sempre visíveis, e você pode começar automaticamente no horário previsto.
-• A programação está disponível no iPad e no iPhone Duo aberto.
-
-Fluxo do set
+Planeje seu set, parte por parte.
 • Divida o anel em intro, subida, clímax e final, e arraste para ajustar.
 • Comece com um formato aberto de 4 trechos e aplique uma sugestão por gênero quando quiser.
 
-FX
+FX, sem multiefeitos.
 • 18 efeitos em cinco abas: DELAY, REVERB, MOD, FILTER e GLITCH.
 • DELAY: Delay com os modos Tape, BBD, Hi-Fi, Clean e Ghost, além de Echo, Dub Echo, Shift Echo, Multi Tap e Digi Echo.
 • REVERB: Reverb com nove ambientes, de Room e Plate a Shimmer e Spring, além de Space para ambiências longas que seguem a batida.
@@ -246,10 +255,21 @@ FX
 • Ajuste valores como feedback e mix, e adicione um segundo efeito em série.
 • Cada efeito tem um cartão que explica o som e quando usar, e um guia passo a passo mostra tudo na primeira vez.
 
-Gravação
+Gravação, sem gravador.
 • Grave a saída master do mixer, com os FX, em arquivo WAV de 48 kHz/24 bits.
 • Acompanhe a gravação com uma forma de onda ao vivo dos últimos 30 segundos, uma visão geral do set inteiro e um medidor de nível de entrada.
 • Adicione marcadores durante a gravação e bloqueie a tela.
+
+Grande o bastante para ler na cabine.
+• No iPad e no iPhone Duo aberto, o maki muda para layouts maiores com a programação.
+• Fechado, o iPhone Duo continua mostrando o timer na tela externa.
+• A tela fica ligada enquanto o maki estiver ativo.
+
+Os horários seguem a programação.
+• Organize os DJs e horários do line-up em uma só linha do tempo.
+• Entre no modo ao vivo e todo o line-up se reajusta ao momento do seu toque.
+• O próximo DJ e o horário da troca ficam sempre visíveis, e você pode começar automaticamente no horário previsto.
+• A programação está disponível no iPad e no iPhone Duo aberto.
 
 Conexão do mixer
 • O maki reconhece o mixer assim que você conecta por USB.
@@ -264,8 +284,8 @@ Site: {site}
 Contato: admin@trailmagic.co.kr""")
 
 L["id"] = dict(asc="인도네시아어", path="/id/",
-subtitle="Jadwal, alur set & mixer",
-promo="Timer set DJ, jadwal, FX, dan rekaman dalam satu aplikasi.",
+subtitle="Navigator set live Anda",
+promo="Tak perlu bawa timer, perekam, atau unit efek. Sisa waktu, alur set, FX, dan rekaman master dalam satu aplikasi di ponsel Anda. maki, navigator set live Anda.",
 keywords="set,jadwal,line-up,hitung mundur,efek,mixer,rekam,booth,alur,bpm,echo,reverb",
 whats_new="""FX baru ala mixer
 • 18 efek di lima tab: DELAY, REVERB, MOD, FILTER, dan GLITCH.
@@ -283,24 +303,18 @@ Pengaturan mixer lebih mudah
 Jadwal
 • Mulai jadwal tersimpan dari sekarang, atau tetap pakai waktu yang dijadwalkan.
 • Tata letak lebih besar dengan jadwal di perangkat yang dibuka.""",
-description="""Kelola waktu dan susunan set DJ Anda dengan maki, lalu sambungkan mixer untuk memakai FX dan rekaman di aplikasi yang sama. Lihat sisa waktu, jadwal, dan alur set di satu layar, dan sambungkan mixer lewat USB untuk menambah efek dan merekam output master. Bisa dipakai di iPhone, iPad, dan iPhone Duo.
+description="""Tinggalkan timer, perekam, dan unit efek di rumah. maki menampilkan sisa waktu, alur set, dan jadwal di satu layar, dan saat mixer tersambung lewat USB, maki juga menangani FX dan rekaman master, semuanya dari ponsel Anda. Navigator set live Anda untuk iPhone, iPad, dan iPhone Duo.
 
-Timer set
+Sisa waktu, sekilas pandang.
 • Lihat sisa waktu set dan bagian yang sedang berjalan pada cincin besar dengan hitung mundur.
 • Atur durasi set dengan sekali ketuk: preset 60, 90, 120, dan 240 menit.
 • Lihat cuaca serta waktu matahari terbit dan terbenam di lokasi Anda pada layar timer.
 
-Jadwal
-• Kelola semua DJ dan slot waktu line-up dalam satu linimasa.
-• Mulai mode live dan seluruh line-up diatur ulang sejak saat Anda mengetuk.
-• DJ berikutnya dan waktu pergantian selalu tampil, dan Anda bisa memilih mulai otomatis pada waktu yang dijadwalkan.
-• Jadwal tersedia di iPad dan iPhone Duo yang dibuka.
-
-Alur set
+Rancang set Anda, bagian demi bagian.
 • Bagi cincin menjadi intro, build-up, puncak, dan penutup, lalu seret untuk menyesuaikan.
 • Mulai dari format terbuka 4 bagian, dan terapkan saran per genre kapan pun Anda mau.
 
-FX
+FX, tanpa unit efek.
 • 18 efek di lima tab: DELAY, REVERB, MOD, FILTER, dan GLITCH.
 • DELAY: Delay dengan mode Tape, BBD, Hi-Fi, Clean, dan Ghost, plus Echo, Dub Echo, Shift Echo, Multi Tap, dan Digi Echo.
 • REVERB: Reverb dengan sembilan ruang, dari Room dan Plate hingga Shimmer dan Spring, plus Space untuk ambience panjang yang mengikuti ketukan.
@@ -310,10 +324,21 @@ FX
 • Atur nilai seperti feedback dan mix, lalu tambahkan efek kedua secara seri.
 • Setiap efek punya kartu yang menjelaskan suaranya dan kapan dipakai, dan panduan langkah demi langkah menemani Anda saat pertama kali.
 
-Rekaman
+Rekaman, tanpa perekam.
 • Rekam output master mixer, lengkap dengan FX, sebagai file WAV 48 kHz/24-bit.
 • Pantau rekaman dengan gelombang live 30 detik terakhir, ringkasan seluruh set, dan meter level input.
 • Tambahkan penanda saat merekam dan kunci layar.
+
+Cukup besar untuk dibaca di booth.
+• Di iPad dan iPhone Duo yang dibuka, maki beralih ke tata letak lebih besar dengan jadwal.
+• Saat dilipat, iPhone Duo tetap menampilkan timer di layar luarnya.
+• Layar tetap menyala selama maki aktif.
+
+Waktu set mengikuti jadwal.
+• Kelola semua DJ dan slot waktu line-up dalam satu linimasa.
+• Mulai mode live dan seluruh line-up diatur ulang sejak saat Anda mengetuk.
+• DJ berikutnya dan waktu pergantian selalu tampil, dan Anda bisa memilih mulai otomatis pada waktu yang dijadwalkan.
+• Jadwal tersedia di iPad dan iPhone Duo yang dibuka.
 
 Koneksi mixer
 • maki mengenali mixer Anda begitu disambungkan lewat USB.
@@ -399,8 +424,8 @@ Laman web: {site}
 Hubungi: admin@trailmagic.co.kr""")
 
 L["vi"] = dict(asc="베트남어", path="/vi/",
-subtitle="Lịch diễn, dòng chảy & mixer",
-promo="Hẹn giờ set DJ, lịch diễn, FX và ghi âm trong một ứng dụng.",
+subtitle="Dẫn đường cho set live của bạn",
+promo="Không cần mang hẹn giờ, máy ghi âm hay bộ hiệu ứng. Thời gian còn lại, dòng chảy set, FX và ghi âm master trong một ứng dụng trên điện thoại. maki dẫn đường cho set live.",
 keywords="set,lịch diễn,lineup,đếm ngược,hiệu ứng,mixer,ghi âm,booth,dòng chảy,bpm,echo",
 whats_new="""FX mới theo kiểu mixer
 • 18 hiệu ứng trên năm tab: DELAY, REVERB, MOD, FILTER và GLITCH.
@@ -418,24 +443,18 @@ Kết nối mixer dễ hơn
 Lịch diễn
 • Bắt đầu lịch diễn đã lưu ngay từ bây giờ, hoặc giữ giờ đã lên lịch.
 • Bố cục lớn hơn với lịch diễn trên thiết bị khi mở ra.""",
-description="""Quản lý thời gian và cấu trúc set DJ với maki, rồi kết nối mixer để dùng FX và ghi âm ngay trong cùng một ứng dụng. Xem thời gian còn lại, lịch diễn và dòng chảy set trên một màn hình, kết nối mixer qua USB để thêm hiệu ứng và ghi lại đầu ra master. Dùng được trên iPhone, iPad và iPhone Duo.
+description="""Để đồng hồ hẹn giờ, máy ghi âm và bộ hiệu ứng ở nhà. maki hiển thị thời gian còn lại, dòng chảy set và lịch diễn trên một màn hình, và khi bạn kết nối mixer qua USB, maki lo luôn FX và ghi âm master, tất cả từ điện thoại của bạn. Người dẫn đường cho set live của bạn trên iPhone, iPad và iPhone Duo.
 
-Hẹn giờ set
+Thời gian còn lại, nhìn là thấy.
 • Xem thời gian còn lại của set và của đoạn hiện tại trên vòng tròn lớn với đồng hồ đếm ngược.
 • Đặt thời lượng set chỉ với một chạm: 60, 90, 120 và 240 phút.
 • Xem thời tiết, giờ bình minh và hoàng hôn tại nơi bạn ở ngay trên màn hình hẹn giờ.
 
-Lịch diễn
-• Quản lý các DJ và khung giờ của lineup trên một dòng thời gian.
-• Bắt đầu chế độ trực tiếp, cả lineup được sắp lại theo đúng lúc bạn chạm.
-• Luôn hiện DJ tiếp theo và giờ đổi lượt, và bạn có thể chọn tự động bắt đầu vào giờ đã lên lịch.
-• Lịch diễn có trên iPad và iPhone Duo khi mở ra.
-
-Dòng chảy set
+Lên kế hoạch cho set, từng đoạn một.
 • Chia vòng tròn thành mở đầu, tăng dần, cao trào và kết thúc, rồi kéo để điều chỉnh.
 • Bắt đầu với định dạng mở 4 đoạn và áp dụng gợi ý theo thể loại khi bạn muốn.
 
-FX
+FX, không cần bộ hiệu ứng.
 • 18 hiệu ứng trên năm tab: DELAY, REVERB, MOD, FILTER và GLITCH.
 • DELAY: Delay với các chế độ Tape, BBD, Hi-Fi, Clean và Ghost, cùng Echo, Dub Echo, Shift Echo, Multi Tap và Digi Echo.
 • REVERB: Reverb với chín không gian, từ Room và Plate đến Shimmer và Spring, cùng Space cho không gian dài bám theo nhịp.
@@ -445,10 +464,21 @@ FX
 • Tinh chỉnh các giá trị như feedback và mix, và thêm hiệu ứng thứ hai nối tiếp.
 • Mỗi hiệu ứng có một thẻ giải thích âm thanh và lúc nên dùng, và lần đầu có hướng dẫn từng bước.
 
-Ghi âm
+Ghi âm, không cần máy ghi âm.
 • Ghi đầu ra master của mixer, kèm cả FX, thành tệp WAV 48 kHz/24-bit.
 • Theo dõi bản ghi với dạng sóng trực tiếp 30 giây gần nhất, toàn cảnh cả set và đồng hồ mức đầu vào.
 • Thêm điểm đánh dấu khi đang ghi và khóa màn hình.
+
+Đủ lớn để đọc rõ trong booth.
+• Trên iPad và iPhone Duo khi mở ra, maki chuyển sang bố cục lớn hơn kèm lịch diễn.
+• Khi gập lại, iPhone Duo vẫn hiển thị hẹn giờ trên màn hình ngoài.
+• Màn hình luôn sáng khi maki đang hoạt động.
+
+Giờ diễn tự chạy theo lịch diễn.
+• Quản lý các DJ và khung giờ của lineup trên một dòng thời gian.
+• Bắt đầu chế độ trực tiếp, cả lineup được sắp lại theo đúng lúc bạn chạm.
+• Luôn hiện DJ tiếp theo và giờ đổi lượt, và bạn có thể chọn tự động bắt đầu vào giờ đã lên lịch.
+• Lịch diễn có trên iPad và iPhone Duo khi mở ra.
 
 Kết nối mixer
 • maki nhận ra mixer ngay khi bạn cắm qua USB.
@@ -463,8 +493,8 @@ Trang web: {site}
 Liên hệ: admin@trailmagic.co.kr""")
 
 L["th"] = dict(asc="태국어", path="/th/",
-subtitle="ตารางเวลา โฟลว์ และมิกเซอร์",
-promo="ตัวจับเวลาเซ็ตดีเจ ตารางเวลา FX และการบันทึก ครบในแอปเดียว",
+subtitle="ตัวนำทางเซ็ตไลฟ์ของคุณ",
+promo="ไม่ต้องพกตัวจับเวลา เครื่องบันทึก หรือเครื่องเอฟเฟกต์ เวลาที่เหลือ โฟลว์ของเซ็ต FX และการบันทึกมาสเตอร์ ครบในแอปเดียวบนมือถือ maki ตัวนำทางเซ็ตไลฟ์ของคุณ",
 keywords="เซ็ต,ตารางเวลา,ไลน์อัพ,นับถอยหลัง,เอฟเฟกต์,มิกเซอร์,บันทึกเสียง,ดีเจ,โฟลว์,bpm",
 whats_new="""FX ใหม่แบบมิกเซอร์
 • 18 เอฟเฟกต์ใน 5 แท็บ: DELAY, REVERB, MOD, FILTER และ GLITCH
@@ -482,24 +512,18 @@ whats_new="""FX ใหม่แบบมิกเซอร์
 ตารางเวลา
 • เริ่มตารางเวลาที่บันทึกไว้ตั้งแต่ตอนนี้ หรือใช้เวลาตามกำหนดเดิม
 • เลย์เอาต์ใหญ่ขึ้นพร้อมตารางเวลาบนอุปกรณ์ที่กางออก""",
-description="""จัดการเวลาและโครงสร้างเซ็ตดีเจของคุณด้วย maki และเชื่อมต่อมิกเซอร์เพื่อใช้ FX และการบันทึกในแอปเดียวกัน ดูเวลาที่เหลือ ตารางเวลา และโฟลว์ของเซ็ตได้ในหน้าจอเดียว เชื่อมต่อมิกเซอร์ผ่าน USB เพื่อใส่เอฟเฟกต์และบันทึกเอาต์พุตมาสเตอร์ ใช้ได้บน iPhone, iPad และ iPhone Duo
+description="""ทิ้งตัวจับเวลา เครื่องบันทึก และเครื่องเอฟเฟกต์ไว้ที่บ้านได้เลย maki แสดงเวลาที่เหลือ โฟลว์ของเซ็ต และตารางเวลาในหน้าจอเดียว และเมื่อเชื่อมต่อมิกเซอร์ผ่าน USB ก็จัดการ FX และการบันทึกมาสเตอร์ได้ด้วย ทั้งหมดจากมือถือของคุณ ตัวนำทางเซ็ตไลฟ์ของคุณบน iPhone, iPad และ iPhone Duo
 
-ตัวจับเวลาเซ็ต
+เวลาที่เหลือเห็นได้ในทันที
 • ดูเวลาที่เหลือของเซ็ตและของช่วงปัจจุบันบนวงแหวนขนาดใหญ่พร้อมนับถอยหลัง
 • ตั้งความยาวเซ็ตได้ในแตะเดียวด้วยค่าที่ตั้งไว้ 60, 90, 120 และ 240 นาที
 • ดูสภาพอากาศ เวลาพระอาทิตย์ขึ้นและตกของตำแหน่งปัจจุบันบนหน้าจอตัวจับเวลา
 
-ตารางเวลา
-• จัดการดีเจและช่วงเวลาทั้งหมดของไลน์อัพบนไทม์ไลน์เดียว
-• เริ่มโหมดไลฟ์ แล้วไลน์อัพทั้งหมดจะจัดเวลาใหม่ตามเวลาที่คุณแตะ
-• แสดงดีเจคนถัดไปและเวลาเปลี่ยนตัวตลอด และเลือกให้เริ่มอัตโนมัติตามเวลาที่กำหนดได้
-• ตารางเวลาใช้ได้บน iPad และ iPhone Duo ที่กางออก
-
-โฟลว์ของเซ็ต
+วางแผนเซ็ตทีละช่วง
 • แบ่งวงแหวนเป็นช่วงอินโทร บิลด์อัพ พีค และช่วงจบ แล้วลากเพื่อปรับ
 • เริ่มจากรูปแบบเปิด 4 ช่วง และใช้คำแนะนำตามแนวเพลงเมื่อต้องการ
 
-FX
+ไม่ต้องใช้เครื่องเอฟเฟกต์ มือถือเครื่องเดียวก็ใส่ FX ได้
 • 18 เอฟเฟกต์ใน 5 แท็บ: DELAY, REVERB, MOD, FILTER และ GLITCH
 • DELAY: Delay พร้อมโหมด Tape, BBD, Hi-Fi, Clean และ Ghost รวมถึง Echo, Dub Echo, Shift Echo, Multi Tap และ Digi Echo
 • REVERB: Reverb 9 พื้นที่ ตั้งแต่ Room และ Plate ไปจนถึง Shimmer และ Spring พร้อม Space สำหรับบรรยากาศยาวที่ตามจังหวะ
@@ -509,10 +533,21 @@ FX
 • ปรับค่าอย่าง feedback และ mix อย่างละเอียด และเพิ่มเอฟเฟกต์ที่สองแบบต่ออนุกรม
 • ทุกเอฟเฟกต์มีการ์ดอธิบายเสียงและช่วงที่ควรใช้ และมีคู่มือทีละขั้นในครั้งแรก
 
-การบันทึก
+ไม่ต้องใช้เครื่องบันทึก มือถือเครื่องเดียวก็อัดเสียงได้
 • บันทึกเอาต์พุตมาสเตอร์ของมิกเซอร์รวม FX เป็นไฟล์ WAV 48 kHz/24-bit
 • ติดตามการบันทึกด้วยเวฟฟอร์มสด 30 วินาทีล่าสุด ภาพรวมทั้งเซ็ต และมิเตอร์ระดับอินพุต
 • เพิ่มมาร์กเกอร์ระหว่างบันทึกและล็อกหน้าจอได้
+
+ใหญ่พอให้อ่านง่ายในบูธ
+• บน iPad และ iPhone Duo ที่กางออก maki จะเปลี่ยนเป็นเลย์เอาต์ที่ใหญ่ขึ้นพร้อมตารางเวลา
+• เมื่อพับ iPhone Duo ยังคงแสดงตัวจับเวลาบนหน้าจอด้านนอก
+• หน้าจอจะเปิดค้างไว้ขณะที่ maki ทำงาน
+
+เวลาเล่นเปลี่ยนตามตารางเวลาอัตโนมัติ
+• จัดการดีเจและช่วงเวลาทั้งหมดของไลน์อัพบนไทม์ไลน์เดียว
+• เริ่มโหมดไลฟ์ แล้วไลน์อัพทั้งหมดจะจัดเวลาใหม่ตามเวลาที่คุณแตะ
+• แสดงดีเจคนถัดไปและเวลาเปลี่ยนตัวตลอด และเลือกให้เริ่มอัตโนมัติตามเวลาที่กำหนดได้
+• ตารางเวลาใช้ได้บน iPad และ iPhone Duo ที่กางออก
 
 การเชื่อมต่อมิกเซอร์
 • maki รู้จักมิกเซอร์ทันทีที่เชื่อมต่อผ่าน USB
@@ -527,8 +562,8 @@ FX และการบันทึกใช้ได้กับ Allen & Heath
 ติดต่อ: admin@trailmagic.co.kr""")
 
 L["hi"] = dict(asc="힌디어", path="/hi/",
-subtitle="समय-सारणी, फ़्लो और मिक्सर",
-promo="DJ सेट टाइमर, समय-सारणी, FX और रिकॉर्डिंग — सब एक ऐप में।",
+subtitle="आपके लाइव सेट का नेविगेटर",
+promo="टाइमर, रिकॉर्डर और FX यूनिट साथ ले जाने की ज़रूरत नहीं। बचा हुआ समय, सेट फ़्लो, FX और मास्टर रिकॉर्डिंग, आपके फ़ोन पर एक ही ऐप में। maki, आपके लाइव सेट का नेविगेटर।",
 keywords="सेट,समय-सारणी,लाइनअप,काउंटडाउन,इफ़ेक्ट,मिक्सर,रिकॉर्डिंग,फ़्लो,डीजे,bpm",
 whats_new="""मिक्सर जैसे नए FX
 • पाँच टैब में 18 इफ़ेक्ट: DELAY, REVERB, MOD, FILTER और GLITCH।
@@ -546,24 +581,18 @@ whats_new="""मिक्सर जैसे नए FX
 समय-सारणी
 • सेव की गई समय-सारणी अभी से शुरू करें, या तय समय ही रखें।
 • खुले डिवाइस पर समय-सारणी के साथ बड़ा लेआउट।""",
-description="""maki से अपने DJ सेट का समय और ढाँचा संभालें, और मिक्सर जोड़कर उसी ऐप में FX और रिकॉर्डिंग इस्तेमाल करें। बचा हुआ समय, समय-सारणी और सेट फ़्लो एक ही स्क्रीन पर देखें, और USB से मिक्सर जोड़कर इफ़ेक्ट लगाएँ और मास्टर आउटपुट रिकॉर्ड करें। iPhone, iPad और iPhone Duo पर चलता है।
+description="""टाइमर, रिकॉर्डर और FX यूनिट घर पर छोड़ दें। maki बचा हुआ समय, सेट फ़्लो और समय-सारणी एक ही स्क्रीन पर दिखाता है, और USB से मिक्सर जोड़ने पर FX और मास्टर रिकॉर्डिंग भी संभालता है, सब आपके फ़ोन से। iPhone, iPad और iPhone Duo के लिए आपके लाइव सेट का नेविगेटर।
 
-सेट टाइमर
+बचा हुआ समय, एक नज़र में
 • सेट और मौजूदा खंड का बचा समय बड़े रिंग और काउंटडाउन पर देखें।
 • 60, 90, 120 और 240 मिनट के प्रीसेट से एक टैप में सेट की अवधि तय करें।
 • टाइमर स्क्रीन पर अपनी जगह का मौसम, सूर्योदय और सूर्यास्त देखें।
 
-समय-सारणी
-• लाइनअप के सभी DJ और टाइम स्लॉट एक ही टाइमलाइन पर संभालें।
-• लाइव मोड शुरू करें, और पूरा लाइनअप आपके टैप के समय से दोबारा सेट हो जाता है।
-• अगला DJ और बदलाव का समय हमेशा दिखता है, और आप तय समय पर अपने-आप शुरू होना चुन सकते हैं।
-• समय-सारणी iPad और खुले iPhone Duo पर मिलती है।
-
-सेट फ़्लो
+अपना सेट प्लान करें, हिस्सा-दर-हिस्सा
 • रिंग को इंट्रो, बिल्ड-अप, चरम और आउट्रो में बाँटें, और खींचकर बदलें।
 • 4 खंडों वाले खुले फ़ॉर्मैट से शुरू करें, और जब चाहें शैली के हिसाब से सुझाव लगाएँ।
 
-FX
+FX, बिना FX यूनिट के
 • पाँच टैब में 18 इफ़ेक्ट: DELAY, REVERB, MOD, FILTER और GLITCH।
 • DELAY: Tape, BBD, Hi-Fi, Clean और Ghost मोड वाला Delay, साथ में Echo, Dub Echo, Shift Echo, Multi Tap और Digi Echo।
 • REVERB: Room और Plate से लेकर Shimmer और Spring तक नौ स्पेस वाला Reverb, साथ में बीट के साथ चलने वाले लंबे माहौल के लिए Space।
@@ -573,10 +602,21 @@ FX
 • फ़ीडबैक और मिक्स जैसी वैल्यू बारीकी से बदलें, और दूसरा इफ़ेक्ट सीरीज़ में जोड़ें।
 • हर इफ़ेक्ट का एक कार्ड बताता है कि वह कैसा सुनाई देता है और कब काम आता है, और पहली बार एक-एक कदम की गाइड साथ चलती है।
 
-रिकॉर्डिंग
+रिकॉर्डिंग, बिना रिकॉर्डर के
 • मिक्सर का मास्टर आउटपुट, FX समेत, 48 kHz/24-bit WAV फ़ाइल में रिकॉर्ड करें।
 • पिछले 30 सेकंड का लाइव वेवफ़ॉर्म, पूरे सेट का ओवरव्यू और इनपुट लेवल मीटर देखते हुए रिकॉर्ड करें।
 • रिकॉर्डिंग के दौरान मार्कर जोड़ें और स्क्रीन लॉक करें।
+
+बूथ में भी पढ़ने लायक बड़ी स्क्रीन
+• iPad और खुले iPhone Duo पर maki समय-सारणी के साथ बड़े लेआउट में बदल जाता है।
+• मोड़ने पर भी iPhone Duo अपनी बाहरी स्क्रीन पर टाइमर दिखाता रहता है।
+• maki चालू रहने तक स्क्रीन जली रहती है।
+
+सेट का समय, समय-सारणी के हिसाब से
+• लाइनअप के सभी DJ और टाइम स्लॉट एक ही टाइमलाइन पर संभालें।
+• लाइव मोड शुरू करें, और पूरा लाइनअप आपके टैप के समय से दोबारा सेट हो जाता है।
+• अगला DJ और बदलाव का समय हमेशा दिखता है, और आप तय समय पर अपने-आप शुरू होना चुन सकते हैं।
+• समय-सारणी iPad और खुले iPhone Duo पर मिलती है।
 
 मिक्सर कनेक्शन
 • USB से जोड़ते ही maki आपके मिक्सर को पहचान लेता है।
@@ -591,8 +631,8 @@ maki मुफ़्त में डाउनलोड करें। maki Pro
 संपर्क: admin@trailmagic.co.kr""")
 
 L["ar-SA"] = dict(asc="아랍어", path="/ar/",
-subtitle="الجدول الزمني والتدفق والمكسر",
-promo="مؤقت لسِت الدي جي وجدول زمني ومؤثرات FX وتسجيل في تطبيق واحد.",
+subtitle="مرشدك في السِت المباشر",
+promo="لا حاجة لحمل مؤقت أو مسجّل أو وحدة مؤثرات. الوقت المتبقي وتدفق السِت وFX وتسجيل الماستر في تطبيق واحد على هاتفك. maki، مرشدك في السِت المباشر.",
 keywords="سيت,جدول,تشكيلة,عد تنازلي,مؤثرات,مكسر,تسجيل,دي جي,تدفق,bpm",
 whats_new="""مؤثرات FX جديدة بأسلوب المكسر
 • 18 مؤثرًا في خمسة تبويبات: DELAY وREVERB وMOD وFILTER وGLITCH.
@@ -610,24 +650,18 @@ whats_new="""مؤثرات FX جديدة بأسلوب المكسر
 الجدول الزمني
 • ابدأ جدولًا محفوظًا من الآن، أو احتفظ بالأوقات المحددة.
 • تخطيط أكبر مع الجدول الزمني على الأجهزة المفتوحة.""",
-description="""تحكّم في وقت سِت الدي جي وبنيته مع maki، ووصّل المكسر لاستخدام المؤثرات والتسجيل في التطبيق نفسه. شاهد الوقت المتبقي والجدول الزمني وتدفق السِت على شاشة واحدة، ووصّل مكسرًا عبر USB لإضافة المؤثرات وتسجيل مخرج الماستر. يعمل على iPhone وiPad وiPhone Duo.
+description="""اترك المؤقت والمسجّل ووحدة المؤثرات في المنزل. يعرض maki الوقت المتبقي وتدفق السِت والجدول الزمني على شاشة واحدة، وعند توصيل المكسر عبر USB يتولى أيضًا المؤثرات وتسجيل الماستر، وكل ذلك من هاتفك. مرشدك في السِت المباشر على iPhone وiPad وiPhone Duo.
 
-مؤقت السِت
+الوقت المتبقي بنظرة واحدة.
 • شاهد الوقت المتبقي من السِت ومن المرحلة الحالية على حلقة كبيرة مع عدّ تنازلي.
 • اضبط طول السِت بلمسة واحدة: 60 و90 و120 و240 دقيقة.
 • شاهد الطقس ووقتَي الشروق والغروب لموقعك على شاشة المؤقت.
 
-الجدول الزمني
-• أدِر جميع الدي جي والفترات الزمنية في التشكيلة على خط زمني واحد.
-• ابدأ الوضع المباشر ليُعاد توقيت التشكيلة كلها من لحظة لمستك.
-• يظهر الدي جي التالي ووقت التبديل دائمًا، ويمكنك اختيار البدء تلقائيًا في الوقت المحدد.
-• الجدول الزمني متاح على iPad وعلى iPhone Duo مفتوحًا.
-
-تدفق السِت
+خطّط السِت قسمًا بقسم.
 • قسّم الحلقة إلى مقدمة وتصاعد وذروة وختام، واسحب لتعديلها.
 • ابدأ بتنسيق مفتوح من 4 مراحل، وطبّق اقتراحًا حسب النوع الموسيقي متى شئت.
 
-FX
+مؤثرات FX بلا وحدة مؤثرات.
 • 18 مؤثرًا في خمسة تبويبات: DELAY وREVERB وMOD وFILTER وGLITCH.
 • DELAY: مؤثر Delay بأوضاع Tape وBBD وHi-Fi وClean وGhost، إضافة إلى Echo وDub Echo وShift Echo وMulti Tap وDigi Echo.
 • REVERB: مؤثر Reverb بتسع مساحات من Room وPlate إلى Shimmer وSpring، إضافة إلى Space لأجواء طويلة تتبع الإيقاع.
@@ -637,10 +671,21 @@ FX
 • اضبط قيمًا مثل feedback وmix بدقة، وأضف مؤثرًا ثانيًا متسلسلًا.
 • لكل مؤثر بطاقة تشرح صوته ومتى تستخدمه، ودليل خطوة بخطوة يرافقك في المرة الأولى.
 
-التسجيل
+التسجيل بلا جهاز تسجيل.
 • سجّل مخرج الماستر من المكسر مع المؤثرات في ملف WAV بدقة 48 كيلوهرتز/24 بت.
 • تابع التسجيل عبر موجة حية لآخر 30 ثانية، ونظرة عامة على السِت كاملًا، ومقياس لمستوى الدخل.
 • أضف علامات أثناء التسجيل واقفل الشاشة.
+
+كبيرة بما يكفي لقراءتها في البوث.
+• على iPad وiPhone Duo المفتوح، ينتقل maki إلى تخطيطات أكبر مع الجدول الزمني.
+• عند طيّه، يواصل iPhone Duo عرض المؤقت على شاشته الخارجية.
+• تبقى الشاشة مضاءة ما دام maki نشطًا.
+
+أوقات السِت تتبع الجدول الزمني.
+• أدِر جميع الدي جي والفترات الزمنية في التشكيلة على خط زمني واحد.
+• ابدأ الوضع المباشر ليُعاد توقيت التشكيلة كلها من لحظة لمستك.
+• يظهر الدي جي التالي ووقت التبديل دائمًا، ويمكنك اختيار البدء تلقائيًا في الوقت المحدد.
+• الجدول الزمني متاح على iPad وعلى iPhone Duo مفتوحًا.
 
 توصيل المكسر
 • يتعرّف maki على المكسر بمجرد توصيله عبر USB.
@@ -655,8 +700,8 @@ FX
 التواصل: admin@trailmagic.co.kr""")
 
 L["zh-Hans"] = dict(asc="중국어(간체)", path="/zh-hans/",
-subtitle="时间表 · 演出流程 · 混音台连接",
-promo="DJ 演出计时器、时间表、FX 和录音，集于一个应用。",
+subtitle="现场演出导航",
+promo="计时器、录音机、效果器都不用再带了。剩余时间、演出流程、FX 和主输出录音，用手机上的一个应用全搞定。maki，你的现场演出导航。",
 keywords="演出,时间表,阵容,倒计时,效果器,混音台,录音,打碟,流程,节拍,bpm",
 whats_new="""全新混音台风格 FX
 • 5 个标签共 18 种效果：DELAY、REVERB、MOD、FILTER 和 GLITCH。
@@ -674,24 +719,18 @@ whats_new="""全新混音台风格 FX
 时间表
 • 已保存的时间表可从现在开始，也可保留预定时间。
 • 在展开的设备上以更大的布局显示时间表。""",
-description="""用 maki 管理 DJ 演出的时间与结构，连接混音台后还能在同一个应用里使用 FX 和录音。剩余时间、时间表和演出流程尽在一屏；通过 USB 连接混音台，即可添加效果并录制主输出。适用于 iPhone、iPad 和 iPhone Duo。
+description="""计时器、录音机和效果器都可以留在家里。maki 把剩余时间、演出流程和时间表放在一个屏幕上；通过 USB 连接混音台后，FX 和主输出录音也一并搞定，全部在手机上完成。适用于 iPhone、iPad 和 iPhone Duo 的现场演出导航。
 
-演出计时器
+剩余时间一目了然
 • 大圆环和倒计时显示演出及当前段落的剩余时间。
 • 60、90、120、240 分钟预设，一键设定演出时长。
 • 在计时器界面查看当前位置的天气和日出日落时间。
 
-时间表
-• 在一条时间线上管理阵容中的所有 DJ 和时段。
-• 开始现场模式后，整个阵容按你点击的时刻重新排时。
-• 始终显示下一位 DJ 和交接时间，也可设置在预定时间自动开始。
-• 时间表适用于 iPad 和展开的 iPhone Duo。
-
-演出流程
+演出流程分段规划
 • 在圆环上划分开场、渐强、高潮、收尾，拖动即可调整。
 • 从 4 段开放格式开始，需要时再应用按风格推荐的流程。
 
-FX
+不用笨重的效果器，一部手机就能加 FX
 • 5 个标签共 18 种效果：DELAY、REVERB、MOD、FILTER 和 GLITCH。
 • DELAY：Delay（Tape、BBD、Hi-Fi、Clean、Ghost 模式），以及 Echo、Dub Echo、Shift Echo、Multi Tap 和 Digi Echo。
 • REVERB：Reverb 提供 9 种空间，从 Room、Plate 到 Shimmer、Spring，还有跟随节拍的长氛围效果 Space。
@@ -701,10 +740,21 @@ FX
 • 可细调 feedback、mix 等参数，并串联第二个效果。
 • 每种效果都有卡片介绍声音和适用场景，首次使用时有分步引导。
 
-录音
+不用录音机，一部手机就能录音
 • 将混音台主输出连同 FX 录制为 48 kHz/24-bit WAV 文件。
 • 通过最近 30 秒的实时波形、整场概览和输入电平表查看录音状态。
 • 录音时可添加标记并锁定屏幕。
+
+在 DJ 台也看得清的大屏幕
+• 在 iPad 和展开的 iPhone Duo 上，maki 会切换为带时间表的大屏布局。
+• 折叠时，iPhone Duo 仍会在外屏上显示计时器。
+• maki 运行时屏幕保持常亮。
+
+演出时间随时间表自动调整
+• 在一条时间线上管理阵容中的所有 DJ 和时段。
+• 开始现场模式后，整个阵容按你点击的时刻重新排时。
+• 始终显示下一位 DJ 和交接时间，也可设置在预定时间自动开始。
+• 时间表适用于 iPad 和展开的 iPhone Duo。
 
 混音台连接
 • 通过 USB 连接后，maki 会自动识别混音台。
@@ -719,8 +769,8 @@ maki 可免费下载，maki Pro 为一次性购买。
 联系：admin@trailmagic.co.kr""")
 
 L["zh-Hant"] = dict(asc="중국어(번체)", path="/zh-hant/",
-subtitle="時間表 · 演出流程 · 混音台連接",
-promo="DJ 演出計時器、時間表、FX 與錄音，一個 App 全搞定。",
+subtitle="現場演出導航",
+promo="計時器、錄音機、效果器都不用再帶了。剩餘時間、演出流程、FX 和主輸出錄音，用手機上的一個 App 全搞定。maki，你的現場演出導航。",
 keywords="演出,時間表,陣容,倒數,效果器,混音台,錄音,打碟,流程,節拍,bpm",
 whats_new="""全新混音台風格 FX
 • 5 個分頁共 18 種效果：DELAY、REVERB、MOD、FILTER 和 GLITCH。
@@ -738,24 +788,18 @@ whats_new="""全新混音台風格 FX
 時間表
 • 已儲存的時間表可從現在開始，也可保留預定時間。
 • 在展開的裝置上以更大的版面顯示時間表。""",
-description="""用 maki 管理 DJ 演出的時間與結構，連接混音台後還能在同一個 App 裡使用 FX 和錄音。剩餘時間、時間表和演出流程一目了然；透過 USB 連接混音台，即可加上效果並錄製主輸出。支援 iPhone、iPad 和 iPhone Duo。
+description="""計時器、錄音機和效果器都可以留在家裡。maki 把剩餘時間、演出流程和時間表放在同一個畫面；透過 USB 連接混音台後，FX 和主輸出錄音也一起搞定，全部用手機完成。適用於 iPhone、iPad 和 iPhone Duo 的現場演出導航。
 
-演出計時器
+剩餘時間一目了然
 • 大圓環和倒數顯示演出及目前段落的剩餘時間。
 • 60、90、120、240 分鐘預設，一鍵設定演出長度。
 • 在計時器畫面查看目前位置的天氣與日出日落時間。
 
-時間表
-• 在一條時間軸上管理陣容中的所有 DJ 和時段。
-• 開始現場模式後，整個陣容會依你點擊的時刻重新排時。
-• 隨時顯示下一位 DJ 和交接時間，也可設定在預定時間自動開始。
-• 時間表適用於 iPad 和展開的 iPhone Duo。
-
-演出流程
+演出流程分段規劃
 • 在圓環上劃分開場、漸強、高潮、收尾，拖曳即可調整。
 • 從 4 段開放格式開始，需要時再套用依曲風推薦的流程。
 
-FX
+不用笨重的效果器，一支手機就能加 FX
 • 5 個分頁共 18 種效果：DELAY、REVERB、MOD、FILTER 和 GLITCH。
 • DELAY：Delay（Tape、BBD、Hi-Fi、Clean、Ghost 模式），以及 Echo、Dub Echo、Shift Echo、Multi Tap 和 Digi Echo。
 • REVERB：Reverb 提供 9 種空間，從 Room、Plate 到 Shimmer、Spring，還有跟隨節拍的長氛圍效果 Space。
@@ -765,10 +809,21 @@ FX
 • 可微調 feedback、mix 等參數，並串接第二個效果。
 • 每種效果都有卡片介紹聲音和適用時機，第一次使用時有逐步導覽。
 
-錄音
+不用錄音機，一支手機就能錄音
 • 將混音台主輸出連同 FX 錄製成 48 kHz/24-bit WAV 檔案。
 • 透過最近 30 秒的即時波形、整場總覽和輸入音量表查看錄音狀態。
 • 錄音時可加入標記並鎖定螢幕。
+
+在 DJ 台也看得清楚的大螢幕
+• 在 iPad 和展開的 iPhone Duo 上，maki 會切換成附有時間表的大畫面版面。
+• 折起來時，iPhone Duo 仍會在外螢幕顯示計時器。
+• maki 運作時螢幕會保持亮著。
+
+演出時間隨時間表自動調整
+• 在一條時間軸上管理陣容中的所有 DJ 和時段。
+• 開始現場模式後，整個陣容會依你點擊的時刻重新排時。
+• 隨時顯示下一位 DJ 和交接時間，也可設定在預定時間自動開始。
+• 時間表適用於 iPad 和展開的 iPhone Duo。
 
 混音台連接
 • 透過 USB 連接後，maki 會自動辨識混音台。
