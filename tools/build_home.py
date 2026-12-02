@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the 12 language homepages and sitemap.xml from tools/home_i18n.py.
+"""Build the 16 language homepages (the app's languages) and sitemap.xml from tools/home_i18n.py.
 
 Run from the repository root:  python3 tools/build_home.py
 Writes index.html (Korean, root), <code>/index.html for every other language, and sitemap.xml.
@@ -41,7 +41,8 @@ REDIRECT = """  <script>
         var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
         for (var i = 0; i < list.length; i++) {
           var l = String(list[i]).toLowerCase();
-          if (l.indexOf('zh') === 0) { pick = 'zh-hans'; break; }
+          if (l.indexOf('zh') === 0) { pick = /hant|-tw|-hk|-mo/.test(l) ? 'zh-hant' : 'zh-hans'; break; }
+          if (l.indexOf('in') === 0 && (l.length === 2 || l.charAt(2) === '-')) { pick = 'id'; break; }
           if (l.indexOf('pt') === 0) { pick = 'pt-br'; break; }
           if (P[l.split('-')[0]]) { pick = l.split('-')[0]; break; }
         }
@@ -80,7 +81,7 @@ def footer_langs(L):
 
 def feature(L, i):
     f = L["f"][i]
-    code = L["code"]
+    code = L.get("img", L["code"])
     media = [("phone", "iphone-timer", 786, 1704), ("tablet", "ipad-timetable", 1700, 1116), ("phone", "iphone-flow", 786, 1704),
              ("tablet", "ipad-fx", 1700, 1116), ("tablet", "ipad-rec", 1700, 1116), ("phone", "iphone-guide", 786, 1704)][i]
     flip = " flip" if i % 2 else ""
@@ -100,6 +101,7 @@ def feature(L, i):
 
 def page(L):
     code, path = L["code"], L["path"]
+    img = L.get("img", code)
     url = SITE + path
     support, privacy = docs_for(L)
     og_img = "og-ko.png" if code == "ko" else "og-en.png"
@@ -118,10 +120,11 @@ def page(L):
     facts = "\n".join(f"          <li><b>{b}</b><span>{s}</span></li>" for b, s in L["facts"])
     steps = "\n".join(f"              <li>{s}</li>" for s in L["steps"])
     features = "\n\n".join(feature(L, i) for i in range(6))
+    dir_attr = f' dir="{L["dir"]}"' if L.get("dir") else ""
     redirect = REDIRECT % json.dumps({o["code"]: o["path"] for o in LANGS}) if code == "ko" else ""
 
     return f"""<!doctype html>
-<html lang="{L["html_lang"]}">
+<html lang="{L["html_lang"]}"{dir_attr}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -185,9 +188,9 @@ def page(L):
         </div>
         <p class="note">{L["note"]}</p>
         <div class="hero-phones">
-          <div class="phone side"><img src="/assets/img/{code}-iphone-flow.webp" width="786" height="1704" alt="{e(L["alt_flow"])}" fetchpriority="low"></div>
-          <div class="phone mid"><img src="/assets/img/{code}-iphone-timer.webp" width="786" height="1704" alt="{e(L["alt_timer"])}" fetchpriority="high"></div>
-          <div class="phone side"><img src="/assets/img/{code}-iphone-fx.webp" width="786" height="1704" alt="{e(L["alt_fx"])}" fetchpriority="low"></div>
+          <div class="phone side"><img src="/assets/img/{img}-iphone-flow.webp" width="786" height="1704" alt="{e(L["alt_flow"])}" fetchpriority="low"></div>
+          <div class="phone mid"><img src="/assets/img/{img}-iphone-timer.webp" width="786" height="1704" alt="{e(L["alt_timer"])}" fetchpriority="high"></div>
+          <div class="phone side"><img src="/assets/img/{img}-iphone-fx.webp" width="786" height="1704" alt="{e(L["alt_fx"])}" fetchpriority="low"></div>
         </div>
       </div>
     </section>
@@ -303,6 +306,22 @@ def page(L):
 """
 
 
+RETIRED = ["ms"]
+RETIRED_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=/en/">
+  <link rel="canonical" href="https://maki-site.onrender.com/en/">
+  <title>maki — DJ Timer, FX &amp; Recorder</title>
+  <script>location.replace('/en/' + location.hash);</script>
+</head>
+<body><p><a href="/en/">maki — DJ Timer, FX &amp; Recorder</a></p></body>
+</html>
+"""
+
+
 def sitemap():
     urls = [o["path"] for o in LANGS] + ["/support/", "/en/support/", "/privacy/", "/en/privacy/"]
     rows = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in urls)
@@ -317,12 +336,20 @@ def main():
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(page(L))
         for img in ("iphone-timer", "iphone-flow", "iphone-fx", "iphone-guide", "ipad-timetable", "ipad-fx", "ipad-rec"):
-            if not os.path.exists(os.path.join(ROOT, "assets/img", f'{L["code"]}-{img}.webp')):
-                sys.exit(f'missing image: {L["code"]}-{img}.webp')
+            pre = L.get("img", L["code"])
+            if not os.path.exists(os.path.join(ROOT, "assets/img", f'{pre}-{img}.webp')):
+                sys.exit(f'missing image: {pre}-{img}.webp')
         print("wrote", rel)
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write(sitemap())
     print("wrote sitemap.xml")
+    # Retired pages (languages the app does not ship): keep the address working, send visitors to English.
+    for code in RETIRED:
+        out = os.path.join(ROOT, code, "index.html")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "w", encoding="utf-8") as fh:
+            fh.write(RETIRED_PAGE)
+        print("wrote", code + "/index.html (redirect to /en/)")
 
 
 if __name__ == "__main__":
