@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>maki Support — Mixer setup, FX, Recording &amp; Timetables | Trail Magic</title>
+  <meta name="description" content="How to use maki and get help: mixer setup, FX, recording, the set timer, iPad timetables, history and restoring Pro.">
+  <link rel="canonical" href="https://maki-site.onrender.com/en/support/">
+  <link rel="alternate" hreflang="ko" href="https://maki-site.onrender.com/support/">
+  <link rel="alternate" hreflang="en" href="https://maki-site.onrender.com/en/support/">
+  <meta name="theme-color" content="#080808">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="maki / Trail Magic">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://maki-site.onrender.com/en/support/">
+  <meta property="og:title" content="maki Support">
+  <meta property="og:description" content="How to use maki and get help.">
+  <meta property="og:image" content="https://maki-site.onrender.com/assets/img/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/en/" aria-label="maki home">
+        <img src="/assets/img/app-icon-512.png" alt="" width="34" height="34">
+        <span><b>maki</b><small>BY TRAIL MAGIC</small></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a class="hide-sm" href="/en/#features">Features</a>
+        <a href="/en/support/" aria-current="page">Support</a>
+        <a class="hide-sm" href="/en/privacy/">Privacy</a>
+        <a class="lang" href="/support/" hreflang="ko" lang="ko" aria-label="한국어로 보기">KO</a>
+        <a class="get" href="https://apps.apple.com/app/id6826535242" rel="noopener">Get</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="doc-hero">
+      <div class="wrap">
+        <span class="kicker">Support</span>
+        <h1>Less friction.<br>Back to the set.</h1>
+        <p>How to use maki and how to reach us.</p>
+      </div>
+    </section>
+
+    <div class="wrap doc">
+      <aside>
+        <nav aria-label="Support contents">
+          <a href="#contact">Contact</a>
+          <a href="#mixer">Mixer, FX &amp; recording</a>
+          <a href="#timer">Timer &amp; set flow</a>
+          <a href="#timetable">Timetable &amp; history</a>
+          <a href="#weather">Weather &amp; permissions</a>
+          <a href="#pro">Free features &amp; Pro</a>
+        </nav>
+      </aside>
+
+      <article>
+        <h2 id="contact">Contact</h2>
+        <div class="contact-card">
+          <div><b>Support &amp; privacy</b><span>Trail Magic · Minkyu Lee · mk@studiowonderland.org</span></div>
+          <a class="btn btn-primary" href="mailto:mk@studiowonderland.org?subject=maki%20support">Send email</a>
+        </div>
+        <p>Please include your device model, iOS and app version, and the steps that lead to the problem. A cropped screenshot helps. You don't need to send your full history or audio.</p>
+        <p class="meta">Updated 2 December 2026. Mixer, FX and recording topics added. Some answers were written for iOS 1.0.2 and may differ slightly from the latest version.</p>
+
+        <h2 id="mixer">Mixer, FX &amp; recording</h2>
+        <div class="faq">
+          <details>
+            <summary>Which mixers can I use?</summary>
+            <div class="answer">
+              <p>FX and recording currently work with an Allen &amp; Heath Xone:96 connected over USB. Every mixer routes USB audio differently, so we add mixers one at a time after testing them in person.</p>
+              <p>The set timer, timetable and set flow work without a mixer. If you'd like your mixer supported, email us.</p>
+            </div>
+          </details>
+          <details>
+            <summary>My mixer isn't detected.</summary>
+            <div class="answer">
+              <p>Please check, in order:</p>
+              <ul>
+                <li>The USB cable supports data, not just charging</li>
+                <li>The mixer is powered on and connected directly to your device</li>
+                <li>No other audio app is using the mixer</li>
+                <li>The status in the mixer bar at the top (searching · detected · reason it failed)</li>
+              </ul>
+              <p>You can try again from the setup guide. If it still isn't detected, email us with your device, iOS and app version.</p>
+            </div>
+          </details>
+          <details>
+            <summary>I can't hear the FX.</summary>
+            <div class="answer">
+              <ul>
+                <li>Turn up SEND 1 on the channels you want to effect. The more you turn it up, the more goes to maki FX.</li>
+                <li>The FX sound comes back on the RETURN A channel. Make sure its fader is up.</li>
+                <li>Keep SEND 1 on the RETURN A channel at 0. Turning it up feeds the FX back into itself and causes howling.</li>
+                <li>Check that ON is lit on the FX screen.</li>
+              </ul>
+              <p>The setup guide in the app shows the same steps on an illustration of the mixer and checks that the signal is coming in.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Do I need SEND 2 on every channel to record the FX?</summary>
+            <div class="answer">
+              <p>No. Set the mixer's USB 11/12 to MST and maki records the master output. The FX coming back on RETURN A is mixed into the master, so it's recorded too. You don't need SEND 2 on each channel.</p>
+              <p>When you tap REC, a short checklist appears before recording starts.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Where are recordings saved?</summary>
+            <div class="answer">
+              <p>Recordings are saved to your device as 48 kHz / 24-bit WAV files. maki doesn't send recordings to the developer's servers. The recording screen shows how much storage is left.</p>
+            </div>
+          </details>
+        </div>
+
+        <h2 id="timer">Timer &amp; set flow</h2>
+        <div class="faq">
+          <details>
+            <summary>How do I plan a set?</summary>
+            <div class="answer">
+              <p>In Flow, choose the length of your set and split intro, build-up, peak and finish on the ring. Use the 60, 90, 120 and 240-minute presets or set your own length.</p>
+              <p>A set starts as an open format with four segments. Picking a genre doesn't change it until you tap "Use suggestion", and a suggestion never replaces a flow you edited yourself.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why is BPM blank or shown as HOLD?</summary>
+            <div class="answer">
+              <p>With listening on, maki estimates BPM from the sound reaching your device. Before the first confirmed reading, the value may be blank. HOLD is the last confirmed value, not a fresh measurement; it stays through breakdowns and silence and changes when a new valid BPM is confirmed.</p>
+              <p>One decimal place doesn't mean ±0.1 BPM accuracy. Half- and double-time rhythms, blends and room noise can cause errors.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What is the last-song cue?</summary>
+            <div class="answer">
+              <p>It marks your chosen lead time before the planned end of a set or DJ slot. It doesn't identify the final track. Optional background alerts are silent and don't turn on or bypass Focus.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How does track history (Shazam) work?</summary>
+            <div class="answer">
+              <p>Optional Shazam history uses microphone permission and a connection. Some tracks, edits and blends don't match, and the time a result arrives can differ from when the track actually started or ended.</p>
+              <p>Tapping Apple Music on a saved track may send its saved Shazam song ID to Apple's ShazamKit service to get the official link. This only runs when you tap and never sends raw audio.</p>
+            </div>
+          </details>
+        </div>
+
+        <h2 id="timetable">Timetable &amp; history</h2>
+        <div class="faq">
+          <details>
+            <summary>How do I run an iPad timetable?</summary>
+            <div class="answer">
+              <p>Set the event name, date and time zone, then each DJ's start and end time. An end time earlier than the start time means the next day.</p>
+              <p>Tap Start live and maki re-times the whole lineup from that moment, keeping each slot's length, and shows the current DJ's time left and who's up next. The timetable doesn't start your personal timer or turn on the microphone, Shazam or location.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What does stage history keep?</summary>
+            <div class="answer">
+              <p>It keeps the planned schedule, the periods maki actually observed while on screen, and the gaps it couldn't observe, separately. Time spent closed or in the background is never filled in by guesswork. Environment details describe the device's location, which may differ from the venue.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I delete stage history or free up space?</summary>
+            <div class="answer">
+              <p>In Stage history, choose Manage history, pick a completed run and check the event, date, run times and time zone before deleting. Active or unfinished runs can't be deleted. Deleting can't be undone, and deleting a schedule is separate from deleting a run.</p>
+              <p>Up to 128 stage runs are kept and none are removed automatically. When you reach the limit, delete completed runs you no longer need.</p>
+            </div>
+          </details>
+        </div>
+
+        <h2 id="weather">Weather &amp; permissions</h2>
+        <div class="faq">
+          <details>
+            <summary>Why don't I see weather, sunrise or sunset?</summary>
+            <div class="answer">
+              <p>Location permission, connection, data validity, a failed lookup or polar conditions can leave it blank. A failed lookup never stops the timer or saving your set.</p>
+              <p>Forecasts are summarized from <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" rel="noopener">MET Norway</a> data (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>) and aren't venue measurements. Sunrise and sunset are approximate on-device calculations.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What happens if I leave the app or deny permissions?</summary>
+            <div class="answer">
+              <p>The timer and on-device history work without microphone or location permission. While the app is inactive or in the background, audio analysis, track recognition and weather lookups stop. Keep Screen On applies to auto-lock while the app is active; it doesn't block the power button.</p>
+            </div>
+          </details>
+        </div>
+
+        <h2 id="pro">Free features &amp; Pro</h2>
+        <div class="faq">
+          <details>
+            <summary>What's free and what's in Pro?</summary>
+            <div class="answer">
+              <p>maki is free to download, with the basic timer and progress display, suggested flows and history. maki Pro is a one-time purchase that unlocks more. See what's included and the local price on the purchase screen in the app.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How does the Pro trial count?</summary>
+            <div class="answer">
+              <p>The Pro trial gives 10 completed custom sets or timetable events on the current install. DJ changeovers within an event don't count separately. Previews, cancellations, early stops and interrupted sessions don't use a trial. Reinstalling and other devices each get their own trial.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I restore a Pro purchase?</summary>
+            <div class="answer">
+              <p>Go to Settings → maki Pro → Restore Purchases. Apple may ask you to verify the purchase account. If an existing purchase can't be verified yet, access is kept and you won't be asked to buy again.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="row">
+        <div><a class="brand" href="/en/"><img src="/assets/img/app-icon-512.png" alt="" width="34" height="34"><span><b>maki</b><small>BY TRAIL MAGIC</small></span></a></div>
+        <nav aria-label="Footer">
+          <a href="/en/support/">Support</a>
+          <a href="/en/privacy/">Privacy Policy</a>
+          <a href="https://apps.apple.com/app/id6826535242" rel="noopener">App Store</a>
+          <a href="mailto:mk@studiowonderland.org">mk@studiowonderland.org</a>
+          <a href="/support/" hreflang="ko" lang="ko">한국어</a>
+        </nav>
+      </div>
+      <p class="legal">© 2026 Trail Magic · Minkyu Lee. Allen &amp; Heath and Xone are trademarks of their respective owners; maki is not affiliated with Allen &amp; Heath.</p>
+    </div>
+  </footer>
+</body>
+</html>
