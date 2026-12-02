@@ -19,7 +19,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=2">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=2">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +32,7 @@
         <a class="hide-sm" href="/en/#features">Features</a>
         <a class="hide-sm" href="/en/support/">Support</a>
         <a href="/en/privacy/" aria-current="page">Privacy</a>
-        <a class="lang" href="/privacy/" hreflang="ko" lang="ko" aria-label="한국어로 보기">KO</a>
+        <a class="lang" data-set-lang="ko" href="/privacy/" hreflang="ko" lang="ko" aria-label="한국어로 보기">KO</a>
         <a class="get" href="https://apps.apple.com/app/id6826535242" rel="noopener">Get</a>
       </nav>
     </div>
@@ -107,7 +107,7 @@
         <p>If you sign up for updates on this website, we process the information below. Signing up is optional, and you can use the app and website without it. You must be 16 or older to sign up.</p>
         <div class="table-wrap">
           <table class="table">
-            <tr><th scope="row">What we collect</th><td>Email address, the language (Korean or English) and path of the page you signed up on, your consent and the time you signed up</td></tr>
+            <tr><th scope="row">What we collect</th><td>Email address, the language (for example Korean, English or Japanese) and path of the page you signed up on, your consent and the time you signed up</td></tr>
             <tr><th scope="row">Why</th><td>To email you about maki updates, newly supported mixers and releases</td></tr>
             <tr><th scope="row">How long</th><td>Until you unsubscribe. We delete your entry within 7 days of your request.</td></tr>
             <tr><th scope="row">Service provider</th><td>Supabase runs the database that stores the subscriber list. Data is stored in the Amazon Web Services Seoul (South Korea) region and sent over an encrypted (HTTPS) connection. See the <a href="https://supabase.com/privacy" rel="noopener">Supabase privacy policy</a>.</td></tr>
@@ -120,6 +120,7 @@
         <h2 id="website">This website</h2>
         <p>This website is hosted by Render (Render Services, Inc., United States). To serve web requests, the host may process access information such as your IP address, browser details and request time (<a href="https://render.com/privacy" rel="noopener">Render privacy policy</a>).</p>
         <p>This site uses no analytics, no advertising cookies and no external fonts. Apart from the update email sign-up, it has no feature that receives information you enter. The descriptions of app data above are not descriptions of website access logs.</p>
+        <p>The home page (/) uses your browser's language setting to show the page in a matching language. If you pick a language from the language menu, that choice is kept only in your browser's storage (localStorage) for your next visit and is not sent to us. Clearing your browser's site data removes it.</p>
 
         <h2 id="contact">Contact and changes</h2>
         <p>To access, correct or delete your personal information, to object to processing, or for any privacy question, email admin@trailmagic.co.kr. App history stored only on your device can't be viewed, recovered or deleted remotely by us. You may also have the right to complain to your local data protection authority.</p>
