@@ -3,11 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+  (function () {
+    try {
+      var P = {"ko": "/", "en": "/en/", "ja": "/ja/", "zh-hans": "/zh-hans/", "fr": "/fr/", "es": "/es/", "ms": "/ms/", "hi": "/hi/", "vi": "/vi/", "de": "/de/", "it": "/it/", "pt-br": "/pt-br/"};
+      if (/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) return;
+      var ref = document.referrer || '';
+      if (ref.indexOf(location.origin + '/') === 0) return;
+      var pick = null;
+      try { pick = localStorage.getItem('maki-lang'); } catch (err) {}
+      if (!P[pick]) {
+        pick = 'en';
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < list.length; i++) {
+          var l = String(list[i]).toLowerCase();
+          if (l.indexOf('zh') === 0) { pick = 'zh-hans'; break; }
+          if (l.indexOf('pt') === 0) { pick = 'pt-br'; break; }
+          if (P[l.split('-')[0]]) { pick = l.split('-')[0]; break; }
+        }
+      }
+      if (pick !== 'ko') location.replace(P[pick] + location.search + location.hash);
+    } catch (err) {}
+  })();
+  </script>
   <title>maki — DJ 세트 타이머 · FX · 녹음 | Trail Magic</title>
   <meta name="description" content="DJ 세트 타이머와 타임테이블, 세트 구성, FX, 녹음을 한 앱에서. USB로 믹서를 연결하면 이펙트를 걸고 마스터 출력을 녹음할 수 있어요. iPhone · iPad용 무료 앱.">
   <link rel="canonical" href="https://maki-site.onrender.com/">
   <link rel="alternate" hreflang="ko" href="https://maki-site.onrender.com/">
   <link rel="alternate" hreflang="en" href="https://maki-site.onrender.com/en/">
+  <link rel="alternate" hreflang="ja" href="https://maki-site.onrender.com/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://maki-site.onrender.com/zh-hans/">
+  <link rel="alternate" hreflang="fr" href="https://maki-site.onrender.com/fr/">
+  <link rel="alternate" hreflang="es" href="https://maki-site.onrender.com/es/">
+  <link rel="alternate" hreflang="ms" href="https://maki-site.onrender.com/ms/">
+  <link rel="alternate" hreflang="hi" href="https://maki-site.onrender.com/hi/">
+  <link rel="alternate" hreflang="vi" href="https://maki-site.onrender.com/vi/">
+  <link rel="alternate" hreflang="de" href="https://maki-site.onrender.com/de/">
+  <link rel="alternate" hreflang="it" href="https://maki-site.onrender.com/it/">
+  <link rel="alternate" hreflang="pt-BR" href="https://maki-site.onrender.com/pt-br/">
   <link rel="alternate" hreflang="x-default" href="https://maki-site.onrender.com/en/">
   <meta name="theme-color" content="#080808">
   <meta name="apple-itunes-app" content="app-id=6826535242">
@@ -15,6 +48,16 @@
   <meta property="og:site_name" content="maki / Trail Magic">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="ms_MY">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:url" content="https://maki-site.onrender.com/">
   <meta property="og:title" content="maki — DJ 세트 타이머 · FX · 녹음">
   <meta property="og:description" content="타임테이블 · 세트 구성 · 믹서 연결까지 한 앱에서. iPhone · iPad용 무료 앱.">
@@ -26,7 +69,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=2">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=2">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,10 +78,19 @@
     "operatingSystem": "iOS, iPadOS",
     "applicationCategory": "MusicApplication",
     "description": "DJ 세트 타이머와 타임테이블, 세트 구성, FX, 녹음을 한 앱에서.",
+    "inLanguage": "ko",
     "url": "https://maki-site.onrender.com/",
     "downloadUrl": "https://apps.apple.com/app/id6826535242",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-    "publisher": { "@type": "Organization", "name": "Trail Magic", "email": "admin@trailmagic.co.kr" }
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Trail Magic",
+      "email": "admin@trailmagic.co.kr"
+    }
   }
   </script>
 </head>
@@ -54,7 +106,23 @@
         <a class="hide-sm" href="#features">기능</a>
         <a class="hide-sm" href="/support/">지원</a>
         <a class="hide-sm" href="/privacy/">개인정보</a>
-        <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        <details class="lang-menu">
+          <summary aria-label="언어: 한국어"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></g></svg><span>KO</span></summary>
+          <ul>
+          <li><a href="/" hreflang="ko" lang="ko" data-set-lang="ko" aria-current="true">한국어</a></li>
+          <li><a href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a></li>
+          <li><a href="/ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>
+          <li><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-hans">简体中文</a></li>
+          <li><a href="/fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li>
+          <li><a href="/es/" hreflang="es" lang="es" data-set-lang="es">Español</a></li>
+          <li><a href="/ms/" hreflang="ms" lang="ms" data-set-lang="ms">Bahasa Melayu</a></li>
+          <li><a href="/hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a></li>
+          <li><a href="/vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a></li>
+          <li><a href="/de/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li>
+          <li><a href="/it/" hreflang="it" lang="it" data-set-lang="it">Italiano</a></li>
+          <li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt-br">Português (Brasil)</a></li>
+          </ul>
+        </details>
         <a class="get" href="https://apps.apple.com/app/id6826535242" rel="noopener">받기</a>
       </nav>
     </div>
@@ -241,7 +309,7 @@
           <p class="lead" style="color:var(--muted)">새 믹서 지원, 업데이트 소식을 이메일로 보내드려요. 자주 보내지 않아요.</p>
         </div>
         <form class="news-form reveal" data-subscribe data-lang="ko" novalidate
-          data-messages='{"ok":"구독됐어요. 새 소식이 생기면 메일로 알려드릴게요.","exists":"이미 구독 중인 이메일이에요.","invalid":"이메일 주소를 다시 확인해 주세요.","consent":"소식 수신에 동의해야 구독할 수 있어요.","error":"지금은 구독할 수 없어요. 잠시 후 다시 시도하거나 admin@trailmagic.co.kr로 알려주세요."}'>
+          data-messages="{&quot;ok&quot;: &quot;구독됐어요. 새 소식이 생기면 메일로 알려드릴게요.&quot;, &quot;exists&quot;: &quot;이미 구독 중인 이메일이에요.&quot;, &quot;invalid&quot;: &quot;이메일 주소를 다시 확인해 주세요.&quot;, &quot;consent&quot;: &quot;소식 수신에 동의해야 구독할 수 있어요.&quot;, &quot;error&quot;: &quot;지금은 구독할 수 없어요. 잠시 후 다시 시도하거나 admin@trailmagic.co.kr로 알려주세요.&quot;}">
           <label class="hp" aria-hidden="true">웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="field">
             <label for="email-ko" class="hp">이메일</label>
@@ -269,14 +337,27 @@
           <a href="/privacy/">개인정보 처리방침</a>
           <a href="https://apps.apple.com/app/id6826535242" rel="noopener">App Store</a>
           <a href="mailto:admin@trailmagic.co.kr">admin@trailmagic.co.kr</a>
-          <a href="/en/" hreflang="en" lang="en">English</a>
         </nav>
       </div>
+      <nav class="langs" aria-label="언어">
+        <a href="/" hreflang="ko" lang="ko" data-set-lang="ko" aria-current="true">한국어</a>
+        <a href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a>
+        <a href="/ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a>
+        <a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-hans">简体中文</a>
+        <a href="/fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a>
+        <a href="/es/" hreflang="es" lang="es" data-set-lang="es">Español</a>
+        <a href="/ms/" hreflang="ms" lang="ms" data-set-lang="ms">Bahasa Melayu</a>
+        <a href="/hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a>
+        <a href="/vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a>
+        <a href="/de/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a>
+        <a href="/it/" hreflang="it" lang="it" data-set-lang="it">Italiano</a>
+        <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt-br">Português (Brasil)</a>
+      </nav>
       <p class="legal">© 2026 Trail Magic · 이민규. Allen &amp; Heath와 Xone은 각 소유자의 상표이며, maki는 Allen &amp; Heath와 제휴 관계가 없습니다. App Store는 Apple Inc.의 서비스 표장입니다.</p>
     </div>
   </footer>
 
   <script src="/assets/config.js"></script>
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>
