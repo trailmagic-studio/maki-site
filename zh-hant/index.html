@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>maki — iPhone 和 iPad 的 DJ 計時器、FX 與錄音 | Trail Magic</title>
-  <meta name="description" content="計時器、錄音機、效果器都不用再帶了。剩餘時間、時間表和演出流程一個畫面就看得到，透過 USB 連接混音台，就能加上效果並錄下主輸出。iPhone 和 iPad 免費下載。">
+  <title>maki — 現場演出導航 · DJ 計時器、FX、錄音 | Trail Magic</title>
+  <meta name="description" content="計時器、錄音機、效果器，都不用再帶了。剩餘時間和剩餘曲目、時間表、FX、錄音，一支 iPhone 就夠。">
   <link rel="canonical" href="https://maki-site.onrender.com/zh-hant/">
   <link rel="alternate" hreflang="ko" href="https://maki-site.onrender.com/">
   <link rel="alternate" hreflang="en" href="https://maki-site.onrender.com/en/">
@@ -24,39 +24,26 @@
   <link rel="alternate" hreflang="hi" href="https://maki-site.onrender.com/hi/">
   <link rel="alternate" hreflang="ar" href="https://maki-site.onrender.com/ar/">
   <link rel="alternate" hreflang="x-default" href="https://maki-site.onrender.com/en/">
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#05060b">
+  <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6826535242">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="maki / Trail Magic">
   <meta property="og:locale" content="zh_TW">
-  <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:locale:alternate" content="ja_JP">
-  <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:locale:alternate" content="fr_FR">
-  <meta property="og:locale:alternate" content="es_ES">
-  <meta property="og:locale:alternate" content="de_DE">
-  <meta property="og:locale:alternate" content="it_IT">
-  <meta property="og:locale:alternate" content="pt_BR">
-  <meta property="og:locale:alternate" content="nl_NL">
-  <meta property="og:locale:alternate" content="id_ID">
-  <meta property="og:locale:alternate" content="ms_MY">
-  <meta property="og:locale:alternate" content="vi_VN">
-  <meta property="og:locale:alternate" content="th_TH">
-  <meta property="og:locale:alternate" content="hi_IN">
-  <meta property="og:locale:alternate" content="ar_AR">
   <meta property="og:url" content="https://maki-site.onrender.com/zh-hant/">
-  <meta property="og:title" content="maki — DJ 計時器 · FX · 錄音">
-  <meta property="og:description" content="計時器、錄音機、效果器都不用再帶了。時間表、演出流程、FX 和錄音，一個 App 全搞定。iPhone 和 iPad 免費下載。">
-  <meta property="og:image" content="https://maki-site.onrender.com/assets/img/og-en.png?v=2">
+  <meta property="og:title" content="maki — 現場演出導航">
+  <meta property="og:description" content="計時器、錄音機、效果器，都不用再帶了。">
+  <meta property="og:image" content="https://maki-site.onrender.com/assets/img/og-v11-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="maki — 現場演出導航">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/assets/img/app-icon.svg?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=2">
-  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=2">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="/assets/site.css?v=4">
+  <meta name="twitter:image" content="https://maki-site.onrender.com/assets/img/og-v11-en.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/next.css?v=5">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,7 +51,7 @@
     "name": "maki",
     "operatingSystem": "iOS, iPadOS",
     "applicationCategory": "MusicApplication",
-    "description": "現場演出導航。DJ 演出計時器、時間表、演出流程、FX 和錄音，都在一個 App。",
+    "description": "現場演出導航。剩餘時間和剩餘曲目、時間表、FX、錄音、演出紀錄，盡在一個 App。",
     "inLanguage": "zh-Hant",
     "url": "https://maki-site.onrender.com/zh-hant/",
     "downloadUrl": "https://apps.apple.com/app/id6826535242",
@@ -83,234 +70,164 @@
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
+  <div class="aura" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/zh-hant/" aria-label="maki 首頁">
-        <img class="wordmark" src="/assets/img/logo-wordmark.svg" alt="maki" width="79" height="30"><small>BY TRAIL MAGIC</small>
-      </a>
+      <a class="brand" href="../zh-hant/" aria-label="maki 首頁"><img class="wordmark" src="../assets/img/wordmark.svg" alt="maki" width="109" height="38"></a>
       <nav class="nav" aria-label="主選單">
-        <a class="hide-sm" href="#features">功能</a>
-        <a class="hide-sm" href="/en/support/">支援</a>
-        <a class="hide-sm" href="/en/privacy/">隱私權</a>
-        <details class="lang-menu">
-          <summary aria-label="語言: 繁體中文"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></g></svg><span>繁中</span></summary>
-          <ul>
-          <li><a href="/" hreflang="ko" lang="ko" data-set-lang="ko">한국어</a></li>
-          <li><a href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a></li>
-          <li><a href="/ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>
-          <li><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-hans">简体中文</a></li>
-          <li><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh-hant" aria-current="true">繁體中文</a></li>
-          <li><a href="/fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li>
-          <li><a href="/es/" hreflang="es" lang="es" data-set-lang="es">Español</a></li>
-          <li><a href="/de/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li>
-          <li><a href="/it/" hreflang="it" lang="it" data-set-lang="it">Italiano</a></li>
-          <li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt-br">Português (Brasil)</a></li>
-          <li><a href="/nl/" hreflang="nl" lang="nl" data-set-lang="nl">Nederlands</a></li>
-          <li><a href="/id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li>
-          <li><a href="/ms/" hreflang="ms" lang="ms" data-set-lang="ms">Bahasa Melayu</a></li>
-          <li><a href="/vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a></li>
-          <li><a href="/th/" hreflang="th" lang="th" data-set-lang="th">ไทย</a></li>
-          <li><a href="/hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a></li>
-          <li><a href="/ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a></li>
-          </ul>
-        </details>
-        <a class="get" href="https://apps.apple.com/app/id6826535242" rel="noopener">取得</a>
+          <a class="hide-sm" href="#features">功能</a>
+          <a class="hide-sm" href="#mixer">混音台</a>
+          <a class="hide-sm" href="#news">消息</a>
+          <details class="lang-menu">
+            <summary aria-label="語言: 繁體中文"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></g></svg><span>繁中</span></summary>
+            <ul>
+            <li><a href="../" hreflang="ko" lang="ko" data-set-lang="ko">한국어</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>
+            <li><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-hans">简体中文</a></li>
+            <li><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh-hant" aria-current="true">繁體中文</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li>
+            <li><a href="../es/" hreflang="es" lang="es" data-set-lang="es">Español</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a></li>
+            <li><a href="../it/" hreflang="it" lang="it" data-set-lang="it">Italiano</a></li>
+            <li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt-br">Português (Brasil)</a></li>
+            <li><a href="../nl/" hreflang="nl" lang="nl" data-set-lang="nl">Nederlands</a></li>
+            <li><a href="../id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li>
+            <li><a href="../ms/" hreflang="ms" lang="ms" data-set-lang="ms">Bahasa Melayu</a></li>
+            <li><a href="../vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a></li>
+            <li><a href="../th/" hreflang="th" lang="th" data-set-lang="th">ไทย</a></li>
+            <li><a href="../hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a></li>
+            <li><a href="../ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a></li>
+            </ul>
+          </details>
+        <a class="btn btn-sm btn-grad" href="https://apps.apple.com/app/id6826535242" rel="noopener">取得</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero">
-      <div class="wrap">
-        <span class="eyebrow"><i></i>現場演出導航</span>
-        <h1>計時器、錄音機、效果器，<br><em>都不用再帶了。</em></h1>
-        <p class="lead">一台 iPhone 或 iPad 就夠了。剩餘時間和演出流程一目了然，透過 USB 連接混音台，就能加上效果並錄下主輸出。</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6826535242" rel="noopener">
-            <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            在 App Store 免費下載
-          </a>
-          <a class="btn btn-ghost" href="#news">接收更新消息</a>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i>現場演出導航</span>
+          <h1>計時器、錄音機、效果器，<br><em>都不用再帶了。</em></h1>
+          <div class="ctas">
+            <a class="btn btn-grad" href="https://apps.apple.com/app/id6826535242" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>在 App Store 下載</span></a>
+            <a class="btn btn-glass" href="#news">接收發布消息</a>
+          </div>
         </div>
-        <p class="note">免費下載 · maki Pro 一次購買</p>
-        <div class="hero-phones">
-          <div class="phone side"><img src="/assets/img/en-iphone-flow.webp" width="786" height="1704" alt="流程畫面：把 90 分鐘的演出分成開場、漸強、高潮、收尾的圓環" fetchpriority="low"></div>
-          <div class="phone mid"><img src="/assets/img/en-iphone-timer.webp" width="786" height="1704" alt="計時器畫面：剩餘 98:03、下一段和天氣" fetchpriority="high"></div>
-          <div class="phone side"><img src="/assets/img/en-iphone-fx.webp" width="786" height="1704" alt="FX 畫面：ECHO 效果與節拍、TAP、ON 按鍵" fetchpriority="low"></div>
+        <div class="hero-visual">
+          <div class="dial" role="img" aria-label="maki 計時器畫面：剩餘 57 分 50 秒，約剩 15 首" data-dial data-total="7200" data-elapsed="3730">
+            <div class="aura-glow" aria-hidden="true"></div>
+            <div class="aura-orb" aria-hidden="true"><span class="mesh"></span></div>
+            <span class="chip chip-mixer" aria-hidden="true"><i></i>Xone:96</span>
+            <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+              <defs>
+                <filter id="lineGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+                <filter id="lineSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+                <filter id="dotGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>
+              </defs>
+              <path class="arc arc-glow" d="M200 16 A184 184 0 1 1 199.99 16" pathLength="1000" stroke-dasharray="518.1 1000" filter="url(#lineGlow)"/>
+              <path class="arc" d="M200 16 A184 184 0 1 1 199.99 16" pathLength="1000" stroke-dasharray="518.1 1000" filter="url(#lineSoft)"/>
+              <g class="dot" data-dot>
+                <circle cx="179.2" cy="382.8" r="17" fill="#ffffff" opacity=".35" filter="url(#dotGlow)"/>
+                <circle cx="179.2" cy="382.8" r="9" fill="#ffffff" opacity=".6" filter="url(#lineSoft)"/>
+                <circle cx="179.2" cy="382.8" r="7" fill="#ffffff"/>
+              </g>
+            </svg>
+            <div class="face" aria-hidden="true">
+              <span class="elapsed">↑ <b data-elapsed-text>62:10</b></span>
+              <span class="remain" data-remain-text>57:50</span>
+              <span class="env"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 4v4m-2-2 2 2 2-2M4.2 12.2l1.4 1M19.8 12.2l-1.4 1"/></g></svg><b>17:18</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z"/></svg><b>3°</b></span>
+            </div>
+            <span class="capsule" aria-hidden="true">約剩 <b>15</b> 首</span>
+            <span class="chip chip-set" aria-hidden="true">120 分鐘演出</span>
+            <span class="chip chip-bpm" aria-hidden="true"><b>128</b> BPM</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="facts" aria-label="重點">
+    <section class="facts" aria-label="maki 顯示的數字">
       <div class="wrap">
         <ul>
-          <li><b>免費下載</b><span>基本功能免費</span></li>
-          <li><b>maki Pro</b><span>一次購買，永久使用</span></li>
-          <li><b>iPhone · iPad</b><span>在 DJ 台也看得清楚的大螢幕</span></li>
-          <li><b>Xone:96</b><span>透過 USB 使用 FX 與錄音</span></li>
+          <li><b>57:50</b><span>剩餘時間</span></li>
+          <li><b><small>約剩</small>15<small>首</small></b><span>依你的節奏計算</span></li>
+          <li><b>+02:10</b><span>超出預定的時間</span></li>
+          <li><b>23:30</b><span>輪到你</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="section" id="features">
+    <section class="section" id="features" aria-label="功能">
       <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Features</span>
-          <h2>DJ 台上需要的，<em>都在一個 App 裡。</em></h2>
-          <p>管理演出的時間與流程，連接混音台還能使用 FX 和錄音。</p>
-        </div>
-
-        <div class="feature reveal">
-          <div>
-            <span class="tag">演出計時器</span>
-            <h3>剩餘時間<em>一目了然</em></h3>
-            <p>大圓環和倒數顯示演出剩餘時間，以及距離下一段還有多久。</p>
-            <ul>
-              <li>60 · 90 · 120 · 240 分鐘預設，一鍵設定演出長度</li>
-              <li>在圓環上查看目前段落和下一段</li>
-              <li>同時顯示目前位置的天氣與日出日落時間</li>
-            </ul>
-          </div>
-          <div class="media"><div class="phone"><img src="/assets/img/en-iphone-timer.webp" width="786" height="1704" alt="iPhone 計時器畫面" loading="lazy"></div></div>
-        </div>
-
-        <div class="feature flip reveal">
-          <div>
-            <span class="tag">時間表 · iPad</span>
-            <h3>演出時間<em>隨時間表自動調整</em></h3>
-            <p>在一條時間軸上管理陣容中所有 DJ 和時段。很適合放在 DJ 台旁的 iPad 上。</p>
-            <ul>
-              <li>開始現場模式後，整個陣容會依你點下的時刻重新排時</li>
-              <li>隨時顯示目前 DJ 的剩餘時間、下一位 DJ 和交接時刻</li>
-              <li>也可以設定在預定時間自動開始</li>
-            </ul>
-          </div>
-          <div class="media"><div class="tablet"><img src="/assets/img/en-ipad-timetable.webp" width="1700" height="1116" alt="iPad 時間表現場畫面：正在演出的 DJ 和下一位 DJ" loading="lazy"></div></div>
-        </div>
-
-        <div class="feature reveal">
-          <div>
-            <span class="tag">演出流程</span>
-            <h3>演出流程<em>分段規劃</em></h3>
-            <p>從開場到收尾，把演出分成幾段事先規劃。</p>
-            <ul>
-              <li>在圓環上劃分開場、漸強、高潮、收尾，拖曳即可調整</li>
-              <li>預設從開放格式（4 段）開始</li>
-              <li>依曲風推薦的流程，只在需要時套用</li>
-            </ul>
-          </div>
-          <div class="media"><div class="phone"><img src="/assets/img/en-iphone-flow.webp" width="786" height="1704" alt="iPhone 流程畫面" loading="lazy"></div></div>
-        </div>
-
-        <div class="feature flip reveal">
-          <div>
-            <span class="tag">FX</span>
-            <h3>不用笨重的效果器，<em>一支手機就能加 FX</em></h3>
-            <p>幫混音台 SEND 送來的聲音加上效果，再送回 RETURN。操作順序和混音台的效果器一樣。</p>
-            <ul>
-              <li>Delay、Echo、Reverb、Chorus、Filter 等 18 種效果</li>
-              <li>選擇效果 → 節拍 → 音量 → TAP → ON</li>
-              <li>X-PAD 按住時才生效，還能串接第二個效果</li>
-              <li>第一次選擇某個效果時，會有使用說明</li>
-            </ul>
-          </div>
-          <div class="media"><div class="tablet"><img src="/assets/img/en-ipad-fx.webp" width="1700" height="1116" alt="iPad FX 畫面：效果、節拍、LEVEL、TAP、ON 按鍵" loading="lazy"></div></div>
-        </div>
-
-        <div class="feature reveal">
-          <div>
-            <span class="tag">錄音</span>
-            <h3>不用錄音機，<em>一支手機就能錄音</em></h3>
-            <p>透過 USB 接收混音台的主輸出，把帶有 FX 的聲音原樣錄到裝置上。</p>
-            <ul>
-              <li>儲存為 48kHz / 24bit WAV 檔案</li>
-              <li>最近 30 秒的即時波形、整場預覽和輸入音量</li>
-              <li>錄音時可加入標記、鎖定螢幕</li>
-            </ul>
-          </div>
-          <div class="media"><div class="tablet"><img src="/assets/img/en-ipad-rec.webp" width="1700" height="1116" alt="iPad 錄音畫面：即時波形與輸入音量" loading="lazy"></div></div>
-        </div>
-
-        <div class="feature flip reveal">
-          <div>
-            <span class="tag">混音台連接</span>
-            <h3>用<em>圖解</em>連接混音台</h3>
-            <p>要轉哪個旋鈕才會有聲音，用混音台圖解一步步告訴你。</p>
-            <ul>
-              <li>USB 插上就自動辨識</li>
-              <li>第一次依步驟圖解引導，之後一個畫面快速檢查</li>
-              <li>App 會檢查輸入訊號並立刻告訴你</li>
-              <li>每個畫面頂端都顯示已連接的混音台和訊號路徑</li>
-            </ul>
-          </div>
-          <div class="media"><div class="phone"><img src="/assets/img/en-iphone-guide.webp" width="786" height="1704" alt="iPhone 混音台連接指南：第 3 步，調高 SEND 1" loading="lazy"></div></div>
-        </div>
+        <ul class="cards">
+          <li class="card glow-timer reveal" id="f-timer">
+            <h3>剩餘時間，<br><em>還有剩餘曲目</em></h3>
+            <img class="shot" src="../assets/img/en-timer.webp?v=5" width="786" height="1704" alt="maki 計時器：剩餘 57:50，約剩 15 首" loading="lazy">
+          </li>
+          <li class="card glow-over reveal" id="f-over">
+            <h3>演出超時，<br><em>也顯示超出多少</em></h3>
+            <img class="shot" src="../assets/img/en-over.webp?v=5" width="786" height="1704" alt="超出預定的計時器：+02:10，最後一首" loading="lazy">
+          </li>
+          <li class="card glow-timetable reveal" id="f-timetable">
+            <h3>跟著時間表<br><em>自動調整時間</em></h3>
+            <img class="shot" src="../assets/img/en-timetable.webp?v=5" width="786" height="1704" alt="maki 時間表：輪到你 23:30–01:00，從這個時段開始演出" loading="lazy">
+          </li>
+          <li class="card glow-fx reveal" id="f-fx">
+            <h3>不用效果器，<br><em>一支手機就能加 FX</em></h3>
+            <div class="shot shot-cycle" data-cycle>
+              <img src="../assets/img/en-fx-1.webp?v=5" width="786" height="1704" alt="maki FX：DELAY、REVERB、FLANGER、FILTER、CRUSH、ROLL 畫面依序切換" class="on" loading="lazy">
+              <img src="../assets/img/en-fx-2.webp?v=5" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
+              <img src="../assets/img/en-fx-3.webp?v=5" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
+              <img src="../assets/img/en-fx-4.webp?v=5" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
+              <img src="../assets/img/en-fx-5.webp?v=5" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
+              <img src="../assets/img/en-fx-6.webp?v=5" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
+            </div>
+          </li>
+          <li class="card glow-rec reveal" id="f-rec">
+            <h3>不用錄音機，<br><em>一支手機就能錄音</em></h3>
+            <img class="shot" src="../assets/img/en-rec.webp?v=5" width="786" height="1704" alt="maki 錄音：00:06:57，即時波形和輸入音量" loading="lazy">
+          </li>
+          <li class="card glow-history reveal" id="f-history">
+            <h3>今晚的演出，<br><em>原樣回顧</em></h3>
+            <img class="shot" src="../assets/img/en-history.webp?v=5" width="786" height="1704" alt="maki 紀錄：12 月 2 日的演出和時間軸" loading="lazy">
+          </li>
+        </ul>
+        <ul class="devices reveal">
+          <li>iPhone</li>
+          <li>iPad</li>
+          <li>iPhone Duo</li>
+          <li>鎖定畫面</li>
+          <li>Apple Watch</li>
+        </ul>
       </div>
     </section>
 
-    <section class="section mixer" id="mixer">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Mixer</span>
-          <h2>支援的混音台</h2>
-          <p>FX 和錄音需要透過 USB 連接混音台。計時器、時間表和演出流程不接混音台也能用。</p>
-        </div>
-        <div class="mixer-grid">
-          <div class="card reveal">
-            <h3>現在可用的混音台</h3>
-            <p>每款混音台的 USB 訊號路徑都不同，所以我們實機測試後逐一支援。</p>
-            <ul class="mixer-list">
-              <li><b>Allen &amp; Heath Xone:96</b><span class="status on">已支援</span></li>
-              <li><span>其他混音台</span><span class="status soon">準備中</span></li>
-            </ul>
-            <p class="fine">希望支援你的混音台？<a href="mailto:admin@trailmagic.co.kr?subject=maki%20mixer%20request">寫信告訴我們</a>。</p>
-          </div>
-          <div class="card reveal">
-            <h3>Xone:96 連接步驟</h3>
-            <ol class="steps">
-              <li>用 USB 連接混音台和 iPhone 或 iPad。</li>
-              <li>調高要加效果的頻道的 SEND 1。</li>
-              <li>FX 聲音會回到 RETURN A 頻道。</li>
-              <li>把 USB 11/12 設為 MST，就能連同 FX 一起錄音。</li>
-            </ol>
-            <p class="fine">App 內的連接指南會用圖解引導每一步。依裝置不同，可能需要 USB-C 線或轉接頭。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section band">
-      <div class="wrap reveal">
-        <img class="icon" src="/assets/img/app-icon-512.png?v=2" width="96" height="96" alt="maki App 圖示">
-        <h2>免費開始，<em>需要時再升級 Pro</em></h2>
-        <p>maki 可免費下載，maki Pro 一次購買即可一直使用。</p>
-        <div class="plans">
-          <div class="card"><b>maki</b><p>免費下載。演出計時器和基本功能馬上就能用。</p></div>
-          <div class="card pro"><b>maki Pro</b><p>一次購買。包含的功能和價格，可在 App 內的購買畫面查看。</p></div>
-        </div>
-        <a class="btn btn-primary" href="https://apps.apple.com/app/id6826535242" rel="noopener">在 App Store 取得</a>
+    <section class="section" id="mixer">
+      <div class="wrap mixer-box reveal">
+        <h2>接上混音台，<br><em>就是效果器和錄音機</em></h2>
+        <ul class="mixer-list">
+          <li><b>Allen &amp; Heath Xone:96</b><span>隨插即用</span></li>
+          <li><b>Pioneer DJ DJM 系列</b><span>設定後使用</span></li>
+        </ul>
       </div>
     </section>
 
     <section class="section news" id="news">
-      <div class="wrap news-box">
-        <div class="reveal">
-          <span class="kicker">Newsletter</span>
-          <h2>新功能和新支援的混音台，<em>第一時間知道</em></h2>
-          <p class="lead" style="color:var(--muted)">支援新混音台或有更新時，我們會用英文 Email 通知你。不會常常寄。</p>
-        </div>
-        <form class="news-form reveal" data-subscribe data-lang="zh-hant" novalidate
-          data-messages="{&quot;ok&quot;: &quot;訂閱成功。有新消息時我們會寄信給你。&quot;, &quot;exists&quot;: &quot;這個 Email 已經訂閱了。&quot;, &quot;invalid&quot;: &quot;請確認 Email 地址。&quot;, &quot;consent&quot;: &quot;需要同意接收 Email 才能訂閱。&quot;, &quot;error&quot;: &quot;目前無法訂閱。請稍後再試，或寄信至 admin@trailmagic.co.kr。&quot;}">
+      <div class="wrap news-box reveal">
+        <h2><em>搶先</em>接收發布消息</h2>
+        <form class="news-form" data-subscribe data-lang="zh-hant" novalidate data-messages="{&quot;ok&quot;: &quot;訂閱成功。有新消息時我們會寄信給你。&quot;, &quot;exists&quot;: &quot;這個 Email 已經訂閱了。&quot;, &quot;invalid&quot;: &quot;請確認 Email 地址。&quot;, &quot;consent&quot;: &quot;需要同意接收 Email 才能訂閱。&quot;, &quot;error&quot;: &quot;目前無法訂閱。請稍後再試，或寄信至 admin@trailmagic.co.kr。&quot;}">
           <label class="hp" aria-hidden="true">網站<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="field">
             <label for="email-zh-hant" class="hp">Email</label>
             <input id="email-zh-hant" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Email 地址" required maxlength="254">
-            <button class="btn btn-primary" type="submit">訂閱</button>
+            <button class="btn btn-grad" type="submit">訂閱</button>
           </div>
           <label class="consent">
             <input type="checkbox" name="consent" required>
-            <span>我已年滿 16 歲，同意透過 Email 接收 maki 更新消息。收集的資料與保存期限請見<a href="/en/privacy/#newsletter">隱私權政策（英文）</a>。可隨時取消訂閱。</span>
+            <span>我已年滿 16 歲，同意透過 Email 接收 maki 更新消息。收集的資料與保存期限請見<a href="https://maki-site.onrender.com/en/privacy/#newsletter">隱私權政策（英文）</a>。可隨時取消訂閱。</span>
           </label>
           <p class="form-msg" data-msg role="status" aria-live="polite"></p>
         </form>
@@ -321,40 +238,22 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="row">
-        <div>
-          <a class="brand" href="/zh-hant/"><img class="wordmark" src="/assets/img/logo-wordmark.svg" alt="maki" width="79" height="30"><small>BY TRAIL MAGIC</small></a>
+        <div class="foot-brand">
+          <a class="brand" href="../zh-hant/"><img class="wordmark" src="../assets/img/wordmark.svg" alt="maki" width="109" height="38"></a>
+          <p class="slogan">maki. Your live set navigator.</p>
         </div>
         <nav aria-label="頁尾選單">
-          <a href="/en/support/">支援（英文）</a>
-          <a href="/en/privacy/">隱私權政策（英文）</a>
+          <a href="https://maki-site.onrender.com/en/support/">支援（英文）</a>
+          <a href="https://maki-site.onrender.com/en/privacy/">隱私權政策（英文）</a>
           <a href="https://apps.apple.com/app/id6826535242" rel="noopener">App Store</a>
           <a href="mailto:admin@trailmagic.co.kr">admin@trailmagic.co.kr</a>
         </nav>
       </div>
-      <nav class="langs" aria-label="語言">
-        <a href="/" hreflang="ko" lang="ko" data-set-lang="ko">한국어</a>
-        <a href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a>
-        <a href="/ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a>
-        <a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-hans">简体中文</a>
-        <a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh-hant" aria-current="true">繁體中文</a>
-        <a href="/fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a>
-        <a href="/es/" hreflang="es" lang="es" data-set-lang="es">Español</a>
-        <a href="/de/" hreflang="de" lang="de" data-set-lang="de">Deutsch</a>
-        <a href="/it/" hreflang="it" lang="it" data-set-lang="it">Italiano</a>
-        <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt-br">Português (Brasil)</a>
-        <a href="/nl/" hreflang="nl" lang="nl" data-set-lang="nl">Nederlands</a>
-        <a href="/id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a>
-        <a href="/ms/" hreflang="ms" lang="ms" data-set-lang="ms">Bahasa Melayu</a>
-        <a href="/vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a>
-        <a href="/th/" hreflang="th" lang="th" data-set-lang="th">ไทย</a>
-        <a href="/hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a>
-        <a href="/ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a>
-      </nav>
-      <p class="legal">© 2026 Trail Magic · Minkyu Lee。Allen &amp; Heath 和 Xone 是其各自所有者的商標，maki 與 Allen &amp; Heath 沒有關聯。App Store 是 Apple Inc. 的服務標章。</p>
+      <p class="legal">© 2026 Trail Magic · Minkyu Lee。Allen &amp; Heath、Xone、Pioneer DJ 和 DJM 是其各自所有者的商標，maki 與這些公司沒有關聯。App Store、iPhone、iPad 和 Apple Watch 是 Apple Inc. 的商標。</p>
     </div>
   </footer>
 
-  <script src="/assets/config.js"></script>
-  <script src="/assets/site.js?v=4" defer></script>
+  <script src="../assets/config.js"></script>
+  <script src="../assets/next.js?v=5" defer></script>
 </body>
 </html>

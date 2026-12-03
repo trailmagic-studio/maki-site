@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>maki — DJ-Timer, FX und Recorder für iPhone und iPad | Trail Magic</title>
-  <meta name="description" content="Kein Timer, Recorder oder Effektgerät im Gepäck. maki zeigt Restzeit, Timetable und Set-Ablauf; schließ dein Mischpult per USB an, um Effekte hinzuzufügen und den Master-Ausgang aufzunehmen. Kostenlos für iPhone und iPad.">
+  <title>maki — Dein Navigator für Live-Sets · DJ-Timer, FX und Recorder | Trail Magic</title>
+  <meta name="description" content="Kein Timer, Recorder oder Effektgerät im Gepäck. Restzeit, verbleibende Tracks, Timetable, FX und Aufnahme – alles auf deinem iPhone.">
   <link rel="canonical" href="https://maki-site.onrender.com/de/">
   <link rel="alternate" hreflang="ko" href="https://maki-site.onrender.com/">
   <link rel="alternate" hreflang="en" href="https://maki-site.onrender.com/en/">
@@ -24,39 +24,26 @@
   <link rel="alternate" hreflang="hi" href="https://maki-site.onrender.com/hi/">
   <link rel="alternate" hreflang="ar" href="https://maki-site.onrender.com/ar/">
   <link rel="alternate" hreflang="x-default" href="https://maki-site.onrender.com/en/">
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#05060b">
+  <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6826535242">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="maki / Trail Magic">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:locale:alternate" content="ja_JP">
-  <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:locale:alternate" content="zh_TW">
-  <meta property="og:locale:alternate" content="fr_FR">
-  <meta property="og:locale:alternate" content="es_ES">
-  <meta property="og:locale:alternate" content="it_IT">
-  <meta property="og:locale:alternate" content="pt_BR">
-  <meta property="og:locale:alternate" content="nl_NL">
-  <meta property="og:locale:alternate" content="id_ID">
-  <meta property="og:locale:alternate" content="ms_MY">
-  <meta property="og:locale:alternate" content="vi_VN">
-  <meta property="og:locale:alternate" content="th_TH">
-  <meta property="og:locale:alternate" content="hi_IN">
-  <meta property="og:locale:alternate" content="ar_AR">
   <meta property="og:url" content="https://maki-site.onrender.com/de/">
-  <meta property="og:title" content="maki — DJ-Timer, FX und Recorder">
-  <meta property="og:description" content="Kein Timer, Recorder oder Effektgerät im Gepäck. Timetable, Set-Ablauf, FX und Aufnahme in einer App. Kostenlos für iPhone und iPad.">
-  <meta property="og:image" content="https://maki-site.onrender.com/assets/img/og-en.png?v=2">
+  <meta property="og:title" content="maki — Dein Navigator für Live-Sets">
+  <meta property="og:description" content="Kein Timer, Recorder oder Effektgerät im Gepäck.">
+  <meta property="og:image" content="https://maki-site.onrender.com/assets/img/og-v11-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="maki — Dein Navigator für Live-Sets">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/assets/img/app-icon.svg?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=2">
-  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=2">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="/assets/site.css?v=4">
+  <meta name="twitter:image" content="https://maki-site.onrender.com/assets/img/og-v11-en.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/next.css?v=5">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,7 +51,7 @@
     "name": "maki",
     "operatingSystem": "iOS, iPadOS",
     "applicationCategory": "MusicApplication",
-    "description": "Dein Navigator für Live-Sets: DJ-Set-Timer, Timetable, Set-Ablauf, FX und Recorder in einer App.",
+    "description": "Dein Navigator für Live-Sets: Restzeit, verbleibende Tracks, Timetable, FX, Aufnahme und Set-Verlauf in einer App.",
     "inLanguage": "de",
     "url": "https://maki-site.onrender.com/de/",
     "downloadUrl": "https://apps.apple.com/app/id6826535242",
@@ -83,234 +70,164 @@
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
+  <div class="aura" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/de/" aria-label="maki Startseite">
-        <img class="wordmark" src="/assets/img/logo-wordmark.svg" alt="maki" width="79" height="30"><small>BY TRAIL MAGIC</small>
-      </a>
+      <a class="brand" href="../de/" aria-label="maki Startseite"><img class="wordmark" src="../assets/img/wordmark.svg" alt="maki" width="109" height="38"></a>
       <nav class="nav" aria-label="Hauptmenü">
-        <a class="hide-sm" href="#features">Funktionen</a>
-        <a class="hide-sm" href="/en/support/">Support</a>
-        <a class="hide-sm" href="/en/privacy/">Datenschutz</a>
-        <details class="lang-menu">
-          <summary aria-label="Sprache: Deutsch"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></g></svg><span>DE</span></summary>
-          <ul>
-          <li><a href="/" hreflang="ko" lang="ko" data-set-lang="ko">한국어</a></li>
-          <li><a href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a></li>
-          <li><a href="/ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>
-          <li><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-hans">简体中文</a></li>
-          <li><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh-hant">繁體中文</a></li>
-          <li><a href="/fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li>
-          <li><a href="/es/" hreflang="es" lang="es" data-set-lang="es">Español</a></li>
-          <li><a href="/de/" hreflang="de" lang="de" data-set-lang="de" aria-current="true">Deutsch</a></li>
-          <li><a href="/it/" hreflang="it" lang="it" data-set-lang="it">Italiano</a></li>
-          <li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt-br">Português (Brasil)</a></li>
-          <li><a href="/nl/" hreflang="nl" lang="nl" data-set-lang="nl">Nederlands</a></li>
-          <li><a href="/id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li>
-          <li><a href="/ms/" hreflang="ms" lang="ms" data-set-lang="ms">Bahasa Melayu</a></li>
-          <li><a href="/vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a></li>
-          <li><a href="/th/" hreflang="th" lang="th" data-set-lang="th">ไทย</a></li>
-          <li><a href="/hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a></li>
-          <li><a href="/ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a></li>
-          </ul>
-        </details>
-        <a class="get" href="https://apps.apple.com/app/id6826535242" rel="noopener">Laden</a>
+          <a class="hide-sm" href="#features">Funktionen</a>
+          <a class="hide-sm" href="#mixer">Mixer</a>
+          <a class="hide-sm" href="#news">News</a>
+          <details class="lang-menu">
+            <summary aria-label="Sprache: Deutsch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></g></svg><span>DE</span></summary>
+            <ul>
+            <li><a href="../" hreflang="ko" lang="ko" data-set-lang="ko">한국어</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a></li>
+            <li><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-hans">简体中文</a></li>
+            <li><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh-hant">繁體中文</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a></li>
+            <li><a href="../es/" hreflang="es" lang="es" data-set-lang="es">Español</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-set-lang="de" aria-current="true">Deutsch</a></li>
+            <li><a href="../it/" hreflang="it" lang="it" data-set-lang="it">Italiano</a></li>
+            <li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt-br">Português (Brasil)</a></li>
+            <li><a href="../nl/" hreflang="nl" lang="nl" data-set-lang="nl">Nederlands</a></li>
+            <li><a href="../id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a></li>
+            <li><a href="../ms/" hreflang="ms" lang="ms" data-set-lang="ms">Bahasa Melayu</a></li>
+            <li><a href="../vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a></li>
+            <li><a href="../th/" hreflang="th" lang="th" data-set-lang="th">ไทย</a></li>
+            <li><a href="../hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a></li>
+            <li><a href="../ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a></li>
+            </ul>
+          </details>
+        <a class="btn btn-sm btn-grad" href="https://apps.apple.com/app/id6826535242" rel="noopener">Laden</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero">
-      <div class="wrap">
-        <span class="eyebrow"><i></i>Dein Navigator für Live-Sets</span>
-        <h1>Kein Timer, Recorder<br>oder Effektgerät <em>im Gepäck.</em></h1>
-        <p class="lead">Dein iPhone oder iPad reicht. Restzeit und Set-Ablauf siehst du auf einen Blick, und mit dem Mischpult per USB fügst du Effekte hinzu und nimmst den Master-Ausgang auf.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6826535242" rel="noopener">
-            <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Kostenlos im App Store
-          </a>
-          <a class="btn btn-ghost" href="#news">Neuigkeiten erhalten</a>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i>Dein Navigator für Live-Sets</span>
+          <h1>Kein Timer, Recorder<br>oder Effektgerät <em>im Gepäck.</em></h1>
+          <div class="ctas">
+            <a class="btn btn-grad" href="https://apps.apple.com/app/id6826535242" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>Im App Store laden</span></a>
+            <a class="btn btn-glass" href="#news">Release-News erhalten</a>
+          </div>
         </div>
-        <p class="note">Kostenloser Download · maki Pro als Einmalkauf</p>
-        <div class="hero-phones">
-          <div class="phone side"><img src="/assets/img/de-iphone-flow.webp" width="786" height="1704" alt="Ablauf-Bildschirm: ein 90-Minuten-Set, aufgeteilt in Intro, Aufbau, Höhepunkt und Outro" fetchpriority="low"></div>
-          <div class="phone mid"><img src="/assets/img/de-iphone-timer.webp" width="786" height="1704" alt="Timer-Bildschirm: 98:03 verbleibend, nächster Abschnitt und Wetter" fetchpriority="high"></div>
-          <div class="phone side"><img src="/assets/img/de-iphone-fx.webp" width="786" height="1704" alt="FX-Bildschirm: ECHO mit Beat, TAP- und ON-Pads" fetchpriority="low"></div>
+        <div class="hero-visual">
+          <div class="dial" role="img" aria-label="maki Timer: 57:50 übrig, noch etwa 15 Tracks" data-dial data-total="7200" data-elapsed="3730">
+            <div class="aura-glow" aria-hidden="true"></div>
+            <div class="aura-orb" aria-hidden="true"><span class="mesh"></span></div>
+            <span class="chip chip-mixer" aria-hidden="true"><i></i>Xone:96</span>
+            <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+              <defs>
+                <filter id="lineGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+                <filter id="lineSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+                <filter id="dotGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>
+              </defs>
+              <path class="arc arc-glow" d="M200 16 A184 184 0 1 1 199.99 16" pathLength="1000" stroke-dasharray="518.1 1000" filter="url(#lineGlow)"/>
+              <path class="arc" d="M200 16 A184 184 0 1 1 199.99 16" pathLength="1000" stroke-dasharray="518.1 1000" filter="url(#lineSoft)"/>
+              <g class="dot" data-dot>
+                <circle cx="179.2" cy="382.8" r="17" fill="#ffffff" opacity=".35" filter="url(#dotGlow)"/>
+                <circle cx="179.2" cy="382.8" r="9" fill="#ffffff" opacity=".6" filter="url(#lineSoft)"/>
+                <circle cx="179.2" cy="382.8" r="7" fill="#ffffff"/>
+              </g>
+            </svg>
+            <div class="face" aria-hidden="true">
+              <span class="elapsed">↑ <b data-elapsed-text>62:10</b></span>
+              <span class="remain" data-remain-text>57:50</span>
+              <span class="env"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 4v4m-2-2 2 2 2-2M4.2 12.2l1.4 1M19.8 12.2l-1.4 1"/></g></svg><b>17:18</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z"/></svg><b>3°</b></span>
+            </div>
+            <span class="capsule" aria-hidden="true">Noch etwa <b>15</b> Tracks</span>
+            <span class="chip chip-set" aria-hidden="true">120-Min-Set</span>
+            <span class="chip chip-bpm" aria-hidden="true"><b>128</b> BPM</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="facts" aria-label="Auf einen Blick">
+    <section class="facts" aria-label="Die Zahlen, die maki zeigt">
       <div class="wrap">
         <ul>
-          <li><b>Kostenloser Download</b><span>Grundfunktionen kostenlos</span></li>
-          <li><b>maki Pro</b><span>Einmalkauf, dauerhaft</span></li>
-          <li><b>iPhone · iPad</b><span>Auch in der DJ-Booth gut lesbar</span></li>
-          <li><b>Xone:96</b><span>FX und Aufnahme per USB</span></li>
+          <li><b>57:50</b><span>Restzeit</span></li>
+          <li><b><small>ca.</small>15<small>Tracks übrig</small></b><span>In deinem Tempo</span></li>
+          <li><b>+02:10</b><span>Über der Zeit</span></li>
+          <li><b>23:30</b><span>Dein Slot</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="section" id="features">
+    <section class="section" id="features" aria-label="Funktionen">
       <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Features</span>
-          <h2>Was du in der Booth brauchst, <em>in einer&nbsp;App.</em></h2>
-          <p>Behalte Zeit und Aufbau deines Sets im Griff und schließ dein Mischpult für FX und Aufnahme an.</p>
-        </div>
-
-        <div class="feature reveal">
-          <div>
-            <span class="tag">Set-Timer</span>
-            <h3>Restzeit, <em>auf einen Blick.</em></h3>
-            <p>Ein großer Ring und ein Countdown zeigen, wie viel Zeit im Set und bis zum nächsten Abschnitt bleibt.</p>
-            <ul>
-              <li>Setlänge mit einem Tipp einstellen: Presets für 60, 90, 120 und 240 Minuten</li>
-              <li>Aktuellen und nächsten Abschnitt auf dem Ring sehen</li>
-              <li>Wetter, Sonnenauf- und -untergang an deinem Standort</li>
-            </ul>
-          </div>
-          <div class="media"><div class="phone"><img src="/assets/img/de-iphone-timer.webp" width="786" height="1704" alt="Timer-Bildschirm auf dem iPhone" loading="lazy"></div></div>
-        </div>
-
-        <div class="feature flip reveal">
-          <div>
-            <span class="tag">Timetable · iPad</span>
-            <h3>Set-Zeiten folgen <em>der Timetable.</em></h3>
-            <p>Alle DJs und Slots des Line-ups auf einer Zeitleiste. Ideal auf einem iPad neben der Booth.</p>
-            <ul>
-              <li>Starte den Live-Modus, und das ganze Line-up richtet sich nach deinem Tippzeitpunkt neu aus</li>
-              <li>Restzeit des aktuellen DJs, wer als Nächstes spielt und wann gewechselt wird, immer im Blick</li>
-              <li>Optional automatisch zur geplanten Zeit starten</li>
-            </ul>
-          </div>
-          <div class="media"><div class="tablet"><img src="/assets/img/de-ipad-timetable.webp" width="1700" height="1116" alt="Live-Timetable auf dem iPad: aktueller DJ und als Nächstes" loading="lazy"></div></div>
-        </div>
-
-        <div class="feature reveal">
-          <div>
-            <span class="tag">Set-Ablauf</span>
-            <h3>Plane dein Set, <em>Abschnitt für Abschnitt.</em></h3>
-            <p>Vom Intro bis zum Outro: Teil dein Set in Abschnitte und plane es vorab.</p>
-            <ul>
-              <li>Intro, Aufbau, Höhepunkt und Outro auf dem Ring aufteilen und per Ziehen anpassen</li>
-              <li>Startet mit einem offenen Format aus 4 Abschnitten</li>
-              <li>Genre-Empfehlungen nur, wenn du sie willst</li>
-            </ul>
-          </div>
-          <div class="media"><div class="phone"><img src="/assets/img/de-iphone-flow.webp" width="786" height="1704" alt="Ablauf-Bildschirm auf dem iPhone" loading="lazy"></div></div>
-        </div>
-
-        <div class="feature flip reveal">
-          <div>
-            <span class="tag">FX</span>
-            <h3>FX, <em>ohne Effektgerät.</em></h3>
-            <p>maki nimmt den Sound vom SEND deines Mischpults, fügt den Effekt hinzu und schickt ihn auf einen RETURN-Kanal zurück. Die Bedienung folgt der Reihenfolge einer Effektsektion am Mischpult.</p>
-            <ul>
-              <li>18 Effekte, darunter Delay, Echo, Reverb, Chorus und Filter</li>
-              <li>Effekt → Beat → Level → TAP → ON</li>
-              <li>X-PAD für Effekte, solange du drückst, oder ein zweiter Effekt in Reihe</li>
-              <li>Eine kurze Anleitung, wenn du einen Effekt zum ersten Mal wählst</li>
-            </ul>
-          </div>
-          <div class="media"><div class="tablet"><img src="/assets/img/de-ipad-fx.webp" width="1700" height="1116" alt="FX-Bildschirm auf dem iPad: Effekte, Beat, LEVEL, TAP- und ON-Pads" loading="lazy"></div></div>
-        </div>
-
-        <div class="feature reveal">
-          <div>
-            <span class="tag">Aufnahme</span>
-            <h3>Aufnahme, <em>ohne Recorder.</em></h3>
-            <p>maki empfängt den Master-Ausgang deines Mischpults per USB und nimmt ihn mit allen Effekten auf deinem Gerät auf.</p>
-            <ul>
-              <li>Gespeichert als WAV mit 48 kHz / 24 Bit</li>
-              <li>Live-Wellenform der letzten 30 Sekunden, Übersicht und Eingangspegel</li>
-              <li>Marker setzen und den Bildschirm während der Aufnahme sperren</li>
-            </ul>
-          </div>
-          <div class="media"><div class="tablet"><img src="/assets/img/de-ipad-rec.webp" width="1700" height="1116" alt="Aufnahme-Bildschirm auf dem iPad: Live-Wellenform und Eingangspegel" loading="lazy"></div></div>
-        </div>
-
-        <div class="feature flip reveal">
-          <div>
-            <span class="tag">Mischpult-Setup</span>
-            <h3>Mischpult anschließen, <em>Schritt für Schritt</em></h3>
-            <p>Illustrationen deines Mischpults zeigen genau, welchen Regler du drehen musst, damit Sound kommt.</p>
-            <ul>
-              <li>Wird automatisch erkannt, sobald es per USB angeschlossen ist</li>
-              <li>Beim ersten Mal illustrierte Schritte, danach ein schneller Check auf einem Bildschirm</li>
-              <li>maki prüft das eingehende Signal und sagt dir sofort Bescheid</li>
-              <li>Verbundenes Mischpult und Signalweg stehen oben auf jedem Bildschirm</li>
-            </ul>
-          </div>
-          <div class="media"><div class="phone"><img src="/assets/img/de-iphone-guide.webp" width="786" height="1704" alt="Mischpult-Verbindungsanleitung auf dem iPhone, Schritt 3: SEND 1 aufdrehen" loading="lazy"></div></div>
-        </div>
+        <ul class="cards">
+          <li class="card glow-timer reveal" id="f-timer">
+            <h3>Zeit übrig,<br><em>Tracks übrig</em></h3>
+            <img class="shot" src="../assets/img/en-timer.webp?v=5" width="786" height="1704" alt="maki Timer: 57:50 übrig, noch etwa 15 Tracks" loading="lazy">
+          </li>
+          <li class="card glow-over reveal" id="f-over">
+            <h3>Set dauert länger?<br><em>Sieh die Überzeit</em></h3>
+            <img class="shot" src="../assets/img/en-over.webp?v=5" width="786" height="1704" alt="Timer über der Zeit: +02:10, letzter Track" loading="lazy">
+          </li>
+          <li class="card glow-timetable reveal" id="f-timetable">
+            <h3>Zeiten, die der<br><em>Timetable folgen</em></h3>
+            <img class="shot" src="../assets/img/en-timetable.webp?v=5" width="786" height="1704" alt="maki Timetable: mein Slot 23:30–01:00, Set ab diesem Slot starten" loading="lazy">
+          </li>
+          <li class="card glow-fx reveal" id="f-fx">
+            <h3>FX,<br><em>ohne Effektgerät</em></h3>
+            <div class="shot shot-cycle" data-cycle>
+              <img src="../assets/img/en-fx-1.webp?v=5" width="786" height="1704" alt="maki FX: DELAY, REVERB, FLANGER, FILTER, CRUSH und ROLL im Wechsel" class="on" loading="lazy">
+              <img src="../assets/img/en-fx-2.webp?v=5" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
+              <img src="../assets/img/en-fx-3.webp?v=5" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
+              <img src="../assets/img/en-fx-4.webp?v=5" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
+              <img src="../assets/img/en-fx-5.webp?v=5" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
+              <img src="../assets/img/en-fx-6.webp?v=5" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
+            </div>
+          </li>
+          <li class="card glow-rec reveal" id="f-rec">
+            <h3>Aufnahme,<br><em>ohne Recorder</em></h3>
+            <img class="shot" src="../assets/img/en-rec.webp?v=5" width="786" height="1704" alt="maki Aufnahme: 00:06:57, Live-Wellenform und Eingangspegel" loading="lazy">
+          </li>
+          <li class="card glow-history reveal" id="f-history">
+            <h3>Heutiges Set<br><em>noch mal ansehen</em></h3>
+            <img class="shot" src="../assets/img/en-history.webp?v=5" width="786" height="1704" alt="maki Verlauf: das Set vom 2. Dezember mit Timeline" loading="lazy">
+          </li>
+        </ul>
+        <ul class="devices reveal">
+          <li>iPhone</li>
+          <li>iPad</li>
+          <li>iPhone Duo</li>
+          <li>Sperrbildschirm</li>
+          <li>Apple Watch</li>
+        </ul>
       </div>
     </section>
 
-    <section class="section mixer" id="mixer">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="kicker">Mixer</span>
-          <h2>Unterstützte Mischpulte</h2>
-          <p>FX und Aufnahme funktionieren mit einem per USB angeschlossenen Mischpult. Timer, Timetable und Set-Ablauf funktionieren auch ohne.</p>
-        </div>
-        <div class="mixer-grid">
-          <div class="card reveal">
-            <h3>Heute unterstützt</h3>
-            <p>Jedes Mischpult routet USB-Audio anders. Deshalb fügen wir Mischpulte einzeln hinzu, nachdem wir sie selbst getestet haben.</p>
-            <ul class="mixer-list">
-              <li><b>Allen &amp; Heath Xone:96</b><span class="status on">Unterstützt</span></li>
-              <li><span>Weitere Mischpulte</span><span class="status soon">In Arbeit</span></li>
-            </ul>
-            <p class="fine">Soll maki dein Mischpult unterstützen? <a href="mailto:admin@trailmagic.co.kr?subject=maki%20mixer%20request">Schreib uns eine E-Mail</a>.</p>
-          </div>
-          <div class="card reveal">
-            <h3>Xone:96 in vier Schritten</h3>
-            <ol class="steps">
-              <li>Verbinde das Mischpult per USB mit deinem iPhone oder iPad.</li>
-              <li>Dreh SEND 1 der Kanäle auf, die Effekte bekommen sollen.</li>
-              <li>Der FX-Sound kommt über den Kanal RETURN A zurück.</li>
-              <li>Stell USB 11/12 auf MST, um samt FX aufzunehmen.</li>
-            </ol>
-            <p class="fine">Die Verbindungsanleitung in der App zeigt jeden Schritt mit Illustrationen. Je nach Gerät brauchst du ein USB-C-Kabel oder einen Adapter.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section band">
-      <div class="wrap reveal">
-        <img class="icon" src="/assets/img/app-icon-512.png?v=2" width="96" height="96" alt="maki App-Symbol">
-        <h2>Kostenlos starten, <em>Pro, wenn du es brauchst</em></h2>
-        <p>maki ist kostenlos. maki Pro ist ein Einmalkauf, der dir bleibt.</p>
-        <div class="plans">
-          <div class="card"><b>maki</b><p>Kostenloser Download. Set-Timer und Grundfunktionen sofort nutzen.</p></div>
-          <div class="card pro"><b>maki Pro</b><p>Einmalkauf. Was enthalten ist und was es kostet, siehst du im Kaufbildschirm der App.</p></div>
-        </div>
-        <a class="btn btn-primary" href="https://apps.apple.com/app/id6826535242" rel="noopener">Im App Store laden</a>
+    <section class="section" id="mixer">
+      <div class="wrap mixer-box reveal">
+        <h2>Am Mixer:<br><em>Effektgerät und Recorder</em></h2>
+        <ul class="mixer-list">
+          <li><b>Allen &amp; Heath Xone:96</b><span>Sofort verbunden</span></li>
+          <li><b>Pioneer DJ DJM-Serie</b><span>Nach Einrichtung</span></li>
+        </ul>
       </div>
     </section>
 
     <section class="section news" id="news">
-      <div class="wrap news-box">
-        <div class="reveal">
-          <span class="kicker">Newsletter</span>
-          <h2>Neue Funktionen und Mischpulte <em>zuerst erfahren</em></h2>
-          <p class="lead" style="color:var(--muted)">Wir schreiben dir (auf Englisch), wenn neue Mischpulte und Updates kommen. Nicht oft.</p>
-        </div>
-        <form class="news-form reveal" data-subscribe data-lang="de" novalidate
-          data-messages="{&quot;ok&quot;: &quot;Du bist angemeldet. Wir melden uns, wenn es Neuigkeiten gibt.&quot;, &quot;exists&quot;: &quot;Diese E-Mail-Adresse ist bereits angemeldet.&quot;, &quot;invalid&quot;: &quot;Bitte überprüfe deine E-Mail-Adresse.&quot;, &quot;consent&quot;: &quot;Bitte stimme dem E-Mail-Empfang zu, um dich anzumelden.&quot;, &quot;error&quot;: &quot;Die Anmeldung klappt gerade nicht. Versuch es später erneut oder schreib an admin@trailmagic.co.kr.&quot;}">
+      <div class="wrap news-box reveal">
+        <h2>Releases <em>zuerst</em> erfahren</h2>
+        <form class="news-form" data-subscribe data-lang="de" novalidate data-messages="{&quot;ok&quot;: &quot;Du bist angemeldet. Wir melden uns, wenn es Neuigkeiten gibt.&quot;, &quot;exists&quot;: &quot;Diese E-Mail-Adresse ist bereits angemeldet.&quot;, &quot;invalid&quot;: &quot;Bitte überprüfe deine E-Mail-Adresse.&quot;, &quot;consent&quot;: &quot;Bitte stimme dem E-Mail-Empfang zu, um dich anzumelden.&quot;, &quot;error&quot;: &quot;Die Anmeldung klappt gerade nicht. Versuch es später erneut oder schreib an admin@trailmagic.co.kr.&quot;}">
           <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="field">
             <label for="email-de" class="hp">E-Mail</label>
             <input id="email-de" type="email" name="email" inputmode="email" autocomplete="email" placeholder="E-Mail-Adresse" required maxlength="254">
-            <button class="btn btn-primary" type="submit">Anmelden</button>
+            <button class="btn btn-grad" type="submit">Anmelden</button>
           </div>
           <label class="consent">
             <input type="checkbox" name="consent" required>
-            <span>Ich bin mindestens 16 Jahre alt und möchte Neuigkeiten zu maki per E-Mail erhalten. Welche Daten erhoben und wie lange sie gespeichert werden, steht in der <a href="/en/privacy/#newsletter">Datenschutzerklärung (auf Englisch)</a>. Abmelden ist jederzeit möglich.</span>
+            <span>Ich bin mindestens 16 Jahre alt und möchte Neuigkeiten zu maki per E-Mail erhalten. Welche Daten erhoben und wie lange sie gespeichert werden, steht in der <a href="https://maki-site.onrender.com/en/privacy/#newsletter">Datenschutzerklärung (auf Englisch)</a>. Abmelden ist jederzeit möglich.</span>
           </label>
           <p class="form-msg" data-msg role="status" aria-live="polite"></p>
         </form>
@@ -321,40 +238,22 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="row">
-        <div>
-          <a class="brand" href="/de/"><img class="wordmark" src="/assets/img/logo-wordmark.svg" alt="maki" width="79" height="30"><small>BY TRAIL MAGIC</small></a>
+        <div class="foot-brand">
+          <a class="brand" href="../de/"><img class="wordmark" src="../assets/img/wordmark.svg" alt="maki" width="109" height="38"></a>
+          <p class="slogan">maki. Your live set navigator.</p>
         </div>
         <nav aria-label="Fußzeilenmenü">
-          <a href="/en/support/">Support (auf Englisch)</a>
-          <a href="/en/privacy/">Datenschutz (auf Englisch)</a>
+          <a href="https://maki-site.onrender.com/en/support/">Support (auf Englisch)</a>
+          <a href="https://maki-site.onrender.com/en/privacy/">Datenschutz (auf Englisch)</a>
           <a href="https://apps.apple.com/app/id6826535242" rel="noopener">App Store</a>
           <a href="mailto:admin@trailmagic.co.kr">admin@trailmagic.co.kr</a>
         </nav>
       </div>
-      <nav class="langs" aria-label="Sprache">
-        <a href="/" hreflang="ko" lang="ko" data-set-lang="ko">한국어</a>
-        <a href="/en/" hreflang="en" lang="en" data-set-lang="en">English</a>
-        <a href="/ja/" hreflang="ja" lang="ja" data-set-lang="ja">日本語</a>
-        <a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-set-lang="zh-hans">简体中文</a>
-        <a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-set-lang="zh-hant">繁體中文</a>
-        <a href="/fr/" hreflang="fr" lang="fr" data-set-lang="fr">Français</a>
-        <a href="/es/" hreflang="es" lang="es" data-set-lang="es">Español</a>
-        <a href="/de/" hreflang="de" lang="de" data-set-lang="de" aria-current="true">Deutsch</a>
-        <a href="/it/" hreflang="it" lang="it" data-set-lang="it">Italiano</a>
-        <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt-br">Português (Brasil)</a>
-        <a href="/nl/" hreflang="nl" lang="nl" data-set-lang="nl">Nederlands</a>
-        <a href="/id/" hreflang="id" lang="id" data-set-lang="id">Bahasa Indonesia</a>
-        <a href="/ms/" hreflang="ms" lang="ms" data-set-lang="ms">Bahasa Melayu</a>
-        <a href="/vi/" hreflang="vi" lang="vi" data-set-lang="vi">Tiếng Việt</a>
-        <a href="/th/" hreflang="th" lang="th" data-set-lang="th">ไทย</a>
-        <a href="/hi/" hreflang="hi" lang="hi" data-set-lang="hi">हिन्दी</a>
-        <a href="/ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a>
-      </nav>
-      <p class="legal">© 2026 Trail Magic · Minkyu Lee. Allen &amp; Heath und Xone sind Marken ihrer jeweiligen Inhaber; maki steht in keiner Verbindung zu Allen &amp; Heath. App Store ist eine Dienstleistungsmarke der Apple Inc.</p>
+      <p class="legal">© 2026 Trail Magic · Minkyu Lee. Allen &amp; Heath, Xone, Pioneer DJ und DJM sind Marken ihrer jeweiligen Inhaber; maki steht in keiner Verbindung zu diesen Unternehmen. App Store, iPhone, iPad und Apple Watch sind Marken der Apple Inc.</p>
     </div>
   </footer>
 
-  <script src="/assets/config.js"></script>
-  <script src="/assets/site.js?v=4" defer></script>
+  <script src="../assets/config.js"></script>
+  <script src="../assets/next.js?v=5" defer></script>
 </body>
 </html>
