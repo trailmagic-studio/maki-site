@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>maki — Navigator set live Anda · timer DJ, FX, dan perekam | Trail Magic</title>
   <meta name="description" content="Tak perlu bawa timer, perekam, atau unit efek. Sisa waktu, sisa trek, jadwal, FX, dan rekaman, semuanya di iPhone Anda.">
@@ -43,7 +44,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/next.css?v=6">
+  <link rel="stylesheet" href="../assets/next.css?v=7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -107,94 +108,105 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow"><i></i>Navigator set live Anda</span>
-          <h1>Tak perlu bawa timer,<br>perekam, <em>atau unit efek.</em></h1>
-          <div class="ctas">
-            <a class="btn btn-grad" href="https://apps.apple.com/app/id6826535242" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>Unduh di App Store</span></a>
-            <a class="btn btn-glass" href="#news">Dapatkan kabar rilis</a>
+    <section class="story story-timer" data-story="timer" data-total="7200" data-elapsed="3730">
+      <span class="anchor" id="features"></span>
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <div class="caps">
+            <div class="cap cap-hero" data-from="0" data-to=".1"><span class="eyebrow"><i></i>Navigator set live Anda</span><h1>Tak perlu bawa timer,<br>perekam, <em>atau unit efek.</em></h1><div class="ctas"><a class="btn btn-grad" href="https://apps.apple.com/app/id6826535242" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>Unduh di App Store</span></a><a class="btn btn-glass" href="#news">Dapatkan kabar rilis</a></div></div>
+            <div class="cap " data-from=".1" data-to=".68"><h2>Sisa waktu,<br><em>hingga sisa trek</em></h2></div>
+            <div class="cap cap-go" data-from=".68" data-to="2"><h2>Set molor?<br><em>Lihat kelebihannya</em></h2></div>
+          </div>
+        <div class="device" dir="ltr">
+          <div class="screen timer-screen" role="img" aria-label="Timer maki: sisa 57:50, sekitar 15 trek lagi">
+            <img class="base" src="../assets/img/en-timer-base.webp?v=7" width="786" height="1704" alt="" decoding="async">
+            <div class="live" aria-hidden="true">
+              <div class="t-glow"></div>
+              <div class="t-orb"><span class="mesh"></span></div>
+              <svg class="t-ring" viewBox="0 0 340 340">
+                <defs>
+                  <filter id="tGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+                  <filter id="tSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
+                  <filter id="tDot" x="-400%" y="-400%" width="900%" height="900%"><feGaussianBlur stdDeviation="7"/></filter>
+                </defs>
+                <path class="arc arc-glow" d="M170 1.5 A168.5 168.5 0 1 1 169.99 1.5" pathLength="1000" stroke-dasharray="518.1 1000" filter="url(#tGlow)"/>
+                <path class="arc" d="M170 1.5 A168.5 168.5 0 1 1 169.99 1.5" pathLength="1000" stroke-dasharray="518.1 1000" filter="url(#tSoft)"/>
+                <g class="dot"><circle cx="150.9" cy="337.4" r="17" fill="#fff" opacity=".3" filter="url(#tDot)"/><circle cx="150.9" cy="337.4" r="9" fill="#fff" opacity=".55" filter="url(#tSoft)"/><circle cx="150.9" cy="337.4" r="8" fill="#fff"/></g>
+              </svg>
+              <span class="t-el">↑ <b data-el>62:10</b></span>
+              <span class="t-rem" data-rem>57:50</span>
+              <span class="t-env"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 4v4m-2-2 2 2 2-2M4.2 12.2l1.4 1M19.8 12.2l-1.4 1"/></g></svg><b>17:18</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z"/></svg><b>3°</b></span>
+              <span class="t-cap">Sekitar <b data-n>15</b> trek lagi</span>
+              <span class="t-last">Trek terakhir</span>
+            </div>
           </div>
         </div>
-        <div class="hero-visual">
-          <div class="dial" role="img" aria-label="Timer maki: sisa 57:50, sekitar 15 trek lagi" data-dial data-total="7200" data-elapsed="3730">
-            <div class="aura-glow" aria-hidden="true"></div>
-            <div class="aura-orb" aria-hidden="true"><span class="mesh"></span></div>
-            <span class="chip chip-mixer" aria-hidden="true"><i></i>Xone:96</span>
-            <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
-              <defs>
-                <filter id="lineGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-                <filter id="lineSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
-                <filter id="dotGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>
-              </defs>
-              <path class="arc arc-glow" d="M200 16 A184 184 0 1 1 199.99 16" pathLength="1000" stroke-dasharray="518.1 1000" filter="url(#lineGlow)"/>
-              <path class="arc" d="M200 16 A184 184 0 1 1 199.99 16" pathLength="1000" stroke-dasharray="518.1 1000" filter="url(#lineSoft)"/>
-              <g class="dot" data-dot>
-                <circle cx="179.2" cy="382.8" r="17" fill="#ffffff" opacity=".35" filter="url(#dotGlow)"/>
-                <circle cx="179.2" cy="382.8" r="9" fill="#ffffff" opacity=".6" filter="url(#lineSoft)"/>
-                <circle cx="179.2" cy="382.8" r="7" fill="#ffffff"/>
-              </g>
-            </svg>
-            <div class="face" aria-hidden="true">
-              <span class="elapsed">↑ <b data-elapsed-text>62:10</b></span>
-              <span class="remain" data-remain-text>57:50</span>
-              <span class="env"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 4v4m-2-2 2 2 2-2M4.2 12.2l1.4 1M19.8 12.2l-1.4 1"/></g></svg><b>17:18</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z"/></svg><b>3°</b></span>
-            </div>
-            <span class="capsule" aria-hidden="true">Sekitar <b>15</b> trek lagi</span>
-            <span class="chip chip-set" aria-hidden="true">Set 120 menit</span>
-            <span class="chip chip-bpm" aria-hidden="true"><b>128</b> BPM</span>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="facts" aria-label="Angka yang ditampilkan maki">
-      <div class="wrap">
-        <ul>
-          <li><b>57:50</b><span>Sisa waktu</span></li>
-          <li><b><small>sekitar</small>15<small>trek lagi</small></b><span>Sesuai tempo Anda</span></li>
-          <li><b>+02:10</b><span>Lewat jadwal</span></li>
-          <li><b>23:30</b><span>Giliran Anda</span></li>
-        </ul>
+    <section class="story story-timetable" data-story="timetable">
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <div class="caps">
+            <div class="cap "><h2>Waktu yang<br><em>mengikuti jadwal</em></h2></div>
+          </div>
+        <div class="device" dir="ltr">
+          <div class="screen ">
+            <img class="" src="../assets/img/en-timetable.webp?v=7" width="786" height="1704" alt="Jadwal maki: giliran saya 23:30–01:00, mulai set dari slot ini" loading="lazy" decoding="async">
+          </div>
+        </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="features" aria-label="Fitur">
-      <div class="wrap">
-        <ul class="cards">
-          <li class="card glow-timer reveal" id="f-timer">
-            <h3>Sisa waktu,<br><em>hingga sisa trek</em></h3>
-            <img class="shot" src="../assets/img/en-timer.webp?v=6" width="786" height="1704" alt="Timer maki: sisa 57:50, sekitar 15 trek lagi" loading="lazy">
-          </li>
-          <li class="card glow-over reveal" id="f-over">
-            <h3>Set molor?<br><em>Lihat kelebihannya</em></h3>
-            <img class="shot" src="../assets/img/en-over.webp?v=6" width="786" height="1704" alt="Timer lewat jadwal: +02:10, trek terakhir" loading="lazy">
-          </li>
-          <li class="card glow-timetable reveal" id="f-timetable">
-            <h3>Waktu yang<br><em>mengikuti jadwal</em></h3>
-            <img class="shot" src="../assets/img/en-timetable.webp?v=6" width="786" height="1704" alt="Jadwal maki: giliran saya 23:30–01:00, mulai set dari slot ini" loading="lazy">
-          </li>
-          <li class="card glow-fx reveal" id="f-fx">
-            <h3>FX,<br><em>tanpa unit efek</em></h3>
-            <div class="shot shot-cycle" data-cycle>
-              <img src="../assets/img/en-fx-1.webp?v=6" width="786" height="1704" alt="maki FX: layar DELAY, REVERB, FLANGER, FILTER, CRUSH, dan ROLL bergantian" class="on" loading="lazy">
-              <img src="../assets/img/en-fx-2.webp?v=6" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
-              <img src="../assets/img/en-fx-3.webp?v=6" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
-              <img src="../assets/img/en-fx-4.webp?v=6" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
-              <img src="../assets/img/en-fx-5.webp?v=6" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
-              <img src="../assets/img/en-fx-6.webp?v=6" width="786" height="1704" alt="" aria-hidden="true" loading="lazy">
-            </div>
-          </li>
-          <li class="card glow-rec reveal" id="f-rec">
-            <h3>Rekaman,<br><em>tanpa perekam</em></h3>
-            <img class="shot" src="../assets/img/en-rec.webp?v=6" width="786" height="1704" alt="Rekaman maki: 00:06:57, gelombang suara langsung dan level input" loading="lazy">
-          </li>
-          <li class="card glow-history reveal" id="f-history">
-            <h3>Lihat lagi<br><em>set malam ini</em></h3>
-            <img class="shot" src="../assets/img/en-history.webp?v=6" width="786" height="1704" alt="Riwayat maki: set tanggal 2 Desember dan lini masanya" loading="lazy">
-          </li>
-        </ul>
+    <section class="story story-fx" data-story="fx">
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <div class="caps">
+            <div class="cap "><h2>FX,<br><em>tanpa unit efek</em></h2></div>
+          </div>
+        <div class="device" dir="ltr">
+          <div class="screen fx-screen">
+            <img class="on" src="../assets/img/en-fx-1.webp?v=7" width="786" height="1704" alt="maki FX: layar DELAY, REVERB, FLANGER, FILTER, CRUSH, dan ROLL bergantian" loading="lazy" decoding="async">
+            <img class="" src="../assets/img/en-fx-2.webp?v=7" width="786" height="1704" alt="" loading="lazy" decoding="async">
+            <img class="" src="../assets/img/en-fx-3.webp?v=7" width="786" height="1704" alt="" loading="lazy" decoding="async">
+            <img class="" src="../assets/img/en-fx-4.webp?v=7" width="786" height="1704" alt="" loading="lazy" decoding="async">
+            <img class="" src="../assets/img/en-fx-5.webp?v=7" width="786" height="1704" alt="" loading="lazy" decoding="async">
+            <img class="" src="../assets/img/en-fx-6.webp?v=7" width="786" height="1704" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story story-rec" data-story="rec">
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <div class="caps">
+            <div class="cap "><h2>Rekaman,<br><em>tanpa perekam</em></h2></div>
+          </div>
+        <div class="device" dir="ltr">
+          <div class="screen ">
+            <img class="" src="../assets/img/en-rec.webp?v=7" width="786" height="1704" alt="Rekaman maki: 00:06:57, gelombang suara langsung dan level input" loading="lazy" decoding="async">
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story story-history" data-story="history">
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <div class="caps">
+            <div class="cap "><h2>Lihat lagi<br><em>set malam ini</em></h2></div>
+          </div>
+        <div class="device" dir="ltr">
+          <div class="screen ">
+            <img class="" src="../assets/img/en-history.webp?v=7" width="786" height="1704" alt="Riwayat maki: set tanggal 2 Desember dan lini masanya" loading="lazy" decoding="async">
+          </div>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -247,6 +259,6 @@
   </footer>
 
   <script src="../assets/config.js"></script>
-  <script src="../assets/next.js?v=6" defer></script>
+  <script src="../assets/next.js?v=7" defer></script>
 </body>
 </html>

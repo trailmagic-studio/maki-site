@@ -886,3 +886,14 @@ LANGS.append(dict(
     slogan="maki. Your live set navigator.",
     legal='© 2026 Trail Magic · Minkyu Lee. Allen &amp; Heath وXone وPioneer DJ وDJM علامات تجارية لمالكيها، وmaki غير تابع لهذه الشركات. وApp Store وiPhone وiPad وApple Watch علامات تجارية لشركة Apple Inc.',
 ))
+
+
+# Dial label for the last track (the mint capsule at the top of the timer), added 2026-12-04 for the scroll story.
+LAST_TRACK = {
+    "ko": "마지막 곡", "en": "Last track", "ja": "ラストの曲", "zh-hans": "最后一首", "zh-hant": "最後一首",
+    "fr": "Dernier morceau", "es": "Último tema", "de": "Letzter Track", "it": "Ultimo brano", "pt-br": "Última faixa",
+    "nl": "Laatste track", "id": "Trek terakhir", "ms": "Trek terakhir", "vi": "Bài cuối", "th": "แทร็กสุดท้าย",
+    "hi": "आख़िरी ट्रैक", "ar": "المقطع الأخير",
+}
+for _L in LANGS:
+    _L["dial"]["last"] = LAST_TRACK[_L["code"]]

@@ -101,20 +101,44 @@ em { font-style: normal; }
 .btn-glass:hover { background: rgba(255, 255, 255, .12); }
 .btn-sm { min-height: 38px; padding: 0 16px; font-size: 15px; margin-inline-start: 6px; }
 
-/* ───── Hero */
-.hero { padding: clamp(40px, 7vw, 96px) 0 clamp(36px, 6vw, 72px); overflow-x: clip; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
+/* ───── Story */
+/* The app, big, and working as you scroll (2026-12-04). Each chapter is a tall section; its stage sticks under the header
+   while next.js turns the scroll position into progress --p (0–1) and entrance --e (0–1).
+   Without script (no .js on <html>) every chapter is a plain block: caption, then the phone. */
+:root { --hh: 68px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px;
   background: var(--glass); border: 1px solid var(--line-2); color: #c9cdf0; font-size: 14px; font-weight: 700; letter-spacing: .01em; }
 .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--go); box-shadow: 0 0 10px var(--go); }
-.hero h1 { margin: 24px 0 0; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
-.hero h1 em, h2 em { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0 16px; }
-.note { color: var(--dim); font-size: 14px; font-weight: 600; }
+h1 em, h2 em { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
-/* The dial: a live copy of the maki timer, Aura design (app 1.1 build 1142).
-   A flowing orb bigger than the ring, a faint white line for time played, a white dot, no grey track.
-   Palette = Figma "Aura · 1.1 reference" Track 1; next.js moves through Tracks 1–6, blending 2.5 s each. */
+.story { position: relative; overflow-x: clip; }
+.stage { padding: 56px 0; }
+.stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(32px, 6vw, 96px); }
+.caps { display: grid; gap: 28px; }
+.js .cap { grid-area: 1 / 1; align-self: center; }   /* scroll mode: captions take turns in one place; without script they stack */
+.cap h1 { margin-top: 24px; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.cap h2 { font-size: clamp(36px, 4.6vw, 66px); line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+.cap-go h2 em { background: none; color: var(--go); -webkit-text-fill-color: var(--go); }
+
+/* The phone: an app screen at full size. Light from the chapter's Aura palette sits behind it. */
+.device { position: relative; height: min(calc(100svh - var(--hh) - 64px), 860px); aspect-ratio: 393 / 852; isolation: isolate; }
+.device::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 52%; width: 190%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; filter: blur(60px); opacity: calc(.18 + .32 * var(--e, 1));
+  background: conic-gradient(from 210deg, var(--g1), var(--g2), var(--g3), var(--g1));
+  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 100%); mask: radial-gradient(closest-side, #000 20%, transparent 100%); }
+.screen { position: relative; width: 100%; height: 100%; display: grid; border-radius: 14% / 6.45%; overflow: hidden; container-type: inline-size;
+  background: #05060b; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 90px rgba(4, 8, 40, .75), 0 0 60px rgba(90, 110, 255, .18); }
+.screen > img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; }
+.story-timetable { --g1: #2ae0ff; --g2: #3f6bff; --g3: #7a4dff; }
+.story-fx { --g1: #ff9a3c; --g2: #ff6bd5; --g3: #8b5cff; }
+.story-rec { --g1: #b68cff; --g2: #ff6bd5; --g3: #6e8dff; }
+.story-history { --g1: #7fe3ff; --g2: #ff8fb8; --g3: #b24bff; }
+/* FX: six screens stacked; the one for the current scroll step is shown */
+.fx-screen > img { opacity: 0; transition: opacity .25s ease; }
+.fx-screen > img.on { opacity: 1; }
+
+/* ── The live timer drawn over the app screen (Figma "Aura · 1.1 reference"; sizes in app points, 393 wide) */
 @property --a0 { syntax: "<color>"; inherits: true; initial-value: #ff6bd5; }
 @property --a1 { syntax: "<color>"; inherits: true; initial-value: #8b5cff; }
 @property --a2 { syntax: "<color>"; inherits: true; initial-value: #5fd4ff; }
@@ -124,15 +148,18 @@ em { font-style: normal; }
 @property --a6 { syntax: "<color>"; inherits: true; initial-value: #b24bff; }
 @property --a7 { syntax: "<color>"; inherits: true; initial-value: #3f6bff; }
 @property --a8 { syntax: "<color>"; inherits: true; initial-value: #2ae0ff; }
-.hero-visual { display: grid; place-items: center; }
-.dial { --d: min(470px, 84vw); position: relative; width: var(--d); height: var(--d); isolation: isolate;
-  --a0: #ff6bd5; --a1: #8b5cff; --a2: #5fd4ff; --a3: #ff9a3c; --a4: #1f3bff; --a5: #8fe6ff; --a6: #b24bff; --a7: #3f6bff; --a8: #2ae0ff;
-  transition: --a0 2.5s ease-in-out, --a1 2.5s ease-in-out, --a2 2.5s ease-in-out, --a3 2.5s ease-in-out, --a4 2.5s ease-in-out,
-              --a5 2.5s ease-in-out, --a6 2.5s ease-in-out, --a7 2.5s ease-in-out, --a8 2.5s ease-in-out; }
-/* the orb: a 3×3 mesh of the palette, slowly turning, soft edge, dark middle for the numbers */
-.aura-orb { position: absolute; inset: -3%; border-radius: 50%; overflow: hidden; z-index: -1;
-  filter: blur(calc(var(--d) * .03)) saturate(1.15); }
-.aura-orb .mesh { position: absolute; inset: -18%; border-radius: 50%; animation: aura-turn 45s linear infinite;
+.story-timer { --a0: #ff6bd5; --a1: #8b5cff; --a2: #5fd4ff; --a3: #ff9a3c; --a4: #1f3bff; --a5: #8fe6ff; --a6: #b24bff; --a7: #3f6bff; --a8: #2ae0ff;
+  --g1: var(--a0); --g2: var(--a1); --g3: var(--a8);
+  transition: --a0 1.6s ease-in-out, --a1 1.6s ease-in-out, --a2 1.6s ease-in-out, --a3 1.6s ease-in-out, --a4 1.6s ease-in-out,
+              --a5 1.6s ease-in-out, --a6 1.6s ease-in-out, --a7 1.6s ease-in-out, --a8 1.6s ease-in-out; }
+.live { grid-area: 1 / 1; position: relative; --u: calc(100cqw / 393); pointer-events: none; }
+.live > * { position: absolute; }
+.t-glow { left: calc(-24 * var(--u)); top: calc(513 * var(--u)); width: calc(442 * var(--u)); height: calc(300 * var(--u)); border-radius: 50%;
+  background: radial-gradient(closest-side, var(--a7), color-mix(in srgb, var(--a1) 60%, transparent) 50%, transparent);
+  filter: blur(calc(48 * var(--u))); opacity: .42; mix-blend-mode: screen; }
+.t-orb { left: calc(27 * var(--u)); top: calc(170 * var(--u)); width: calc(340 * var(--u)); height: calc(340 * var(--u)); border-radius: 50%;
+  overflow: hidden; filter: blur(calc(18 * var(--u))) saturate(1.1); }
+.t-orb .mesh { position: absolute; inset: -18%; border-radius: 50%; animation: aura-turn 45s linear infinite;
   background:
     radial-gradient(circle at 18% 18%, var(--a0), transparent 46%),
     radial-gradient(circle at 50% 4%, var(--a1), transparent 44%),
@@ -143,78 +170,50 @@ em { font-style: normal; }
     radial-gradient(circle at 50% 96%, var(--a7), transparent 44%),
     radial-gradient(circle at 82% 82%, var(--a8), transparent 46%),
     var(--a4); }
-.aura-orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(circle closest-side, rgba(5, 6, 11, .66) 0, rgba(5, 6, 11, .5) 45%, rgba(5, 6, 11, 0) 82%); }
-/* light spreading down from the orb */
-.aura-glow { position: absolute; left: 50%; top: 58%; width: calc(var(--d) * 1.7); height: calc(var(--d) * 1.2); z-index: -2;
-  transform: translateX(-50%); border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%; opacity: .42; pointer-events: none;
-  background: radial-gradient(closest-side, var(--a7), color-mix(in srgb, var(--a1) 60%, transparent) 45%, transparent 100%);
-  filter: blur(calc(var(--d) * .09)); }
+.t-orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle closest-side, rgba(5, 6, 11, .7) 0, rgba(5, 6, 11, .5) 52%, rgba(5, 6, 11, 0) 86%); }
 @keyframes aura-turn { to { transform: rotate(360deg); } }
-.ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.ring .arc { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; opacity: .62; }
-.ring .arc-glow { stroke-width: 16; opacity: .3; }
-.face { position: absolute; inset: 15.5%; border-radius: 50%; display: grid; place-items: center; align-content: center; gap: calc(var(--d) * .012); }
-.face .elapsed { font: 500 calc(var(--d) * .04)/1 var(--display); color: rgba(242, 244, 255, .78); letter-spacing: .01em; }
-.face .elapsed b { font-weight: 500; }
-.face .remain { font: 700 calc(var(--d) * .205)/.95 var(--display); letter-spacing: -.01em; color: #fff;
-  font-variant-numeric: tabular-nums; text-shadow: 0 2px 24px rgba(5, 6, 11, .45); }
-.face .env { display: inline-flex; align-items: center; gap: calc(var(--d) * .012); color: rgba(242, 244, 255, .78); font: 500 calc(var(--d) * .036)/1 var(--display); }
-.face .env b { font-weight: 500; margin-inline-end: calc(var(--d) * .03); }
-.face .env b:last-child { margin-inline-end: 0; }
-.face .env .ico { width: calc(var(--d) * .05); height: calc(var(--d) * .05); }
-.capsule { position: absolute; left: 50%; top: calc(50% + var(--d) * .315); transform: translate(-50%, -50%);
-  padding: calc(var(--d) * .012) calc(var(--d) * .04); border-radius: 999px; white-space: nowrap;
-  background: rgba(5, 6, 11, .34); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  font: 600 calc(var(--d) * .034)/1.2 var(--text); color: rgba(242, 244, 255, .9); }
-.capsule b { font: 700 calc(var(--d) * .056)/1 var(--display); color: #fff; margin-inline: .12em; vertical-align: -.06em; }
-.chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px;
-  background: rgba(20, 22, 38, .72); border: 1px solid var(--line-2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  font: 600 14px/1 var(--display); color: #c9cde6; white-space: nowrap; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
-.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--go); box-shadow: 0 0 8px var(--go); }
-.chip b { font: 700 18px/1 var(--display); color: var(--ink); }
-.chip-mixer { top: 0; inset-inline-start: -4%; }
-.chip-set { bottom: 2%; inset-inline-start: -6%; font-family: var(--text); font-weight: 700; color: var(--ink); }
-.chip-bpm { bottom: 7%; inset-inline-end: -7%; }
+.t-ring { left: calc(27 * var(--u)); top: calc(170 * var(--u)); width: calc(340 * var(--u)); height: calc(340 * var(--u)); overflow: visible; }
+.t-ring .arc { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .7; }
+.t-ring .arc-glow { stroke-width: 10; opacity: .4; }
+.t-el, .t-rem, .t-env { left: 0; right: 0; display: flex; align-items: center; justify-content: center; color: var(--ink); white-space: nowrap; }
+.t-el { top: calc(268 * var(--u)); height: calc(20 * var(--u)); font: 500 calc(15 * var(--u))/1 var(--display); opacity: .8; }
+.t-el b { font-weight: 500; margin-left: .3em; font-variant-numeric: tabular-nums; }
+.t-rem { top: calc(290 * var(--u)); height: calc(104 * var(--u)); font: 700 calc(78 * var(--u))/1 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 24px rgba(5, 6, 11, .45); }
+.t-env { top: calc(386 * var(--u)); height: calc(19 * var(--u)); gap: calc(5 * var(--u)); font: 500 calc(14 * var(--u))/1 var(--display); opacity: .85; }
+.t-env b { font-weight: 500; margin-right: calc(10 * var(--u)); }
+.t-env b:last-child { margin-right: 0; }
+.t-env .ico { width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
+.t-cap, .t-last { left: 50%; transform: translate(-50%, -50%); border-radius: 999px; white-space: nowrap; transition: opacity .3s ease; }
+.t-cap { top: calc(465.5 * var(--u)); padding: calc(3 * var(--u)) calc(14 * var(--u)); background: rgba(255, 255, 255, .14);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 calc(12 * var(--u))/calc(29 * var(--u)) var(--text); color: var(--ink); }
+.t-cap b { font: 700 calc(22 * var(--u))/1 var(--display); margin: 0 calc(2 * var(--u)); vertical-align: calc(-2 * var(--u)); }
+.t-last { top: calc(214 * var(--u)); padding: calc(7 * var(--u)) calc(14 * var(--u)); background: var(--go); color: #05060b;
+  font: 700 calc(13 * var(--u))/calc(16 * var(--u)) var(--text); opacity: 0; }
+.timer-screen.is-last .t-last { opacity: 1; }
+.timer-screen.is-last .t-cap { opacity: 0; }
 
-/* ───── Numbers strip */
-.facts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.facts li { padding: 22px 22px 20px; border-radius: 24px; background: var(--glass); border: 1px solid var(--line); }
-.facts b { display: block; font: 700 clamp(30px, 3.4vw, 44px)/1.05 var(--display); letter-spacing: -.01em; white-space: nowrap; }
-.facts b small { font: 700 .5em/1 var(--text); color: var(--muted); margin-inline: .12em; vertical-align: .25em; }
-.facts li:nth-child(3) b { color: var(--go); }
-.facts span { display: block; margin-top: 8px; color: var(--muted); font-size: 15px; font-weight: 600; }
+/* ── Scroll mode (script on) */
+.js .story-timer { height: 460vh; }
+/* the "features" link lands where the first feature caption shows (p ≈ .14) */
+.anchor { position: absolute; top: 0; }
+.js .anchor { top: calc(.14 * 360vh); }
+.js .story-fx { height: 380vh; }
+.js .story-timetable, .js .story-rec, .js .story-history { height: 210vh; }
+.js .stage { position: sticky; top: var(--hh); height: calc(100svh - var(--hh)); padding: 0; display: flex; align-items: center; overflow: hidden; }
+.js .cap { opacity: 0; transform: translateY(18px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+.js .cap.on { opacity: 1; transform: none; pointer-events: auto; }
+.js .story:not(.story-timer) .cap { opacity: var(--e, 0); transform: translateY(calc((1 - var(--e, 0)) * 28px)); transition: none; }
+.js .story:not(.story-timer) .device { transform: translateY(calc((1 - var(--e, 0)) * 9vh)) scale(calc(.9 + .1 * var(--e, 0)));
+  opacity: calc(.25 + .75 * var(--e, 0)); }
+
 
 /* ───── Sections */
 .section { padding: clamp(72px, 10vw, 128px) 0 0; }
 .section-title { text-align: center; font-size: clamp(30px, 4vw, 48px); margin-bottom: clamp(32px, 5vw, 52px); text-wrap: balance; }
 .mixer-box h2, .news-box h2 { font-size: clamp(28px, 3.3vw, 42px); text-wrap: balance; }
 .section h2 em { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-/* Screen cards: a short title and the app screen */
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.card { position: relative; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; isolation: isolate;
-  padding: 30px 30px 0; border-radius: 34px; border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)); }
-/* each card carries a soft Aura light from the app palettes (Figma "Aura · 1.1 reference") */
-.card::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -34%; width: 125%; aspect-ratio: 1; transform: translateX(-50%);
-  border-radius: 50%; opacity: .5; filter: blur(30px);
-  background: conic-gradient(from 200deg, var(--g1), var(--g2), var(--g3), var(--g1)); -webkit-mask: radial-gradient(closest-side, #000 30%, transparent 100%); mask: radial-gradient(closest-side, #000 30%, transparent 100%); }
-.glow-timer { --g1: #ff6bd5; --g2: #8b5cff; --g3: #2ae0ff; }
-.glow-over { --g1: #2ad7b0; --g2: #2f8fff; --g3: #7af0c9; }
-.glow-timetable { --g1: #2ae0ff; --g2: #3f6bff; --g3: #7a4dff; }
-.glow-fx { --g1: #ff9a3c; --g2: #ff6bd5; --g3: #8b5cff; }
-.glow-rec { --g1: #b68cff; --g2: #ff6bd5; --g3: #6e8dff; }
-.glow-history { --g1: #7fe3ff; --g2: #ff8fb8; --g3: #b24bff; }
-.card h3 { margin-top: 2px; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.2; }
-.card h3 em { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.glow-over h3 em { background: none; color: var(--go); -webkit-text-fill-color: var(--go); }
-.shot { align-self: center; width: 82%; height: auto; margin: 28px 0 -26%; border-radius: 14% / 6.45%;
-  filter: drop-shadow(0 30px 50px rgba(10, 16, 60, .7)) drop-shadow(0 0 30px rgba(80, 100, 255, .2)); }
-/* A screen that cycles through several images (FX). Stacked in one grid cell; next.js moves .on along. */
-.shot-cycle { display: grid; }
-.shot-cycle img { grid-area: 1 / 1; width: 100%; height: auto; border-radius: 14% / 6.45%; opacity: 0; transition: opacity .45s ease; }
-.shot-cycle img.on { opacity: 1; }
 
 /* Mixers */
 .mixer-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center;
@@ -263,13 +262,19 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3 { letter-spacing: -.035em; 
 
 /* ───── Responsive */
 @media (max-width: 980px) {
-  .hero-grid { grid-template-columns: 1fr; text-align: center; }
-  .hero-copy { display: grid; justify-items: center; }
-  .ctas { justify-content: center; }
-  .hero-visual { margin-top: 12px; }
-  .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mixer-box, .news-box { grid-template-columns: 1fr; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* phone under the caption; the caption keeps a fixed band so the phone never jumps */
+  .stage-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 22px; }
+  .caps { width: 100%; }
+  .cap-hero { display: grid; justify-items: center; }
+  .cap-hero > * { max-width: 100%; }
+  .ctas { justify-content: center; margin-top: 22px; }
+  .js .stage-grid { grid-template-rows: var(--caph) auto; align-content: center; }
+  .js .story { --caph: 128px; }
+  .js .story-timer { --caph: 236px; }
+  .cap h2 { font-size: clamp(30px, 5.4vw, 44px); }
+  .cap h1 { font-size: clamp(30px, 5.6vw, 46px); margin-top: 16px; }
+  .device { height: min(calc(100svh - var(--hh) - var(--caph, 128px) - 52px), 760px); }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
@@ -278,29 +283,27 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3 { letter-spacing: -.035em; 
   .site-header .wrap { height: 60px; }
   .btn { min-height: 52px; padding: 0 22px; font-size: 16px; }
   .btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
-  .ctas { flex-direction: column; align-items: stretch; width: 100%; }
-  .dial { --d: min(360px, 86vw); }
-  .chip { padding: 7px 11px; font-size: 12px; }
-  .chip b { font-size: 15px; }
-  .chip-mixer { inset-inline-start: 0; }
-  .chip-set { inset-inline-start: 0; bottom: 0; }
-  .chip-bpm { inset-inline-end: 0; bottom: 4%; }
-  .facts li { padding: 18px 16px; border-radius: 20px; }
   .field { flex-direction: column; }
   .field input { flex: none; width: 100%; }
   .field .btn { width: 100%; }
   .mixer-box, .news-box { border-radius: 30px; padding: 26px 20px; }
-  .cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 6px; scroll-padding-inline: 20px; scrollbar-width: none; }
-  .cards::-webkit-scrollbar { display: none; }
-  .card { flex: 0 0 80%; scroll-snap-align: start; padding: 24px 22px 0; border-radius: 28px; }
-  .card h3 { font-size: 23px; }
-  .reveal.card { opacity: 1; transform: none; }
+  :root { --hh: 60px; }
+  .js .story { --caph: 104px; }
+  .js .story-timer { --caph: 196px; }
+  .cap h1 { font-size: 30px; margin-top: 12px; }
+  .cap h2 { font-size: 30px; }
+  .eyebrow { padding: 6px 13px; font-size: 13px; }
+  .cap-hero .btn { min-height: 44px; padding: 0 16px; font-size: 14.5px; }
+  .ctas { gap: 8px; margin-top: 18px; }
+  .cap-hero .btn-glass { display: none; }   /* phones: one button; the news form is further down */
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn { transition: none; }
-  .shot-cycle img { transition: none; }
-  .aura-orb .mesh { animation: none; }
-  .dial { transition: none; }
+  .fx-screen > img { transition: none; }
+  .t-orb .mesh { animation: none; }
+  .story-timer { transition: none; }
+  .js .story:not(.story-timer) .device, .js .story:not(.story-timer) .cap { transform: none; opacity: 1; }
+  .js .cap { transition: none; }
 }

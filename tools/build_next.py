@@ -18,7 +18,7 @@ SITE = "https://maki-site.onrender.com"
 STORE = "https://apps.apple.com/app/id6826535242"
 EMAIL = "admin@trailmagic.co.kr"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "6"  # cache tail for next.css / next.js and the app screens
+V = "7"  # cache tail for next.css / next.js and the app screens
 
 e = lambda s: html.escape(s, quote=True)
 
@@ -87,63 +87,93 @@ def lang_menu(L):
             '            <ul>\n' + "\n".join(items) + '\n            </ul>\n          </details>')
 
 
-def dial(L):
-    d = L["dial"]
-    p = DEMO_ELAPSED / DEMO_TOTAL
-    ang = 2 * math.pi * p
-    dx, dy = C + R * math.sin(ang), C - R * math.cos(ang)
-    dash = round(p * 1000, 1)
+def story(L, r):
+    """The app shown big. Each chapter is a tall section with a sticky stage: a caption and a phone.
+    next.js turns scroll position into progress (0–1) per chapter: the timer counts down, the colours change per track,
+    the last track turns mint, then the overtime runs; the FX screens step through six effects; the other phones rise in."""
+    f, d, img = L["f"], L["dial"], L["img"]
     pre, post = d["capsule"].split("{n}")
-    cap = f"{e(pre)}<b>{DEMO_TRACKS}</b>{e(post)}"
-    return f"""          <div class="dial" role="img" aria-label="{e(d["aria"])}" data-dial data-total="{DEMO_TOTAL}" data-elapsed="{DEMO_ELAPSED}">
-            <div class="aura-glow" aria-hidden="true"></div>
-            <div class="aura-orb" aria-hidden="true"><span class="mesh"></span></div>
-            <span class="chip chip-mixer" aria-hidden="true"><i></i>{e(d["mixer"])}</span>
-            <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
-              <defs>
-                <filter id="lineGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-                <filter id="lineSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
-                <filter id="dotGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>
-              </defs>
-              <path class="arc arc-glow" d="M200 {C - R} A{R} {R} 0 1 1 199.99 {C - R}" pathLength="1000" stroke-dasharray="{dash} 1000" filter="url(#lineGlow)"/>
-              <path class="arc" d="M200 {C - R} A{R} {R} 0 1 1 199.99 {C - R}" pathLength="1000" stroke-dasharray="{dash} 1000" filter="url(#lineSoft)"/>
-              <g class="dot" data-dot>
-                <circle cx="{dx:.1f}" cy="{dy:.1f}" r="17" fill="#ffffff" opacity=".35" filter="url(#dotGlow)"/>
-                <circle cx="{dx:.1f}" cy="{dy:.1f}" r="9" fill="#ffffff" opacity=".6" filter="url(#lineSoft)"/>
-                <circle cx="{dx:.1f}" cy="{dy:.1f}" r="7" fill="#ffffff"/>
-              </g>
-            </svg>
-            <div class="face" aria-hidden="true">
-              <span class="elapsed">↑ <b data-elapsed-text>{mmss(DEMO_ELAPSED)}</b></span>
-              <span class="remain" data-remain-text>{mmss(DEMO_TOTAL - DEMO_ELAPSED)}</span>
-              <span class="env">{SUN}<b>17:18</b>{CLOUD}<b>3°</b></span>
-            </div>
-            <span class="capsule" aria-hidden="true">{cap}</span>
-            <span class="chip chip-set" aria-hidden="true">{e(d["set"])}</span>
-            <span class="chip chip-bpm" aria-hidden="true"><b>128</b> BPM</span>
-          </div>"""
+    def h(i):
+        return f[i]["h3"]
+
+    def phone(inner, cls="", aria=None):
+        role = f' role="img" aria-label="{e(aria)}"' if aria else ""
+        return f'''        <div class="device" dir="ltr">
+          <div class="screen {cls}"{role}>
+{inner}
+          </div>
+        </div>'''
+
+    def chapter(key, caps, inner, cls="", aria=None, extra="", sid=""):
+        sid = f' id="{sid}"' if sid else ""
+        return f'''    <section class="story story-{key}"{sid} data-story="{key}"{extra}>
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <div class="caps">
+{caps}
+          </div>
+{phone(inner, cls, aria)}
+        </div>
+      </div>
+    </section>'''
+
+    def cap(html, a=None, b=None, cls=""):
+        rng = f' data-from="{a}" data-to="{b}"' if a is not None else ""
+        return f'            <div class="cap {cls}"{rng}>{html}</div>'
+
+    def shot(name, alt, cls="", lazy=True):
+        return (f'            <img class="{cls}" src="{r}assets/img/{name}?v={V}" width="786" height="1704" alt="{e(alt)}"'
+                f'{" loading=\"lazy\"" if lazy else ""} decoding="async">')
+
+    hero = (f'<span class="eyebrow"><i></i>{L["eyebrow"]}</span><h1>{L["h1"]}</h1>'
+            f'<div class="ctas"><a class="btn btn-grad" href="{STORE}" rel="noopener">{APPLE}<span>{L["cta_store"]}</span></a>'
+            f'<a class="btn btn-glass" href="#news">{L["cta_news"]}</a></div>')
+    timer_caps = "\n".join([cap(hero, 0, ".1", "cap-hero"), cap(f"<h2>{h(0)}</h2>", ".1", ".68"),
+                            cap(f"<h2>{h(1)}</h2>", ".68", "2", "cap-go")])
+    tp = DEMO_ELAPSED / DEMO_TOTAL
+    tx, ty = 170 + 168.5 * math.sin(2 * math.pi * tp), 170 - 168.5 * math.cos(2 * math.pi * tp)
+    tdash = round(tp * 1000, 1)
+    live = f'''            <img class="base" src="{r}assets/img/{img}-timer-base.webp?v={V}" width="786" height="1704" alt="" decoding="async">
+            <div class="live" aria-hidden="true">
+              <div class="t-glow"></div>
+              <div class="t-orb"><span class="mesh"></span></div>
+              <svg class="t-ring" viewBox="0 0 340 340">
+                <defs>
+                  <filter id="tGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+                  <filter id="tSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
+                  <filter id="tDot" x="-400%" y="-400%" width="900%" height="900%"><feGaussianBlur stdDeviation="7"/></filter>
+                </defs>
+                <path class="arc arc-glow" d="M170 1.5 A168.5 168.5 0 1 1 169.99 1.5" pathLength="1000" stroke-dasharray="{tdash} 1000" filter="url(#tGlow)"/>
+                <path class="arc" d="M170 1.5 A168.5 168.5 0 1 1 169.99 1.5" pathLength="1000" stroke-dasharray="{tdash} 1000" filter="url(#tSoft)"/>
+                <g class="dot"><circle cx="{tx:.1f}" cy="{ty:.1f}" r="17" fill="#fff" opacity=".3" filter="url(#tDot)"/><circle cx="{tx:.1f}" cy="{ty:.1f}" r="9" fill="#fff" opacity=".55" filter="url(#tSoft)"/><circle cx="{tx:.1f}" cy="{ty:.1f}" r="8" fill="#fff"/></g>
+              </svg>
+              <span class="t-el">↑ <b data-el>{mmss(DEMO_ELAPSED)}</b></span>
+              <span class="t-rem" data-rem>{mmss(DEMO_TOTAL - DEMO_ELAPSED)}</span>
+              <span class="t-env">{SUN}<b>17:18</b>{CLOUD}<b>3°</b></span>
+              <span class="t-cap">{e(pre)}<b data-n>{DEMO_TRACKS}</b>{e(post)}</span>
+              <span class="t-last">{e(d["last"])}</span>
+            </div>'''
+    fx = f[3]
+    fx_imgs = "\n".join(shot(n, fx["alt"] if i == 0 else "", "on" if i == 0 else "") for i, n in enumerate(
+        f'{img}-fx-{k}.webp' for k in range(1, fx["frames"] + 1)))
+    out = [
+        chapter("timer", timer_caps, live, "timer-screen", d["aria"],
+                f' data-total="{DEMO_TOTAL}" data-elapsed="{DEMO_ELAPSED}"').replace(
+            '<div class="stage">', '<span class="anchor" id="features"></span>\n      <div class="stage">', 1),
+        chapter("timetable", cap(f"<h2>{h(2)}</h2>"), shot(f"{img}-timetable.webp", f[2]["alt"])),
+        chapter("fx", cap(f"<h2>{h(3)}</h2>"), fx_imgs, "fx-screen"),
+        chapter("rec", cap(f"<h2>{h(4)}</h2>"), shot(f"{img}-rec.webp", f[4]["alt"])),
+        chapter("history", cap(f"<h2>{h(5)}</h2>"), shot(f"{img}-history.webp", f[5]["alt"])),
+    ]
+    return "\n\n".join(out)
 
 
-def card(L, f, r):
-    """A title and the app screen. With frames=N the screen cycles through N images (next.js); the first is the still."""
-    head = f"""          <li class="card glow-{f["key"]} reveal" id="f-{f["key"]}">
-            <h3>{f["h3"]}</h3>
-"""
-    if f.get("frames"):
-        imgs = "\n".join(
-            f'              <img src="{r}assets/img/{name}?v={V}" width="786" height="1704" alt="{e(f["alt"]) if i == 0 else ""}"'
-            f'{"" if i == 0 else " aria-hidden=\"true\""}{" class=\"on\"" if i == 0 else ""} loading="lazy">'
-            for i, name in enumerate(shots(L, f)))
-        body = f'            <div class="shot shot-cycle" data-cycle>\n{imgs}\n            </div>\n'
-    else:
-        body = f'            <img class="shot" src="{r}assets/img/{shots(L, f)[0]}?v={V}" width="786" height="1704" alt="{e(f["alt"])}" loading="lazy">\n'
-    return head + body + "          </li>"
-
-
-def shots(L, f):
-    if f.get("frames"):
-        return [f'{L["img"]}-{f["key"]}-{n}.webp' for n in range(1, f["frames"] + 1)]
-    return [f'{L["img"]}-{f["key"]}.webp']
+def shots(L):
+    """Every screen image a page needs (main() checks they exist)."""
+    img = L["img"]
+    names = [f"{img}-timer-base.webp", f"{img}-timetable.webp", f"{img}-rec.webp", f"{img}-history.webp"]
+    names += [f"{img}-fx-{k}.webp" for k in range(1, L["f"][3]["frames"] + 1)]
+    return names
 
 
 def page(L):
@@ -163,8 +193,6 @@ def page(L):
     msgs = e(json.dumps(L["msgs"], ensure_ascii=False))
     dir_attr = f' dir="{L["dir"]}"' if L.get("dir") else ""
     nav = "\n".join(f'          <a class="hide-sm" href="{h}">{t}</a>' for h, t in L["nav"])
-    facts = "\n".join(f'          <li><b>{b}</b><span>{s}</span></li>' for b, s in L["facts"])
-    cards = "\n".join(card(L, f, r) for f in L["f"])
     mixers = "\n".join(f'          <li><b>{n}</b><span>{s}</span></li>' for n, s in L["mixers"])
     wordmark = f'<img class="wordmark" src="{r}assets/img/wordmark.svg" alt="maki" width="109" height="38">'
 
@@ -172,6 +200,7 @@ def page(L):
 <html lang="{L["html_lang"]}"{dir_attr}>
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js")</script>
 {redirect}  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{e(L["title"])}</title>
   <meta name="description" content="{e(L["desc"])}">
@@ -218,37 +247,7 @@ def page(L):
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow"><i></i>{L["eyebrow"]}</span>
-          <h1>{L["h1"]}</h1>
-          <div class="ctas">
-            <a class="btn btn-grad" href="{STORE}" rel="noopener">{APPLE}<span>{L["cta_store"]}</span></a>
-            <a class="btn btn-glass" href="#news">{L["cta_news"]}</a>
-          </div>
-        </div>
-        <div class="hero-visual">
-{dial(L)}
-        </div>
-      </div>
-    </section>
-
-    <section class="facts" aria-label="{e(L["facts_aria"])}">
-      <div class="wrap">
-        <ul>
-{facts}
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="features" aria-label="{e(L["features_aria"])}">
-      <div class="wrap">
-        <ul class="cards">
-{cards}
-        </ul>
-      </div>
-    </section>
+{story(L, r)}
 
     <section class="section" id="mixer">
       <div class="wrap mixer-box reveal">
@@ -309,10 +308,9 @@ def main():
         rel = "index.html" if L["path"] == "/" else L["path"].strip("/") + "/index.html"
         out = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        for f in L["f"]:
-            for name in shots(L, f):
-                if not os.path.exists(os.path.join(ROOT, "assets/img", name)):
-                    sys.exit(f"missing image: {name}")
+        for name in shots(L):
+            if not os.path.exists(os.path.join(ROOT, "assets/img", name)):
+                sys.exit(f"missing image: {name}")
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(page(L))
         print("wrote", rel)
