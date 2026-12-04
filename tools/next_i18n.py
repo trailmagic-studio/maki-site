@@ -52,7 +52,6 @@ LANGS.append(dict(
         dict(key="history", h3="오늘 셋을<br><em>그대로 다시 보기</em>",
              alt="maki 기록: 12월 2일 셋, 타임라인"),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", "잠금화면", "Apple Watch"],
 
     # mixers
     mix_h2="믹서에 꽂으면<br><em>이펙터이자 녹음기</em>",
@@ -109,7 +108,6 @@ LANGS.append(dict(
         dict(key='history', h3="Look back at<br><em>tonight's set</em>",
              alt='maki history: the Dec 2 set and its timeline'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'Lock Screen', "Apple Watch"],
 
     mix_h2='Plug into your mixer,<br><em>get FX and a recorder</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'Plug and play'), ('Pioneer DJ DJM series', 'Works after setup')],
@@ -161,7 +159,6 @@ LANGS.append(dict(
         dict(key='history', h3='今夜のセットを<br><em>そのまま振り返る</em>',
              alt='makiの記録：12月2日のセットとタイムライン'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'ロック画面', "Apple Watch"],
 
     mix_h2='ミキサーにつなげば<br><em>エフェクターにもレコーダーにも</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'すぐ接続'), ('Pioneer DJ DJMシリーズ', '設定して使用')],
@@ -213,7 +210,6 @@ LANGS.append(dict(
         dict(key='history', h3='今晚的演出，<br><em>原样回顾</em>',
              alt='maki 记录：12 月 2 日的演出和时间线'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", '锁定屏幕', "Apple Watch"],
 
     mix_h2='接上混音台，<br><em>就是效果器和录音机</em>',
     mixers=[("Allen &amp; Heath Xone:96", '即插即用'), ('Pioneer DJ DJM 系列', '设置后使用')],
@@ -265,7 +261,6 @@ LANGS.append(dict(
         dict(key='history', h3='今晚的演出，<br><em>原樣回顧</em>',
              alt='maki 紀錄：12 月 2 日的演出和時間軸'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", '鎖定畫面', "Apple Watch"],
 
     mix_h2='接上混音台，<br><em>就是效果器和錄音機</em>',
     mixers=[("Allen &amp; Heath Xone:96", '隨插即用'), ('Pioneer DJ DJM 系列', '設定後使用')],
@@ -317,7 +312,6 @@ LANGS.append(dict(
         dict(key='history', h3='Revivez<br><em>le set de ce soir</em>',
              alt='Historique maki\xa0: le set du 2 décembre et sa chronologie'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'Écran verrouillé', "Apple Watch"],
 
     mix_h2='Branché à la console,<br><em>multi-effets et enregistreur</em>',
     mixers=[("Allen &amp; Heath Xone:96", "Prêt à l'emploi"), ('Pioneer DJ série DJM', 'Après réglage')],
@@ -369,7 +363,6 @@ LANGS.append(dict(
         dict(key='history', h3='Revive<br><em>el set de esta noche</em>',
              alt='Historial de maki: el set del 2 de diciembre y su línea de tiempo'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'Pantalla bloqueada', "Apple Watch"],
 
     mix_h2='En el mezclador,<br><em>multiefectos y grabadora</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'Conectar y listo'), ('Pioneer DJ serie DJM', 'Tras configurarlo')],
@@ -421,7 +414,6 @@ LANGS.append(dict(
         dict(key='history', h3='Heutiges Set<br><em>noch mal ansehen</em>',
              alt='maki Verlauf: das Set vom 2. Dezember mit Timeline'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'Sperrbildschirm', "Apple Watch"],
 
     mix_h2='Am Mixer:<br><em>Effektgerät und Recorder</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'Sofort verbunden'), ('Pioneer DJ DJM-Serie', 'Nach Einrichtung')],
@@ -473,7 +465,6 @@ LANGS.append(dict(
         dict(key='history', h3='Rivivi<br><em>il set di stasera</em>',
              alt='Storico di maki: il set del 2 dicembre e la sua timeline'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'Schermata di blocco', "Apple Watch"],
 
     mix_h2='Collegato al mixer,<br><em>multieffetto e registratore</em>',
     mixers=[("Allen &amp; Heath Xone:96", "Pronto all'uso"), ('Pioneer DJ serie DJM', 'Dopo la configurazione')],
@@ -525,7 +516,6 @@ LANGS.append(dict(
         dict(key='history', h3='Reveja<br><em>o set desta noite</em>',
              alt='Histórico do maki: o set de 2 de dezembro e sua linha do tempo'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'Tela Bloqueada', "Apple Watch"],
 
     mix_h2='Conectado ao mixer,<br><em>multiefeitos e gravador</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'Conecte e use'), ('Pioneer DJ série DJM', 'Após configurar')],
@@ -577,7 +567,6 @@ LANGS.append(dict(
         dict(key='history', h3='Kijk terug op<br><em>de set van vanavond</em>',
              alt='maki-geschiedenis: de set van 2 december met tijdlijn'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'Toegangsscherm', "Apple Watch"],
 
     mix_h2='Aangesloten op je mixer,<br><em>effectunit én recorder</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'Direct verbonden'), ('Pioneer DJ DJM-serie', 'Na instellen')],
@@ -629,7 +618,6 @@ LANGS.append(dict(
         dict(key='history', h3='Lihat lagi<br><em>set malam ini</em>',
              alt='Riwayat maki: set tanggal 2 Desember dan lini masanya'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'Layar Terkunci', "Apple Watch"],
 
     mix_h2='Colokkan ke mixer,<br><em>jadi unit efek dan perekam</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'Langsung terhubung'), ('Pioneer DJ seri DJM', 'Setelah diatur')],
@@ -681,7 +669,6 @@ LANGS.append(dict(
         dict(key='history', h3='Imbas semula<br><em>set malam ini</em>',
              alt='Sejarah maki: set 2 Disember dan garis masanya'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'Skrin Kunci', "Apple Watch"],
 
     mix_h2='Sambung ke mikser,<br><em>jadi unit kesan dan perakam</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'Terus bersambung'), ('Pioneer DJ siri DJM', 'Selepas tetapan')],
@@ -733,7 +720,6 @@ LANGS.append(dict(
         dict(key='history', h3='Xem lại<br><em>set tối nay</em>',
              alt='Lịch sử maki: set ngày 2 tháng 12 và dòng thời gian'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'Màn hình khóa', "Apple Watch"],
 
     mix_h2='Cắm vào mixer,<br><em>thành bộ hiệu ứng và máy ghi âm</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'Kết nối ngay'), ('Pioneer DJ dòng DJM', 'Dùng sau khi cài đặt')],
@@ -785,7 +771,6 @@ LANGS.append(dict(
         dict(key='history', h3='ย้อนดูเซ็ต<br><em>ของคืนนี้</em>',
              alt='ประวัติของ maki: เซ็ตวันที่ 2 ธันวาคม และไทม์ไลน์'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'หน้าจอล็อก', "Apple Watch"],
 
     mix_h2='เสียบเข้ามิกเซอร์<br><em>ก็เป็นทั้งเอฟเฟกต์และเครื่องบันทึก</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'เชื่อมต่อได้ทันที'), ('Pioneer DJ ซีรีส์ DJM', 'ใช้ได้หลังตั้งค่า')],
@@ -837,7 +822,6 @@ LANGS.append(dict(
         dict(key='history', h3='आज रात का सेट<br><em>फिर से देखें</em>',
              alt='maki इतिहास: 2 दिसंबर का सेट और उसकी टाइमलाइन'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'लॉक स्क्रीन', "Apple Watch"],
 
     mix_h2='मिक्सर से जोड़ें,<br><em>FX यूनिट भी, रिकॉर्डर भी</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'सीधे जुड़ता है'), ('Pioneer DJ DJM सीरीज़', 'सेटअप के बाद')],
@@ -889,7 +873,6 @@ LANGS.append(dict(
         dict(key='history', h3='استعد<br><em>سِت الليلة</em>',
              alt='سجل maki: سِت 2 ديسمبر وخطه الزمني'),
     ],
-    devices=["iPhone", "iPad", "iPhone Duo", 'شاشة القفل', "Apple Watch"],
 
     mix_h2='وصّله بالمكسر<br><em>يصبح وحدة مؤثرات ومسجّلًا</em>',
     mixers=[("Allen &amp; Heath Xone:96", 'اتصال مباشر'), ('سلسلة DJM من Pioneer DJ', 'بعد الإعداد')],

@@ -18,7 +18,7 @@ SITE = "https://maki-site.onrender.com"
 STORE = "https://apps.apple.com/app/id6826535242"
 EMAIL = "admin@trailmagic.co.kr"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "5"  # cache tail for next.css / next.js and the app screens
+V = "6"  # cache tail for next.css / next.js and the app screens
 
 e = lambda s: html.escape(s, quote=True)
 
@@ -165,7 +165,6 @@ def page(L):
     nav = "\n".join(f'          <a class="hide-sm" href="{h}">{t}</a>' for h, t in L["nav"])
     facts = "\n".join(f'          <li><b>{b}</b><span>{s}</span></li>' for b, s in L["facts"])
     cards = "\n".join(card(L, f, r) for f in L["f"])
-    devices = "\n".join(f'          <li>{d}</li>' for d in L["devices"])
     mixers = "\n".join(f'          <li><b>{n}</b><span>{s}</span></li>' for n, s in L["mixers"])
     wordmark = f'<img class="wordmark" src="{r}assets/img/wordmark.svg" alt="maki" width="109" height="38">'
 
@@ -247,9 +246,6 @@ def page(L):
       <div class="wrap">
         <ul class="cards">
 {cards}
-        </ul>
-        <ul class="devices reveal">
-{devices}
         </ul>
       </div>
     </section>
