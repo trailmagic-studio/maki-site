@@ -53,9 +53,12 @@
           <a href="#summary">Summary</a>
           <a href="#device">Stored on your device</a>
           <a href="#mic">Microphone &amp; Shazam</a>
-          <a href="#mixer">Mixer, FX &amp; recording</a>
+          <a href="#mixer">Mixer, recording &amp; post-production</a>
+          <a href="#dig">Digging</a>
+          <a href="#schedule">Schedule &amp; my info</a>
           <a href="#location">Location &amp; weather</a>
-          <a href="#pro">Pro purchase &amp; trial</a>
+          <a href="#pro">Subscription, purchase &amp; trial</a>
+          <a href="#services">Outside services</a>
           <a href="#choices">Choices, retention &amp; deletion</a>
           <a href="#newsletter">Update emails</a>
           <a href="#website">This website</a>
@@ -68,12 +71,14 @@
           <div><b>Operator &amp; privacy contact</b><span>Trail Magic · Minkyu Lee · admin@trailmagic.co.kr</span></div>
           <a class="btn btn-ghost" href="mailto:admin@trailmagic.co.kr?subject=maki%20privacy">Contact</a>
         </div>
-        <p class="meta">Effective 2 December 2026 · previous version 12 November 2026. This revision adds mixer, FX and recording, and website update emails, and changes the website host. The app descriptions are based on a review of the iOS 1.0.2 code, with later features added. The Korean version is the original; if the two differ, the Korean version applies.</p>
+        <p class="meta">Effective 7 December 2026 · previous version 2 December 2026. This revision adds digging, schedule, post-production and subscription from app version 1.2, the photo recognition relay server, and a list of outside services. Anything marked "from 1.2" applies from app version 1.2. The app descriptions are based on a review of the iOS 1.0.2 code with later features added; the 1.2 parts are based on the 1.2 development code as of 7 December 2026. The Korean version is the original; if the two differ, the Korean version applies.</p>
 
         <h2 id="summary">Summary</h2>
         <ul>
-          <li>maki has no app account. Your sets and event history are stored on your device, and there is no developer-run sync server.</li>
-          <li>Mixer audio and recordings are processed and saved on your device and never sent to the developer's servers.</li>
+          <li>maki has no app account. Your sets, event history, schedule and personal details, digging history and collection are stored on your device, and there is no developer-run sync server.</li>
+          <li>Mixer audio, recordings, and checking, editing and mastering them all happen on your device and are never sent to the developer's servers.</li>
+          <li>The only app server the developer runs is the photo recognition relay (from 1.2). It keeps no photos or results, only how many records were recognised.</li>
+          <li>Outside services such as Discogs, Apple and Ticketmaster receive only what a feature needs when you use it. See "Outside services" below.</li>
           <li>The app contains no advertising or analytics SDKs and no cross-app tracking.</li>
           <li>The website collects your email only if you sign up for updates and agree.</li>
         </ul>
@@ -81,26 +86,79 @@
         <h2 id="device">Information stored on your device</h2>
         <p>maki keeps your personal sets on the device: timer state, flow, settings, progress and unfinished notes; date, length, title, notes and reflections; track titles, artists, Shazam identifiers, estimated intervals, the time each recognition result arrived and the time zone at that moment. Manual BPM or key corrections saved in the past may remain for compatibility with older records.</p>
         <p>Event timetables store the event name, date, time zone, DJ names and planned times. Stage history stores a copy of the schedule at the time, run times, observed intervals and unobserved gaps, optional recognition results with DJ attribution, and device environment snapshots. Stage history never stores audio or coordinates. Environment snapshots may include city, time zone, forecast, source and related times, and approximate sunrise and sunset.</p>
+        <p>From 1.2, the device also stores your schedule (gigs and your personal details), digging history (the Discogs details of records you looked at, Keep or Pass, and shop prices you entered), your collection (records you mark as owned), an imported rekordbox library, the artists and labels you follow with the release numbers already seen, gigs you saved or added yourself, and track pairs saved in next-track suggestions. Next-track suggestions are worked out on the device from these records.</p>
 
         <h2 id="mic">Microphone and optional Shazam</h2>
         <p>If you allow the microphone and turn listening on, incoming sound is used briefly in memory for BPM analysis. It is not saved as a file, and the BPM candidate graph is also kept in memory only.</p>
         <p>With Shazam history on, maki sends an audio signature to Apple ShazamKit to find the track. Apple states that the original audio can't be reconstructed from the signature and that raw microphone audio isn't shared with Apple through ShazamKit. Tapping Apple Music on a saved track may send its saved Shazam song ID to Apple to get the official link; this only runs when you tap. See <a href="https://developer.apple.com/shazamkit/" rel="noopener">ShazamKit</a> and the <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a>.</p>
 
-        <h2 id="mixer">Mixer, FX and recording</h2>
+        <h2 id="mixer">Mixer, FX, recording and post-production</h2>
         <p>Audio from a mixer connected over USB is processed only on your device, for FX and recording. Processed FX audio is sent straight back to the mixer and isn't stored.</p>
         <p>When you start recording, the mixer's master output is saved to your device as a WAV file, along with any markers you add. Recordings stay on your device until you share them to another app or delete them; maki never sends recordings or mixer audio to the developer's servers.</p>
         <p>To reconnect faster, maki may store the connected mixer model and connection settings on your device.</p>
+        <p>From 1.2, checking a recording (loudness, peaks, silence), editing it (trimming, fades) and mastering it also happen entirely on your device. A mastered file is made as a new file without changing the original recording and saved where you choose in the Files save sheet. Temporary files are removed when the sheet closes.</p>
+
+        <h2 id="dig">Digging (from 1.2)</h2>
+        <p>Digging helps you look up records in a shop, with their details and prices. The camera is used only while you point it at a barcode or a cover, and photos you take or pick are used only for recognition and never saved on the device.</p>
+        <h3>Discogs</h3>
+        <p>Barcodes, search words and the Discogs numbers of records, artists and labels you choose are sent directly to Discogs (Zink Media, LLC, United States) to get record details, prices and release lists. Requests include the app name and version. Cover images are loaded from Discogs when shown and never stored (<a href="https://support.discogs.com/hc/articles/360009334513" rel="noopener">Discogs privacy policy</a>).</p>
+        <p>Connecting your Discogs account is optional. You sign in on Discogs' own web page, and maki never receives your Discogs password. The access token Discogs issues is kept in the device keychain and used to request suggested prices by condition and to add records to your wantlist under your account. Disconnecting deletes the token from the device.</p>
+        <h3>Photo recognition (optional)</h3>
+        <p>Records without a barcode can be found from a photo. You're asked to agree the first time a photo would be sent.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <tr><th scope="row">What is sent</th><td>A photo cropped to the record and reduced in size (JPEG), the install ID and the device's time zone. When you open the photo screen, only the install ID and time zone are sent, to show how many photos are left.</td></tr>
+            <tr><th scope="row">Why</th><td>To find web pages (mostly Discogs) showing the same picture and work out which record it is, and to count daily, monthly and free allowances</td></tr>
+            <tr><th scope="row">How</th><td>The maki relay server asks Google Cloud Vision for web detection and passes Google's answer back to the app. Choosing which record it is happens in the app.</td></tr>
+            <tr><th scope="row">What is kept, and for how long</th><td>The relay stores no photos or results and logs no photos, results or install IDs. Its database keeps only the number of records recognised and calls made per install ID per day; this is needed to count the free allowance (a total per install), so it is kept for as long as photo recognition runs. Google states that images in immediate-response requests are processed in memory, not written to disk, and not used to train its models (<a href="https://cloud.google.com/vision/docs/data-usage" rel="noopener">Cloud Vision data usage</a>).</td></tr>
+            <tr><th scope="row">Install ID</th><td>A random number the app makes. It isn't linked to your name, email or Apple Account. It is kept in the device keychain as "this device only", so it doesn't move with backups, and it may remain after the app is deleted and reinstalled so the free allowance can't be claimed again.</td></tr>
+            <tr><th scope="row">Service providers and transfer abroad</th><td>Supabase Inc. (United States) runs the relay (on a server in the region nearest you) and stores the counts (Amazon Web Services Seoul region). Google LLC (United States) performs the web detection. Data is sent over an encrypted (HTTPS) connection when you open the photo screen or send a photo, and kept as described above. Supabase may process request records such as IP addresses to run its servers (<a href="https://supabase.com/privacy" rel="noopener">Supabase privacy policy</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>).</td></tr>
+            <tr><th scope="row">Saying no</th><td>If you don't agree or don't use photo recognition, no photo leaves the device, and barcodes and search keep working.</td></tr>
+          </table>
+        </div>
+        <h3>Previews and listening links</h3>
+        <p>Tapping ▶ on a track sends the artist and track title and your App Store country to Apple (iTunes Search API) to find a 30-second preview, which is then streamed from Apple's servers. Tapping Apple Music, Spotify, YouTube Music or YouTube opens that service's search results or video for the record or track; from there, that service's policy applies.</p>
+        <h3>Price conversion</h3>
+        <p>To show Discogs prices in your region's currency, the app downloads an exchange-rate table once a day from Frankfurter (a public service for reference rates published by central banks). The request contains no personal information.</p>
+        <h3>Following and gigs nearby</h3>
+        <p>Release lists for the artists and labels you follow come from Discogs. For gigs nearby, the names and country codes of your home city (from your details) and of the cities in your schedule, with date ranges, are sent to Ticketmaster (United States) to get music events; the ones matching names you follow are picked on the device. The names you follow are never sent to Ticketmaster. The lists are fetched once a day, or when the places change (<a href="https://privacy.ticketmaster.com/" rel="noopener">Ticketmaster privacy policy</a>).</p>
+        <h3>rekordbox import</h3>
+        <p>A rekordbox XML file you choose is read on the device, and only the track list is stored there. The file is never sent anywhere.</p>
+
+        <h2 id="schedule">Schedule and my info (from 1.2)</h2>
+        <p>Gigs (name, venue, city, country, time zone, set times, travel and preparation time, status and notes) and your details (passport nationalities, passport expiry date, home country and city) are stored only on your device. maki never asks for your passport number.</p>
+        <p>Visa and travel authorisation categories are looked up on the device from public data built into the app (based on Passport Index). Your nationality and destinations are not sent anywhere. The categories are for reference only; tapping an official link opens that authority's website.</p>
+        <p>The reminder ten minutes before a set and the travel preparation reminders (60 and 30 days before) are scheduled on the device. Sending city names to Ticketmaster for gigs nearby is described under "Digging" above.</p>
 
         <h2 id="location">Location, weather and external requests</h2>
         <p>Location obtained with while-in-use permission is rounded to two decimal places before weather and city lookups. MET Norway receives the approximate coordinates and your connection's IP address, and requests include the app name, version and developer email. Apple geocoding receives approximate coordinates to look up the city and time zone. Precise coordinates and addresses are never stored permanently in the app's history.</p>
         <p>MET Norway states that it may keep IP addresses of users of its login-free weather service for up to 90 days (<a href="https://www.met.no/en/About-us/privacy" rel="noopener">MET privacy policy</a>, <a href="https://api.met.no/doc/TermsOfService" rel="noopener">terms</a>). The on-device forecast cache contains approximate coordinates and the needed forecast fields, is excluded from backups, and is reused for up to 24 hours before expired data is removed.</p>
 
-        <h2 id="pro">Pro purchase and trial</h2>
-        <p>Purchases are handled by Apple StoreKit. maki uses purchase and entitlement information verified on the device to unlock and restore Pro. The app never receives payment card details and never sends receipts to the developer's servers. Trial usage is stored on the current install, separately from your performance history; reinstalling or another device starts its own trial.</p>
+        <h2 id="pro">Subscription, purchase and trial</h2>
+        <p>From 1.2, maki Pro is a monthly or yearly auto-renewing subscription, with a free trial for first-time subscribers. Apple handles payment, renewal, cancellation and refunds; you can cancel in Settings › your name (Apple Account) › Subscriptions on your iPhone. maki unlocks and restores features using subscription and purchase information that StoreKit verifies on the device.</p>
+        <p>The app never receives payment card details and never sends receipts or subscription information to the developer's servers. A Pro lifetime purchase you already own is verified on the device in the same way. Pro trial usage is stored on the current install, separately from your performance history; reinstalling or another device starts its own trial.</p>
+        <p>Photo recognition allowances are counted by the relay server described under "Digging", using the install ID. If the relay later verifies subscriptions itself from App Store transactions, we'll describe what it receives on this page first.</p>
+
+        <h2 id="services">Outside services</h2>
+        <p>These are the places the app sends requests to. Every request also carries your connection's IP address, which each service handles under its own privacy policy. The services we use on our behalf (service providers) are Supabase and Google Cloud Vision for photo recognition; the rest are services the app contacts directly when you use a feature.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <tr><th scope="col">Service</th><th scope="col">What is sent</th><th scope="col">When</th></tr>
+            <tr><td>Apple ShazamKit · Apple Music</td><td>Audio signature, saved Shazam song ID</td><td>With Shazam history on; when you tap Apple Music</td></tr>
+            <tr><td>Apple geocoding</td><td>Approximate coordinates</td><td>With location allowed, to find the city and time zone</td></tr>
+            <tr><td>MET Norway</td><td>Approximate coordinates, app name, version and developer email</td><td>When looking up weather</td></tr>
+            <tr><td>Apple iTunes Search</td><td>Artist and track title, App Store country</td><td>When you tap a track preview (1.2)</td></tr>
+            <tr><td>Discogs</td><td>Barcodes, search words, Discogs numbers, and the access token if connected</td><td>When you use digging or following (1.2)</td></tr>
+            <tr><td>maki relay (Supabase) → Google Cloud Vision</td><td>Photo, install ID, time zone</td><td>Photo recognition (1.2)</td></tr>
+            <tr><td>Ticketmaster</td><td>City names, country codes, date ranges</td><td>Gigs nearby (1.2)</td></tr>
+            <tr><td>Frankfurter</td><td>Nothing (a request for the rate table)</td><td>Once a day, for price conversion (1.2)</td></tr>
+          </table>
+        </div>
 
         <h2 id="choices">Choices, retention and deletion</h2>
         <p>You can turn listening off in the app, or change microphone and location permissions in Settings. Turning permissions off doesn't delete existing history. Active or unfinished event runs are protected and never deleted automatically to free space.</p>
-        <p>Deleting the app removes its data from the device. Offloading the app may keep documents, and iCloud or device backups may keep copies. Because there is no copy of your history on a developer server, remote recovery or remote deletion isn't available.</p>
+        <p>Deleting the app removes its data from the device, although the install ID used for photo recognition may remain in the device keychain. Offloading the app may keep documents, and iCloud or device backups may keep copies. Because there is no copy of your history on a developer server, remote recovery or remote deletion isn't available.</p>
+        <p>From 1.2: photos are sent for recognition only after you agree. You can disconnect Discogs at any time and change camera permission in Settings. The relay's counts are tied only to the install ID, so we can't find a particular person's counts by name or email.</p>
         <p>If you email us, we receive your email address and what you write in order to reply. App history is never attached automatically. Support emails are deleted within 30 days after the request is resolved.</p>
 
         <h2 id="newsletter">Website update emails</h2>
