@@ -71,7 +71,7 @@
           <div><b>운영자 · 개인정보 보호책임자</b><span>트레일 매직 · 이민규 · admin@trailmagic.co.kr</span></div>
           <a class="btn btn-ghost" href="mailto:admin@trailmagic.co.kr?subject=maki%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%AC%B8%EC%9D%98">문의하기</a>
         </div>
-        <p class="meta">시행일 2026년 12월 7일 · 이전 버전 2026년 12월 2일. 이번 개정에서 앱 1.2의 디깅 · 일정 · 후반 작업 · Mixcloud 올리기 · 구독 항목과 중계 서버(사진 인식의 구독 확인 포함), 외부 서비스 목록을 추가했어요. "1.2부터"라고 적은 내용은 앱 1.2부터 적용돼요. 앱 기능 설명은 iOS 1.0.2 코드 검토에 이후 기능을 덧붙인 것이고, 1.2 내용은 2026년 12월 7일의 1.2 개발 코드를 바탕으로 해요.</p>
+        <p class="meta">시행일 2026년 12월 7일 · 이전 버전 2026년 12월 2일. 이번 개정에서 앱 1.2의 디깅 · 일정 · 후반 작업 · Mixcloud 올리기 · 구독 항목과 중계 서버(사진 인식의 구독 확인과 기기 확인 포함), 외부 서비스 목록을 추가했어요. "1.2부터"라고 적은 내용은 앱 1.2부터 적용돼요. 앱 기능 설명은 iOS 1.0.2 코드 검토에 이후 기능을 덧붙인 것이고, 1.2 내용은 2026년 12월 7일의 1.2 개발 코드를 바탕으로 해요.</p>
 
         <h2 id="summary">요약</h2>
         <ul>
@@ -110,12 +110,13 @@
         <p>바코드가 없는 음반은 사진으로 찾을 수 있어요. 처음 사진을 보낼 때 동의를 받아요.</p>
         <div class="table-wrap">
           <table class="table">
-            <tr><th scope="row">보내는 것</th><td>음반 부분만 잘라 줄인 사진(JPEG), 설치 ID, 기기의 시간대. 사진 인식 화면을 열면 남은 장수를 보여 주려고 설치 ID와 시간대만 보내요. maki Pro를 구독 중이면 두 경우 모두 App Store가 서명한 구독 거래 정보도 함께 보내요(아래 「구독 거래 정보」).</td></tr>
+            <tr><th scope="row">보내는 것</th><td>음반 부분만 잘라 줄인 사진(JPEG), 설치 ID, 기기의 시간대. 사진 인식 화면을 열면 남은 장수를 보여 주려고 설치 ID와 시간대만 보내요. maki Pro를 구독 중이면 두 경우 모두 App Store가 서명한 구독 거래 정보도 함께 보내요(아래 「구독 거래 정보」). 구독이 없으면 처음 한 번 기기 확인 정보를 보내요(아래 「기기 확인」).</td></tr>
             <tr><th scope="row">이용 목적</th><td>사진과 같은 그림이 있는 웹 페이지(주로 Discogs)를 찾아 어떤 음반인지 알아보기, 하루 · 한 달 · 무료 장수 세기</td></tr>
             <tr><th scope="row">처리 과정</th><td>maki 중계 서버가 Google Cloud Vision에 웹 검출을 요청하고, Google의 답을 앱으로 돌려줘요. 어떤 음반인지 고르는 일은 앱이 해요.</td></tr>
             <tr><th scope="row">남는 것 · 보관 기간</th><td>중계 서버는 사진과 결과를 저장하지 않고, 사진 · 결과 · 설치 ID를 로그에 남기지 않아요. 데이터베이스에는 설치 ID(구독 중이면 원 거래 번호)별 · 날짜별로 알아본 음반 수와 호출 수만 남고, 무료 장수(설치 후 합계)와 첫 달 무료 기간의 장수(합계)를 세는 데 필요해 사진 인식 서비스를 운영하는 동안 보관해요. Google은 즉시 응답하는 요청의 이미지를 메모리에서만 처리해 디스크에 저장하지 않고, 모델 학습에 쓰지 않는다고 설명해요(<a href="https://cloud.google.com/vision/docs/data-usage" rel="noopener">Cloud Vision 데이터 사용</a>).</td></tr>
             <tr><th scope="row">설치 ID</th><td>앱이 만든 무작위 번호예요. 이름 · 이메일 · Apple 계정과 연결하지 않아요. 기기 키체인에 '이 기기에서만' 설정으로 보관해 백업으로 옮겨지지 않고, 무료 장수를 다시 받는 것을 막기 위해 앱을 지웠다 다시 설치해도 남을 수 있어요.</td></tr>
             <tr><th scope="row">구독 거래 정보</th><td>구독 중일 때 StoreKit이 기기에 보관한 구독 거래를 App Store가 서명한 그대로 보내요. 들어 있는 것은 앱과 상품, 구매 · 만료 시각, 거래 번호와 원 거래 번호, 구매한 스토어의 국가, 가격과 통화, 첫 달 무료 여부예요. 이름 · 이메일 · Apple 계정 · 결제 수단은 들어 있지 않아요. 중계 서버는 Apple 인증서로 진짜인지와 기간만 확인하고, 거래 정보를 저장하거나 로그에 남기지 않아요. 장수는 원 거래 번호에 묶어 세서, 같은 구독을 여러 기기에서 써도 장수는 하나예요.</td></tr>
+            <tr><th scope="row">기기 확인(App Attest)</th><td>구독이 없으면 사진 인식을 처음 쓸 때 한 번, 기기가 만든 키를 Apple App Attest로 증명받아 중계 서버로 보내요. 증명에는 maki 앱과 설치 ID를 묶은 값, 키, Apple의 인증서가 들어 있고, 이름 · 이메일 · Apple 계정은 들어 있지 않아요. 키를 증명받을 때 기기가 Apple 서버와 통신해요. 중계 서버는 증명이 진짜인지 확인한 뒤 '이 설치 ID는 확인됨'과 확인 시각만 남기고, 증명과 키는 저장하지 않아요. 무료 장수는 확인된 설치에만 드려요. 이 기록은 무료 장수를 세는 동안 보관해요.</td></tr>
             <tr><th scope="row">처리 위탁 · 국외 이전</th><td>Supabase Inc.(미국) — 중계 서버 실행(사용자와 가까운 지역의 서버)과 장수 기록 저장(Amazon Web Services 서울 리전). Google LLC(미국) — 이미지 웹 검출. 사진 인식 화면을 열거나 사진을 보낼 때 암호화된 연결(HTTPS)로 전송돼요. 보관 기간은 위와 같아요. Supabase는 서버 운영을 위해 접속 IP 같은 요청 기록을 처리할 수 있어요(<a href="https://supabase.com/privacy" rel="noopener">Supabase 개인정보 처리방침</a>, <a href="https://policies.google.com/privacy?hl=ko" rel="noopener">Google 개인정보처리방침</a>).</td></tr>
             <tr><th scope="row">거부</th><td>동의하지 않거나 사진 인식을 쓰지 않으면 사진은 기기 밖으로 나가지 않고, 바코드와 검색은 그대로 쓸 수 있어요.</td></tr>
           </table>
@@ -151,9 +152,10 @@
             <tr><td>Apple ShazamKit · Apple Music</td><td>음향 시그니처, 저장된 Shazam 곡 ID</td><td>Shazam 기록을 켰을 때, Apple Music을 누를 때</td></tr>
             <tr><td>Apple 지오코딩</td><td>대략적인 좌표</td><td>위치를 허용하고 도시 · 시간대를 찾을 때</td></tr>
             <tr><td>MET Norway</td><td>대략적인 좌표, 앱 이름 · 버전 · 개발자 이메일</td><td>날씨를 찾을 때</td></tr>
+            <tr><td>Apple App Attest</td><td>기기에서 만든 키 정보</td><td>구독 없이 사진 인식을 처음 쓸 때(1.2)</td></tr>
             <tr><td>Apple iTunes Search</td><td>아티스트 · 곡 이름, App Store 국가</td><td>트랙 미리듣기를 누를 때(1.2)</td></tr>
             <tr><td>Discogs</td><td>바코드, 검색어, Discogs 번호, 연결했다면 접근 토큰</td><td>디깅 · 팔로잉을 쓸 때(1.2)</td></tr>
-            <tr><td>maki 중계 서버(Supabase) → Google Cloud Vision</td><td>사진, 설치 ID, 시간대, 구독 중이면 서명된 구독 거래 정보</td><td>사진 인식(1.2)</td></tr>
+            <tr><td>maki 중계 서버(Supabase) → Google Cloud Vision</td><td>사진, 설치 ID, 시간대, 구독 중이면 서명된 구독 거래 정보, 구독이 없으면 처음 한 번 기기 확인 정보</td><td>사진 인식(1.2)</td></tr>
             <tr><td>Ticketmaster</td><td>도시 이름, 나라 코드, 날짜 범위</td><td>근처 공연(1.2)</td></tr>
             <tr><td>maki 중계 서버(Supabase) → Mixcloud</td><td>일회용 로그인 코드, 확인용 값(PKCE)</td><td>Mixcloud를 연결할 때(1.2)</td></tr>
             <tr><td>Mixcloud</td><td>오디오 파일, 제목 · 설명 · 태그 · 곡 목록, 비공개 여부, 접근 토큰</td><td>Mixcloud에 올릴 때(1.2)</td></tr>
