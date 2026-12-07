@@ -122,7 +122,7 @@
           </table>
         </div>
         <h3>미리듣기와 듣기 링크</h3>
-        <p>트랙의 ▶를 누르면 아티스트와 곡 이름, 기기의 App Store 국가를 Apple(iTunes Search API)로 보내 30초 미리듣기를 찾고, 그 소리를 Apple 서버에서 받아 재생해요. Apple Music, Spotify, YouTube Music, YouTube를 누르면 음반이나 곡 이름으로 그 서비스의 검색 결과나 영상이 열리고, 그다음은 각 서비스의 방침을 따라요.</p>
+        <p>트랙의 ▶를 누르면 아티스트와 곡 이름, 기기의 App Store 국가를 Apple(iTunes Search API)로 보내 30초 미리듣기를 찾고, 그 소리를 Apple 서버에서 받아 재생해요. Apple Music, Spotify, YouTube Music, YouTube를 누르면 음반이나 곡 이름으로 그 서비스의 검색 결과나 영상이 열리고, 그다음은 각 서비스의 방침을 따라요. Discogs에 연결된 YouTube 영상은 앱 안에서 YouTube의 플레이어(youtube-nocookie.com)로 재생되고, 이때 YouTube가 영상 번호와 접속 정보를 받아요. 팔로잉 목록을 열면 카드의 아티스트와 앨범 이름, App Store 국가를 Apple(iTunes Search API)로 보내 Apple Music에 있는지 찾고, 찾은 앨범의 표지를 Apple 서버에서 받아 보여 줘요.</p>
         <h3>가격 환산</h3>
         <p>Discogs 가격을 기기 지역의 통화로 보여 주려고 하루 한 번 Frankfurter(중앙은행이 공개한 기준 환율을 주는 공개 서비스)에서 환율표를 받아요. 이 요청에는 개인정보가 들어가지 않아요.</p>
         <h3>팔로잉과 근처 공연</h3>
@@ -153,7 +153,8 @@
             <tr><td>Apple 지오코딩</td><td>대략적인 좌표</td><td>위치를 허용하고 도시 · 시간대를 찾을 때</td></tr>
             <tr><td>MET Norway</td><td>대략적인 좌표, 앱 이름 · 버전 · 개발자 이메일</td><td>날씨를 찾을 때</td></tr>
             <tr><td>Apple App Attest</td><td>기기에서 만든 키 정보</td><td>구독 없이 사진 인식을 처음 쓸 때(1.2)</td></tr>
-            <tr><td>Apple iTunes Search</td><td>아티스트 · 곡 이름, App Store 국가</td><td>트랙 미리듣기를 누를 때(1.2)</td></tr>
+            <tr><td>Apple iTunes Search</td><td>아티스트 · 곡 · 앨범 이름, App Store 국가</td><td>트랙 미리듣기를 누를 때, 팔로잉 목록을 볼 때(1.2)</td></tr>
+            <tr><td>YouTube(앱 안 플레이어)</td><td>영상 번호</td><td>카드의 영상을 누를 때(1.2)</td></tr>
             <tr><td>Discogs</td><td>바코드, 검색어, Discogs 번호, 연결했다면 접근 토큰</td><td>디깅 · 팔로잉을 쓸 때(1.2)</td></tr>
             <tr><td>maki 중계 서버(Supabase) → Google Cloud Vision</td><td>사진, 설치 ID, 시간대, 구독 중이면 서명된 구독 거래 정보, 구독이 없으면 처음 한 번 기기 확인 정보</td><td>사진 인식(1.2)</td></tr>
             <tr><td>Ticketmaster</td><td>도시 이름, 나라 코드, 날짜 범위</td><td>근처 공연(1.2)</td></tr>
