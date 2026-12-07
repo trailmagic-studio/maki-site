@@ -71,13 +71,13 @@
           <div><b>Operator &amp; privacy contact</b><span>Trail Magic · Minkyu Lee · admin@trailmagic.co.kr</span></div>
           <a class="btn btn-ghost" href="mailto:admin@trailmagic.co.kr?subject=maki%20privacy">Contact</a>
         </div>
-        <p class="meta">Effective 7 December 2026 · previous version 2 December 2026. This revision adds digging, schedule, post-production and subscription from app version 1.2, the photo recognition relay server, and a list of outside services. Anything marked "from 1.2" applies from app version 1.2. The app descriptions are based on a review of the iOS 1.0.2 code with later features added; the 1.2 parts are based on the 1.2 development code as of 7 December 2026. The Korean version is the original; if the two differ, the Korean version applies.</p>
+        <p class="meta">Effective 7 December 2026 · previous version 2 December 2026. This revision adds digging, schedule, post-production, Mixcloud upload and subscription from app version 1.2, the relay server, and a list of outside services. Anything marked "from 1.2" applies from app version 1.2. The app descriptions are based on a review of the iOS 1.0.2 code with later features added; the 1.2 parts are based on the 1.2 development code as of 7 December 2026. The Korean version is the original; if the two differ, the Korean version applies.</p>
 
         <h2 id="summary">Summary</h2>
         <ul>
           <li>maki has no app account. Your sets, event history, schedule and personal details, digging history and collection are stored on your device, and there is no developer-run sync server.</li>
           <li>Mixer audio, recordings, and checking, editing and mastering them all happen on your device and are never sent to the developer's servers.</li>
-          <li>The only app server the developer runs is the photo recognition relay (from 1.2). It keeps no photos or results, only how many records were recognised.</li>
+          <li>The only app server the developer runs is the relay (from 1.2). For photo recognition it keeps no photos or results, only how many records were recognised; for Mixcloud it only turns a sign-in code into a token and keeps nothing.</li>
           <li>Outside services such as Discogs, Apple and Ticketmaster receive only what a feature needs when you use it. See "Outside services" below.</li>
           <li>The app contains no advertising or analytics SDKs and no cross-app tracking.</li>
           <li>The website collects your email only if you sign up for updates and agree.</li>
@@ -97,6 +97,9 @@
         <p>When you start recording, the mixer's master output is saved to your device as a WAV file, along with any markers you add. Recordings stay on your device until you share them to another app or delete them; maki never sends recordings or mixer audio to the developer's servers.</p>
         <p>To reconnect faster, maki may store the connected mixer model and connection settings on your device.</p>
         <p>From 1.2, checking a recording (loudness, peaks, silence), editing it (trimming, fades) and mastering it also happen entirely on your device. A mastered file is made as a new file without changing the original recording and saved where you choose in the Files save sheet. Temporary files are removed when the sheet closes.</p>
+        <h3>Uploading to Mixcloud (from 1.2, optional)</h3>
+        <p>To put a mastered file on your own Mixcloud account, you sign in and allow maki on Mixcloud's own page; maki never receives your Mixcloud password. The one-time code Mixcloud returns is exchanged for an access token with Mixcloud through maki's relay server (Supabase), which neither stores nor logs the code or the token. The token is kept in the device keychain as "this device only" and deleted when you disconnect.</p>
+        <p>When you upload, the file with the title, description and tags you enter, the tracklist (the set's artists, track titles and start times, if you choose to include it) and whether the show is unlisted go straight from this device to Mixcloud (Mixcloud Limited, United Kingdom). The show is then published and handled under Mixcloud's policy, and you can edit or delete it on Mixcloud (<a href="https://www.mixcloud.com/privacy/" rel="noopener">Mixcloud privacy policy</a>).</p>
 
         <h2 id="dig">Digging (from 1.2)</h2>
         <p>Digging helps you look up records in a shop, with their details and prices. The camera is used only while you point it at a barcode or a cover, and photos you take or pick are used only for recognition and never saved on the device.</p>
@@ -140,7 +143,7 @@
         <p>Photo recognition allowances are counted by the relay server described under "Digging", using the install ID. If the relay later verifies subscriptions itself from App Store transactions, we'll describe what it receives on this page first.</p>
 
         <h2 id="services">Outside services</h2>
-        <p>These are the places the app sends requests to. Every request also carries your connection's IP address, which each service handles under its own privacy policy. The services we use on our behalf (service providers) are Supabase and Google Cloud Vision for photo recognition; the rest are services the app contacts directly when you use a feature.</p>
+        <p>These are the places the app sends requests to. Every request also carries your connection's IP address, which each service handles under its own privacy policy. The services we use on our behalf (service providers) are Supabase and Google Cloud Vision for photo recognition, and Supabase for turning a Mixcloud sign-in code into a token; the rest are services the app contacts directly when you use a feature.</p>
         <div class="table-wrap">
           <table class="table">
             <tr><th scope="col">Service</th><th scope="col">What is sent</th><th scope="col">When</th></tr>
@@ -151,6 +154,8 @@
             <tr><td>Discogs</td><td>Barcodes, search words, Discogs numbers, and the access token if connected</td><td>When you use digging or following (1.2)</td></tr>
             <tr><td>maki relay (Supabase) → Google Cloud Vision</td><td>Photo, install ID, time zone</td><td>Photo recognition (1.2)</td></tr>
             <tr><td>Ticketmaster</td><td>City names, country codes, date ranges</td><td>Gigs nearby (1.2)</td></tr>
+            <tr><td>maki relay (Supabase) → Mixcloud</td><td>One-time sign-in code, a check value (PKCE)</td><td>When you connect Mixcloud (1.2)</td></tr>
+            <tr><td>Mixcloud</td><td>Audio file, title, description, tags, tracklist, unlisted setting, access token</td><td>When you upload to Mixcloud (1.2)</td></tr>
             <tr><td>Frankfurter</td><td>Nothing (a request for the rate table)</td><td>Once a day, for price conversion (1.2)</td></tr>
           </table>
         </div>
@@ -158,7 +163,7 @@
         <h2 id="choices">Choices, retention and deletion</h2>
         <p>You can turn listening off in the app, or change microphone and location permissions in Settings. Turning permissions off doesn't delete existing history. Active or unfinished event runs are protected and never deleted automatically to free space.</p>
         <p>Deleting the app removes its data from the device, although the install ID used for photo recognition may remain in the device keychain. Offloading the app may keep documents, and iCloud or device backups may keep copies. Because there is no copy of your history on a developer server, remote recovery or remote deletion isn't available.</p>
-        <p>From 1.2: photos are sent for recognition only after you agree. You can disconnect Discogs at any time and change camera permission in Settings. The relay's counts are tied only to the install ID, so we can't find a particular person's counts by name or email.</p>
+        <p>From 1.2: photos are sent for recognition only after you agree. You can disconnect Discogs and Mixcloud at any time and change camera permission in Settings. The relay's counts are tied only to the install ID, so we can't find a particular person's counts by name or email.</p>
         <p>If you email us, we receive your email address and what you write in order to reply. App history is never attached automatically. Support emails are deleted within 30 days after the request is resolved.</p>
 
         <h2 id="newsletter">Website update emails</h2>
