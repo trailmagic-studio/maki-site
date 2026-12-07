@@ -122,7 +122,7 @@
           </table>
         </div>
         <h3>Previews and listening links</h3>
-        <p>Tapping ▶ on a track sends the artist and track title and your App Store country to Apple (iTunes Search API) to find a 30-second preview, which is then streamed from Apple's servers. Tapping Apple Music, Spotify, YouTube Music or YouTube opens that service's search results or video for the record or track; from there, that service's policy applies.</p>
+        <p>Tapping ▶ on a track sends the artist and track title and your App Store country to Apple (iTunes Search API) to find a 30-second preview, which is then streamed from Apple's servers. Tapping Apple Music, Spotify, YouTube Music or YouTube opens that service's search results or video for the record or track; from there, that service's policy applies. YouTube videos linked on Discogs play inside the app in YouTube's own player (youtube-nocookie.com), and YouTube receives the video ID and connection details. Opening Following sends each card's artist and album title and your App Store country to Apple (iTunes Search API) to see whether Apple Music has it, and the covers found are loaded from Apple's servers.</p>
         <h3>Price conversion</h3>
         <p>To show Discogs prices in your region's currency, the app downloads an exchange-rate table once a day from Frankfurter (a public service for reference rates published by central banks). The request contains no personal information.</p>
         <h3>Following and gigs nearby</h3>
@@ -153,7 +153,8 @@
             <tr><td>Apple geocoding</td><td>Approximate coordinates</td><td>With location allowed, to find the city and time zone</td></tr>
             <tr><td>MET Norway</td><td>Approximate coordinates, app name, version and developer email</td><td>When looking up weather</td></tr>
             <tr><td>Apple App Attest</td><td>Information about a key made on the device</td><td>The first time you use photo recognition without a subscription (1.2)</td></tr>
-            <tr><td>Apple iTunes Search</td><td>Artist and track title, App Store country</td><td>When you tap a track preview (1.2)</td></tr>
+            <tr><td>Apple iTunes Search</td><td>Artist, track and album title, App Store country</td><td>When you tap a track preview, and when you open Following (1.2)</td></tr>
+            <tr><td>YouTube (in-app player)</td><td>Video ID</td><td>When you tap a video on a card (1.2)</td></tr>
             <tr><td>Discogs</td><td>Barcodes, search words, Discogs numbers, and the access token if connected</td><td>When you use digging or following (1.2)</td></tr>
             <tr><td>maki relay (Supabase) → Google Cloud Vision</td><td>Photo, install ID, time zone, the signed subscription transaction if you subscribe, and a one-time device check if you don't</td><td>Photo recognition (1.2)</td></tr>
             <tr><td>Ticketmaster</td><td>City names, country codes, date ranges</td><td>Gigs nearby (1.2)</td></tr>
