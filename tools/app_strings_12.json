@@ -16,7 +16,20 @@
    "تعديل",
    "الإتقان",
    "رفع"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "التنقيب: التعرّف بالصور (30 يوميًا)، المجموعة، مكتبة rekordbox، المتابعة",
+   "pro.sub.benefit.schedule": "الجدول: العروض بالتوقيت المحلي، هامش التنقل، وثائق الدخول",
+   "pro.sub.benefit.mixer": "المازج: المؤثرات والتسجيل",
+   "pro.sub.benefit.sets": "عروضي: راجع تسجيلاتك وافحصها وحرّرها وأتقنها وارفعها",
+   "pro.sub.benefit.next": "المقطع التالي: ما تشغّله غالبًا بعده والأزواج المحفوظة",
+   "pro.feature.stage": "وضع المسرح",
+   "pro.sub.plan.monthly": "شهري",
+   "pro.sub.plan.yearly": "سنوي",
+   "pro.sub.trial.month": "تجربة مجانية لمدة %d شهر",
+   "pro.sub.lifetime": "يحتفظ اشتراكك مدى الحياة بالمؤثرات والتسجيل وميزات المسرح كما كانت. ويضيف الاشتراك ما يأتي به الإصدار 1.2.",
+   "Timetable": "الجدول"
+  }
  },
  "de": {
   "tab_dig": "Dig",
@@ -35,7 +48,20 @@
    "Bearbeiten",
    "Mastering",
    "Hochladen"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "Digging: Fotoerkennung (30 pro Tag), Sammlung, rekordbox-Bibliothek, Folgen",
+   "pro.sub.benefit.schedule": "Termine: Gigs in Ortszeit, Reisepuffer, Einreisedokumente",
+   "pro.sub.benefit.mixer": "Mixer: FX und Aufnahme",
+   "pro.sub.benefit.sets": "Meine Sets: Aufnahmen ansehen, prüfen, schneiden, mastern und hochladen",
+   "pro.sub.benefit.next": "Nächster Track: was du oft danach spielst und gespeicherte Paare",
+   "pro.feature.stage": "Bühnenmodus",
+   "pro.sub.plan.monthly": "Monatlich",
+   "pro.sub.plan.yearly": "Jährlich",
+   "pro.sub.trial.month": "%d Monat kostenlos testen",
+   "pro.sub.lifetime": "Dein Lifetime-Pass behält FX, Aufnahme und Bühnenfunktionen wie bisher. Das Abo fügt hinzu, was 1.2 neu bringt.",
+   "Timetable": "Zeitplan"
+  }
  },
  "en": {
   "tab_dig": "Dig",
@@ -54,7 +80,20 @@
    "Edit",
    "Mastering",
    "Upload"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "Digging: photo recognition (30 a day), collection, rekordbox library, following",
+   "pro.sub.benefit.schedule": "Schedule: gigs in local time, travel margins, entry documents",
+   "pro.sub.benefit.mixer": "Mixer: FX and recording",
+   "pro.sub.benefit.sets": "My Sets: review, check, edit, master and upload your recordings",
+   "pro.sub.benefit.next": "Next track: what you often play next and the pairs you saved",
+   "pro.feature.stage": "Stage mode",
+   "pro.sub.plan.monthly": "Monthly",
+   "pro.sub.plan.yearly": "Yearly",
+   "pro.sub.trial.month": "%d-month free trial",
+   "pro.sub.lifetime": "Your lifetime pass keeps the FX, recording and stage features it always had. The subscription adds what 1.2 brings.",
+   "Timetable": "Timetable"
+  }
  },
  "es": {
   "tab_dig": "Dig",
@@ -73,7 +112,20 @@
    "Editar",
    "Masterización",
    "Subir"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "Digging: reconocimiento de fotos (30 al día), colección, biblioteca de rekordbox, seguimiento",
+   "pro.sub.benefit.schedule": "Agenda: fechas en hora local, margen de viaje, documentos de entrada",
+   "pro.sub.benefit.mixer": "Mezclador: FX y grabación",
+   "pro.sub.benefit.sets": "Mis sets: repasa, revisa, edita, masteriza y sube tus grabaciones",
+   "pro.sub.benefit.next": "Siguiente tema: lo que sueles poner después y los pares guardados",
+   "pro.feature.stage": "Modo escenario",
+   "pro.sub.plan.monthly": "Mensual",
+   "pro.sub.plan.yearly": "Anual",
+   "pro.sub.trial.month": "Prueba gratis de %d mes",
+   "pro.sub.lifetime": "Tu pase de por vida conserva el FX, la grabación y las funciones de escenario de siempre. La suscripción añade lo nuevo de la 1.2.",
+   "Timetable": "Horario"
+  }
  },
  "fr": {
   "tab_dig": "Dig",
@@ -92,7 +144,20 @@
    "Modifier",
    "Mastering",
    "Envoyer"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "Digging : reconnaissance photo (30 par jour), collection, bibliothèque rekordbox, suivis",
+   "pro.sub.benefit.schedule": "Agenda : dates à l'heure locale, marges de trajet, documents d'entrée",
+   "pro.sub.benefit.mixer": "Table de mixage : FX et enregistrement",
+   "pro.sub.benefit.sets": "Mes sets : revoir, vérifier, monter, masteriser et publier vos enregistrements",
+   "pro.sub.benefit.next": "Morceau suivant : ce que vous passez souvent ensuite et vos paires enregistrées",
+   "pro.feature.stage": "Mode scène",
+   "pro.sub.plan.monthly": "Mensuel",
+   "pro.sub.plan.yearly": "Annuel",
+   "pro.sub.trial.month": "Essai gratuit de %d mois",
+   "pro.sub.lifetime": "Votre pass à vie garde le FX, l'enregistrement et les fonctions de scène habituels. L'abonnement ajoute les nouveautés de la 1.2.",
+   "Timetable": "Horaires"
+  }
  },
  "hi": {
   "tab_dig": "Dig",
@@ -111,7 +176,20 @@
    "संपादित करें",
    "मास्टरिंग",
    "अपलोड करें"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "डिगिंग: फ़ोटो पहचान (रोज़ 30), संग्रह, rekordbox लाइब्रेरी, फ़ॉलो",
+   "pro.sub.benefit.schedule": "शेड्यूल: स्थानीय समय में शो, यात्रा का अंतर, प्रवेश दस्तावेज़",
+   "pro.sub.benefit.mixer": "मिक्सर: FX और रिकॉर्डिंग",
+   "pro.sub.benefit.sets": "मेरे सेट: रिकॉर्डिंग देखें, जाँचें, एडिट करें, मास्टर करें और अपलोड करें",
+   "pro.sub.benefit.next": "अगला ट्रैक: जो आप अक्सर इसके बाद बजाते हैं और सहेजी जोड़ियाँ",
+   "pro.feature.stage": "स्टेज मोड",
+   "pro.sub.plan.monthly": "मासिक",
+   "pro.sub.plan.yearly": "वार्षिक",
+   "pro.sub.trial.month": "%d महीने का मुफ़्त ट्रायल",
+   "pro.sub.lifetime": "आपका लाइफ़टाइम पास पहले जैसे FX, रिकॉर्डिंग और स्टेज फ़ीचर रखता है। सदस्यता 1.2 की नई चीज़ें जोड़ती है।",
+   "Timetable": "समय-सारणी"
+  }
  },
  "id": {
   "tab_dig": "Dig",
@@ -130,7 +208,20 @@
    "Edit",
    "Mastering",
    "Unggah"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "Digging: pengenalan foto (30 per hari), koleksi, pustaka rekordbox, mengikuti",
+   "pro.sub.benefit.schedule": "Jadwal: acara dalam waktu setempat, jeda perjalanan, dokumen masuk",
+   "pro.sub.benefit.mixer": "Mixer: FX dan rekaman",
+   "pro.sub.benefit.sets": "Set saya: tinjau, periksa, sunting, mastering, dan unggah rekaman",
+   "pro.sub.benefit.next": "Lagu berikutnya: yang sering kamu putar setelahnya dan pasangan tersimpan",
+   "pro.feature.stage": "Mode panggung",
+   "pro.sub.plan.monthly": "Bulanan",
+   "pro.sub.plan.yearly": "Tahunan",
+   "pro.sub.trial.month": "Uji coba gratis %d bulan",
+   "pro.sub.lifetime": "Pass seumur hidupmu tetap memakai FX, rekaman, dan fitur panggung seperti biasa. Langganan menambahkan fitur baru 1.2.",
+   "Timetable": "Jadwal"
+  }
  },
  "it": {
   "tab_dig": "Dig",
@@ -149,7 +240,20 @@
    "Modifica",
    "Mastering",
    "Carica"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "Digging: riconoscimento foto (30 al giorno), collezione, libreria rekordbox, seguiti",
+   "pro.sub.benefit.schedule": "Agenda: date in ora locale, margini di viaggio, documenti d'ingresso",
+   "pro.sub.benefit.mixer": "Mixer: FX e registrazione",
+   "pro.sub.benefit.sets": "I miei set: rivedi, controlla, modifica, masterizza e carica le registrazioni",
+   "pro.sub.benefit.next": "Brano successivo: ciò che metti spesso dopo e le coppie salvate",
+   "pro.feature.stage": "Modalità palco",
+   "pro.sub.plan.monthly": "Mensile",
+   "pro.sub.plan.yearly": "Annuale",
+   "pro.sub.trial.month": "Prova gratuita di %d mese",
+   "pro.sub.lifetime": "Il tuo pass a vita mantiene FX, registrazione e funzioni di palco di sempre. L'abbonamento aggiunge le novità della 1.2.",
+   "Timetable": "Orari"
+  }
  },
  "ja": {
   "tab_dig": "ディグ",
@@ -168,7 +272,20 @@
    "編集",
    "マスタリング",
    "アップロード"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "ディグ：写真認識（1日30枚）、コレクション、rekordboxライブラリ、フォロー",
+   "pro.sub.benefit.schedule": "スケジュール：現地時間の公演、移動の余裕、入国書類",
+   "pro.sub.benefit.mixer": "ミキサー：FXと録音",
+   "pro.sub.benefit.sets": "マイセット：録音の振り返り、チェック、編集、マスタリング、アップロード",
+   "pro.sub.benefit.next": "次の曲：よく続けてかける曲と保存した組み合わせ",
+   "pro.feature.stage": "ステージモード",
+   "pro.sub.plan.monthly": "月額",
+   "pro.sub.plan.yearly": "年額",
+   "pro.sub.trial.month": "%dか月の無料体験",
+   "pro.sub.lifetime": "買い切りパスでは、これまでのFX、録音、ステージ運営をそのまま使えます。サブスクリプションは1.2の新機能を加えます。",
+   "Timetable": "タイムテーブル"
+  }
  },
  "ko": {
   "tab_dig": "디깅",
@@ -187,7 +304,20 @@
    "편집",
    "마스터링",
    "업로드"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "디깅: 사진 인식(하루 30장), 컬렉션, rekordbox 보관함, 팔로잉",
+   "pro.sub.benefit.schedule": "일정: 현지 시각의 공연, 이동 여유, 입국 서류",
+   "pro.sub.benefit.mixer": "믹서: FX와 녹음",
+   "pro.sub.benefit.sets": "내 셋: 녹음 돌아보기, 검수, 편집, 마스터링, 업로드",
+   "pro.sub.benefit.next": "다음 곡: 자주 이어 트는 곡과 저장해 둔 곡",
+   "pro.feature.stage": "무대 모드",
+   "pro.sub.plan.monthly": "월간",
+   "pro.sub.plan.yearly": "연간",
+   "pro.sub.trial.month": "%d개월 무료 체험",
+   "pro.sub.lifetime": "평생 이용권은 지금까지의 FX, 녹음, 무대 운영 기능을 그대로 씁니다. 구독은 1.2에서 새로 생긴 기능을 더합니다.",
+   "Timetable": "시간표"
+  }
  },
  "ms": {
   "tab_dig": "Dig",
@@ -206,7 +336,20 @@
    "Ubah",
    "Mastering",
    "Muat naik"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "Digging: pengecaman foto (30 sehari), koleksi, pustaka rekordbox, mengikuti",
+   "pro.sub.benefit.schedule": "Jadual: persembahan dalam waktu tempatan, ruang perjalanan, dokumen masuk",
+   "pro.sub.benefit.mixer": "Mixer: FX dan rakaman",
+   "pro.sub.benefit.sets": "Set saya: semak semula, periksa, sunting, mastering dan muat naik rakaman",
+   "pro.sub.benefit.next": "Lagu seterusnya: yang sering anda mainkan selepas itu dan pasangan tersimpan",
+   "pro.feature.stage": "Mod pentas",
+   "pro.sub.plan.monthly": "Bulanan",
+   "pro.sub.plan.yearly": "Tahunan",
+   "pro.sub.trial.month": "Percubaan percuma %d bulan",
+   "pro.sub.lifetime": "Pas seumur hidup anda kekal dengan FX, rakaman dan ciri pentas seperti biasa. Langganan menambah ciri baharu 1.2.",
+   "Timetable": "Jadual"
+  }
  },
  "nl": {
   "tab_dig": "Dig",
@@ -225,7 +368,20 @@
    "Bewerk",
    "Mastering",
    "Uploaden"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "Diggen: fotoherkenning (30 per dag), collectie, rekordbox-bibliotheek, volgen",
+   "pro.sub.benefit.schedule": "Agenda: optredens in lokale tijd, reismarge, inreisdocumenten",
+   "pro.sub.benefit.mixer": "Mixer: FX en opname",
+   "pro.sub.benefit.sets": "Mijn sets: opnames terugkijken, controleren, bewerken, masteren en uploaden",
+   "pro.sub.benefit.next": "Volgende track: wat je vaak daarna draait en bewaarde paren",
+   "pro.feature.stage": "Podiummodus",
+   "pro.sub.plan.monthly": "Maandelijks",
+   "pro.sub.plan.yearly": "Jaarlijks",
+   "pro.sub.trial.month": "%d maand gratis proberen",
+   "pro.sub.lifetime": "Je levenslange pas houdt FX, opname en podiumfuncties zoals altijd. Het abonnement voegt toe wat 1.2 nieuw brengt.",
+   "Timetable": "Tijdschema"
+  }
  },
  "pt-BR": {
   "tab_dig": "Dig",
@@ -244,7 +400,20 @@
    "Editar",
    "Masterização",
    "Enviar"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "Digging: reconhecimento por foto (30 por dia), coleção, biblioteca do rekordbox, seguindo",
+   "pro.sub.benefit.schedule": "Agenda: apresentações no horário local, folga de deslocamento, documentos de entrada",
+   "pro.sub.benefit.mixer": "Mixer: FX e gravação",
+   "pro.sub.benefit.sets": "Meus sets: reveja, confira, edite, masterize e envie suas gravações",
+   "pro.sub.benefit.next": "Próxima faixa: o que você costuma tocar em seguida e os pares salvos",
+   "pro.feature.stage": "Modo palco",
+   "pro.sub.plan.monthly": "Mensal",
+   "pro.sub.plan.yearly": "Anual",
+   "pro.sub.trial.month": "Teste grátis de %d mês",
+   "pro.sub.lifetime": "Seu passe vitalício mantém o FX, a gravação e os recursos de palco de sempre. A assinatura adiciona as novidades da 1.2.",
+   "Timetable": "Horários"
+  }
  },
  "th": {
   "tab_dig": "Dig",
@@ -263,7 +432,20 @@
    "แก้ไข",
    "มาสเตอร์ริง",
    "อัปโหลด"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "ดิกกิ้ง: จดจำภาพ (วันละ 30 ภาพ) คอลเลกชัน คลังเพลง rekordbox การติดตาม",
+   "pro.sub.benefit.schedule": "ตาราง: งานตามเวลาท้องถิ่น เวลาเผื่อเดินทาง เอกสารเข้าประเทศ",
+   "pro.sub.benefit.mixer": "มิกเซอร์: FX และการบันทึก",
+   "pro.sub.benefit.sets": "เซ็ตของฉัน: ทบทวน ตรวจ แก้ไข มาสเตอร์ และอัปโหลดการบันทึก",
+   "pro.sub.benefit.next": "เพลงถัดไป: เพลงที่คุณมักเปิดต่อและคู่ที่บันทึกไว้",
+   "pro.feature.stage": "โหมดเวที",
+   "pro.sub.plan.monthly": "รายเดือน",
+   "pro.sub.plan.yearly": "รายปี",
+   "pro.sub.trial.month": "ทดลองใช้ฟรี %d เดือน",
+   "pro.sub.lifetime": "บัตรตลอดชีพยังใช้ FX การบันทึก และฟีเจอร์เวทีได้เหมือนเดิม การสมัครสมาชิกเพิ่มสิ่งใหม่ใน 1.2",
+   "Timetable": "ตารางเวลา"
+  }
  },
  "vi": {
   "tab_dig": "Dig",
@@ -282,7 +464,20 @@
    "Sửa",
    "Master",
    "Tải lên"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "Digging: nhận diện ảnh (30 ảnh/ngày), bộ sưu tập, thư viện rekordbox, theo dõi",
+   "pro.sub.benefit.schedule": "Lịch: buổi diễn theo giờ địa phương, thời gian di chuyển, giấy tờ nhập cảnh",
+   "pro.sub.benefit.mixer": "Mixer: FX và ghi âm",
+   "pro.sub.benefit.sets": "Set của tôi: xem lại, kiểm tra, chỉnh sửa, master và tải lên bản ghi",
+   "pro.sub.benefit.next": "Bài tiếp theo: bài bạn hay phát tiếp và các cặp đã lưu",
+   "pro.feature.stage": "Chế độ sân khấu",
+   "pro.sub.plan.monthly": "Hằng tháng",
+   "pro.sub.plan.yearly": "Hằng năm",
+   "pro.sub.trial.month": "Dùng thử miễn phí %d tháng",
+   "pro.sub.lifetime": "Gói trọn đời vẫn dùng FX, ghi âm và tính năng sân khấu như trước. Gói đăng ký thêm những gì 1.2 mang lại.",
+   "Timetable": "Lịch trình"
+  }
  },
  "zh-Hans": {
   "tab_dig": "Dig",
@@ -301,7 +496,20 @@
    "编辑",
    "母带处理",
    "上传"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "淘碟：照片识别（每天 30 张）、收藏、rekordbox 曲库、关注",
+   "pro.sub.benefit.schedule": "日程：当地时间的演出、行程余量、入境文件",
+   "pro.sub.benefit.mixer": "调音台：FX 与录音",
+   "pro.sub.benefit.sets": "我的 Set：回顾、检查、剪辑、母带处理与上传录音",
+   "pro.sub.benefit.next": "下一首：你常接着放的歌和保存的组合",
+   "pro.feature.stage": "舞台模式",
+   "pro.sub.plan.monthly": "按月",
+   "pro.sub.plan.yearly": "按年",
+   "pro.sub.trial.month": "免费试用 %d 个月",
+   "pro.sub.lifetime": "终身通行证可继续使用原有的 FX、录音和舞台运营功能。订阅会加上 1.2 带来的新功能。",
+   "Timetable": "时间表"
+  }
  },
  "zh-Hant": {
   "tab_dig": "Dig",
@@ -320,6 +528,19 @@
    "編輯",
    "母帶處理",
    "上傳"
-  ]
+  ],
+  "pro": {
+   "pro.sub.benefit.dig": "挖碟：照片辨識（每天 30 張）、收藏、rekordbox 曲庫、追蹤",
+   "pro.sub.benefit.schedule": "行程：當地時間的演出、交通餘裕、入境文件",
+   "pro.sub.benefit.mixer": "混音台：FX 與錄音",
+   "pro.sub.benefit.sets": "我的 Set：回顧、檢查、剪輯、母帶處理與上傳錄音",
+   "pro.sub.benefit.next": "下一首：你常接著放的歌和儲存的組合",
+   "pro.feature.stage": "舞台模式",
+   "pro.sub.plan.monthly": "按月",
+   "pro.sub.plan.yearly": "按年",
+   "pro.sub.trial.month": "免費試用 %d 個月",
+   "pro.sub.lifetime": "終身通行證可繼續使用原有的 FX、錄音和舞台營運功能。訂閱會加上 1.2 帶來的新功能。",
+   "Timetable": "時間表"
+  }
  }
 }

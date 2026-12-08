@@ -219,4 +219,54 @@ def apply(L):
     L["v12"] = dict(v, tabs={k: a["tab_" + k] for k in ("dig", "schedule", "timer", "mixer", "sets")},
                     lines={k: a["line_" + k] for k in ("dig", "schedule", "mixer", "sets")},
                     rec_steps=a["rec_steps"])
+    L["v12"]["plans"] = plans(L)
     return L
+
+
+# Free and maki Pro (12-08 16:04 "홈페이지에 유료와 무료 회원의 차이를 맨 마지막에"). The Pro column is the app's own
+# purchase screen (pro.sub.benefit.*, pro.feature.stage, plans, trial, lifetime note). The free column follows the
+# app's split (Core/ProSubscriptionAccess.swift: timer, timetable line-up, barcode and word lookups, a person's own
+# history are never locked; next track by BPM and key is free; 20 photo recognitions per install, relay dig_tiers).
+# Its lines after the app's own prefixes were written here: ko/en directly, the other 15 by Claude (not checked by
+# native speakers). Order: timer, next track, dig, timetable, my sets.
+PLANS = {
+    "ko": ("무료", "무료와 <em>maki Pro</em>", ["남은 시간과 남은 곡 수, 곡 기록", "BPM과 키가 맞는 곡", "바코드와 검색으로 가격, 디지털 음원, 미리듣기. 사진 인식 20장", "라인업과 내 차례", "지난 셋 기록"]),
+    "en": ("Free", "Free and <em>maki Pro</em>", ["time and tracks left, track log", "tracks that match in BPM and key", "prices, the digital release and previews by barcode or search; 20 photo recognitions", "line-up and your slot", "your past sets"]),
+    "ja": ("無料", "無料と<em>maki Pro</em>", ["残り時間と残り曲数、曲の記録", "BPMとキーが合う曲", "バーコードと検索で価格、デジタル音源、試聴。写真認識20枚", "ラインナップと自分の出番", "過去のセットの記録"]),
+    "zh-hans": ("免费", "免费版与<em>maki Pro</em>", ["剩余时间与剩余曲目数、曲目记录", "BPM 和调性相合的歌", "通过条形码和搜索查看价格、数字版和试听；照片识别 20 张", "阵容与你的出场", "过往的 set 记录"]),
+    "zh-hant": ("免費", "免費版與<em>maki Pro</em>", ["剩餘時間與剩餘曲目數、曲目紀錄", "BPM 和調性相合的歌", "透過條碼和搜尋查看價格、數位版和試聽；照片辨識 20 張", "陣容與你的上場時段", "過往的 set 紀錄"]),
+    "fr": ("Gratuit", "Gratuit et <em>maki Pro</em>", ["temps et morceaux restants, journal des morceaux", "morceaux accordés en BPM et en tonalité", "prix, version numérique et extraits par code-barres ou recherche ; 20 reconnaissances photo", "line-up et votre passage", "vos sets passés"]),
+    "es": ("Gratis", "Gratis y <em>maki Pro</em>", ["tiempo y temas restantes, registro de temas", "temas que encajan en BPM y tonalidad", "precios, edición digital y avances por código de barras o búsqueda; 20 reconocimientos por foto", "line-up y tu turno", "tus sets anteriores"]),
+    "de": ("Kostenlos", "Kostenlos und <em>maki Pro</em>", ["Restzeit und verbleibende Tracks, Track-Protokoll", "Tracks, die in BPM und Tonart passen", "Preise, digitale Veröffentlichung und Hörproben per Barcode oder Suche; 20 Fotoerkennungen", "Line-up und dein Slot", "deine vergangenen Sets"]),
+    "it": ("Gratis", "Gratis e <em>maki Pro</em>", ["tempo e brani rimanenti, registro dei brani", "brani compatibili per BPM e tonalità", "prezzi, edizione digitale e anteprime con codice a barre o ricerca; 20 riconoscimenti da foto", "line-up e il tuo turno", "i tuoi set passati"]),
+    "pt-br": ("Grátis", "Grátis e <em>maki Pro</em>", ["tempo e faixas restantes, registro de faixas", "faixas que combinam em BPM e tom", "preços, versão digital e prévias por código de barras ou busca; 20 reconhecimentos por foto", "line-up e o seu horário", "seus sets anteriores"]),
+    "nl": ("Gratis", "Gratis en <em>maki Pro</em>", ["resterende tijd en tracks, tracklog", "tracks die qua BPM en toonsoort passen", "prijzen, digitale release en previews via barcode of zoeken; 20 fotoherkenningen", "line-up en jouw slot", "je eerdere sets"]),
+    "id": ("Gratis", "Gratis dan <em>maki Pro</em>", ["sisa waktu dan sisa lagu, catatan lagu", "lagu yang cocok BPM dan kuncinya", "harga, rilis digital, dan cuplikan lewat barcode atau pencarian; 20 pengenalan foto", "line-up dan giliranmu", "set-set sebelumnya"]),
+    "ms": ("Percuma", "Percuma dan <em>maki Pro</em>", ["baki masa dan baki lagu, log lagu", "lagu yang sepadan BPM dan kekunci", "harga, keluaran digital dan pratonton melalui kod bar atau carian; 20 pengecaman foto", "barisan DJ dan giliran anda", "set-set lepas anda"]),
+    "vi": ("Miễn phí", "Miễn phí và <em>maki Pro</em>", ["thời gian và số bài còn lại, nhật ký bài", "bài hợp BPM và tông", "giá, bản kỹ thuật số và nghe thử qua mã vạch hoặc tìm kiếm; 20 lần nhận diện ảnh", "line-up và lượt của bạn", "các set đã chơi"]),
+    "th": ("ฟรี", "ฟรี และ <em>maki Pro</em>", ["เวลาและจำนวนเพลงที่เหลือ บันทึกเพลง", "เพลงที่ BPM และคีย์เข้ากัน", "ราคา เวอร์ชันดิจิทัล และตัวอย่างเพลงด้วยบาร์โค้ดหรือการค้นหา จดจำจากรูปถ่าย 20 ภาพ", "ไลน์อัปและคิวของคุณ", "เซ็ตที่ผ่านมา"]),
+    "hi": ("मुफ़्त", "मुफ़्त और <em>maki Pro</em>", ["बचा समय और बचे ट्रैक, ट्रैक लॉग", "BPM और की से मेल खाते ट्रैक", "बारकोड या खोज से कीमतें, डिजिटल रिलीज़ और प्रीव्यू; 20 फ़ोटो पहचान", "लाइन-अप और आपकी बारी", "आपके पिछले सेट"]),
+    "ar": ("مجاني", "المجاني و<em>maki Pro</em>", ["الوقت والمقاطع المتبقية، سجل المقاطع", "مقاطع متوافقة في BPM والمفتاح", "الأسعار والإصدار الرقمي والمعاينة بالباركود أو البحث؛ 20 تعرّفًا بالصورة", "التشكيلة ودورك", "سجل مجموعاتك السابقة"]),
+}
+
+
+def plans(L):
+    """The free / maki Pro comparison: the app's own words where it has them."""
+    a = APP[APP_CODE.get(L["code"], L["code"])]
+    pro = a["pro"]
+    free_word, h2, lines = PLANS[L["code"]]
+    def prefix(key):
+        s = pro[key]
+        for mark in ("：", " : ", ": "):
+            if mark in s: return s.split(mark, 1)[0]
+        return s
+    def split(s):
+        for mark in ("：", " : ", ": "):
+            if mark in s: return tuple(s.split(mark, 1))
+        return (s, "")
+    heads = [L["v12"]["tabs"]["timer"], prefix("pro.sub.benefit.next"), prefix("pro.sub.benefit.dig"), pro["Timetable"], prefix("pro.sub.benefit.sets")]
+    free = list(zip(heads, lines))
+    paid = [split(pro[k]) for k in ("pro.sub.benefit.dig", "pro.sub.benefit.schedule", "pro.sub.benefit.mixer", "pro.sub.benefit.sets",
+                                    "pro.sub.benefit.next")] + [(pro["Timetable"], pro["pro.feature.stage"])]
+    terms = " · ".join([pro["pro.sub.plan.monthly"], pro["pro.sub.plan.yearly"], pro["pro.sub.trial.month"].replace("%d", "1")])
+    return dict(free_word=free_word, h2=h2, free=free, paid=paid, terms=terms, lifetime=pro["pro.sub.lifetime"])

@@ -18,7 +18,7 @@ from next_i18n_12 import apply  # noqa: E402
 for _L in LANGS:
     apply(_L)
 
-SITE = "https://maki-site.onrender.com"
+SITE = "https://maki.trailmagic.co.kr"
 STORE = "https://apps.apple.com/app/id6826535242"
 EMAIL = "admin@trailmagic.co.kr"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -200,6 +200,34 @@ def shots(L):
     return names
 
 
+def plans_section(L):
+    """Free and maki Pro, side by side, at the end of the page (12-08)."""
+    p = L["v12"]["plans"]
+    def items(rows):
+        return "\n".join(f'            <li><b>{e(h)}</b><span>{e(t)}</span></li>' for h, t in rows)
+    return f"""    <section class="section plans" id="plans">
+      <div class="wrap reveal">
+        <h2 class="section-title">{p["h2"]}</h2>
+        <div class="plan-grid">
+          <div class="plan">
+            <h3>{e(p["free_word"])}</h3>
+            <ul class="plan-list">
+{items(p["free"])}
+            </ul>
+          </div>
+          <div class="plan plan-pro">
+            <h3>maki Pro</h3>
+            <p class="plan-terms">{e(p["terms"])}</p>
+            <ul class="plan-list">
+{items(p["paid"])}
+            </ul>
+          </div>
+        </div>
+        <p class="plan-note">{e(p["lifetime"])}</p>
+      </div>
+    </section>"""
+
+
 def page(L):
     code = L["code"]
     r = rel_root(L)
@@ -300,6 +328,8 @@ def page(L):
         </form>
       </div>
     </section>
+
+{plans_section(L)}
   </main>
 
   <footer class="site-footer">

@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from home_i18n import LANGS  # noqa: E402
 
-SITE = "https://maki-site.onrender.com"
+SITE = "https://maki.trailmagic.co.kr"
 STORE = "https://apps.apple.com/app/id6826535242"
 EMAIL = "admin@trailmagic.co.kr"
 UPDATED = "2026-12-02"
@@ -313,7 +313,7 @@ RETIRED_PAGE = """<!doctype html>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta http-equiv="refresh" content="0; url=/en/">
-  <link rel="canonical" href="https://maki-site.onrender.com/en/">
+  <link rel="canonical" href="https://maki.trailmagic.co.kr/en/">
   <title>maki — DJ Timer, FX &amp; Recorder</title>
   <script>location.replace('/en/' + location.hash);</script>
 </head>
