@@ -135,7 +135,6 @@ h1 em, h2 em { background: var(--grad-text); -webkit-background-clip: text; back
 .story-schedule { --g1: #2ae0ff; --g2: #3f6bff; --g3: #7a4dff; }
 .story-fx { --g1: #ff9a3c; --g2: #ff6bd5; --g3: #8b5cff; }
 .story-rec { --g1: #b68cff; --g2: #ff6bd5; --g3: #6e8dff; }
-.story-sets { --g1: #7fe3ff; --g2: #ff8fb8; --g3: #b24bff; }
 /* A chapter's phone: stills of the end of each step, and over them the screen recording once it can play. */
 .clip-screen .still { opacity: 0; transition: opacity .3s ease; }
 .clip-screen .still.on { opacity: 1; }
@@ -147,17 +146,30 @@ html:not(.js) .clip { display: none; }
   background: var(--glass); border: 1px solid var(--line-2); color: #c9cdf0; font-size: 14px; font-weight: 700; letter-spacing: .01em; }
 .tab-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--g1), var(--g3)); }
 .lede { margin: 20px 0 0; max-width: 30em; color: var(--muted); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; }
+/* A chapter's steps; the one on screen is lit (next.js, data-step). Without script all are lit. */
+.rail { list-style: none; margin: 26px 0 0; padding: 0; }
+.rail li { transition: opacity .35s ease; }
+.js .rail li { opacity: .32; }
+.js .rail li.on { opacity: 1; }
+.rail-fx { display: grid; gap: 12px; max-width: 30em; }
+.rail-fx b { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; font-weight: 800; letter-spacing: .14em; }
+.rail-fx b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, var(--g1), var(--g3)); }
+.rail-fx span { display: block; margin-top: 3px; padding-inline-start: 14px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.rail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; color: var(--ink); font-size: clamp(15px, 1.3vw, 18px); font-weight: 700; }
+.rail-row li + li::before { content: "→"; margin-inline-end: 10px; color: var(--dim); font-weight: 400; }
+[dir="rtl"] .rail-row li + li::before { content: "←"; }
+.js .rail-row li.on { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.js .rail-row li.on::before { color: var(--dim); -webkit-text-fill-color: var(--dim); }
 
 /* ── Scroll mode (script on) */
 .js .story-timer { height: 300vh; }
 /* the "features" link lands where the first feature caption shows (p ≈ .31) */
 .anchor { position: absolute; top: 0; }
 .js .anchor { top: calc(.31 * 200vh); }
-.js .story-dig { height: 400vh; }
+.js .story-dig { height: 460vh; }
 .js .story-schedule { height: 250vh; }
-.js .story-fx { height: 260vh; }
-.js .story-rec { height: 330vh; }
-.js .story-sets { height: 170vh; }
+.js .story-fx { height: 560vh; }
+.js .story-rec { height: 520vh; }
 .js .stage { position: sticky; top: var(--hh); height: calc(100svh - var(--hh)); padding: 0; display: flex; align-items: center; overflow: hidden; }
 .js .cap { opacity: 0; transform: translateY(18px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
 .js .cap.on { opacity: 1; transform: none; pointer-events: auto; }
@@ -234,10 +246,19 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3 { letter-spacing: -.035em; 
   .device { height: min(calc(100svh - var(--hh) - var(--caph, 128px) - 52px), 760px); }
   .tab-label { margin-bottom: 12px; }
   .lede { margin: 12px auto 0; font-size: 15.5px; line-height: 1.5; max-width: 34em; }
+  /* one column: only the lit FX category shows, in one place; the steps row stays centred */
+  .rail { margin-top: 14px; }
+  .js .rail-fx { display: grid; max-width: none; }
+  .js .rail-fx li { grid-area: 1 / 1; opacity: 0; }
+  .js .rail-fx li.on { opacity: 1; }
+  .rail-fx b { justify-content: center; }
+  .rail-fx span { padding: 0; font-size: 13.5px; }
+  .rail-row { justify-content: center; font-size: 15px; }
 }
 /* short phone screens: keep the phone big, drop the one-line description */
 @media (max-width: 980px) and (max-height: 760px) {
   .lede { display: none; }
+  .rail-fx span { display: none; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
@@ -261,6 +282,8 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3 { letter-spacing: -.035em; 
   .cap-hero .btn-glass { display: none; }   /* phones: one button; the news form is further down */
   .tab-label { padding: 5px 12px; font-size: 13px; margin-bottom: 10px; }
   .lede { font-size: 14.5px; }
+  .rail-row { gap: 4px 8px; font-size: 14px; }
+  .rail-row li + li::before { margin-inline-end: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

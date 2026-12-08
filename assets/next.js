@@ -74,7 +74,8 @@
   stories.forEach(function (sec) {
     var raw = sec.getAttribute('data-steps'), v = sec.querySelector('video.clip');
     if (!raw || !v) return;
-    clips.push({ sec: sec, v: v, steps: JSON.parse(raw), stills: sec.querySelectorAll('.still'), step: -1, seg: null, loaded: false, near: false, seen: false });
+    clips.push({ sec: sec, v: v, steps: JSON.parse(raw), stills: sec.querySelectorAll('.still'), marks: sec.querySelectorAll('[data-step]'),
+                 step: -1, seg: null, loaded: false, near: false, seen: false });
   });
   function loadClip(c) {
     if (c.loaded || reduce) return;
@@ -102,6 +103,7 @@
     if (k === c.step) return;
     c.step = k; c.seg = c.steps[k]; c.fresh = true;
     c.stills.forEach(function (im, i) { im.classList.toggle('on', i === k); });
+    c.marks.forEach(function (m) { m.classList.toggle('on', +m.getAttribute('data-step') === k); });
     playSeg(c);
   }
   // Keep each playing step inside its range: loop it, or stop on its last frame.

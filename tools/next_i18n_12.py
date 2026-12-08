@@ -217,5 +217,6 @@ def apply(L):
     L.update(title=v["title"], desc=v["desc"], og_title="maki — All-in-One DJ App", og_desc=v["og_desc"],
              ld_desc=v["ld_desc"], eyebrow=SLOGAN, h1=v["h1"], slogan=SLOGAN)
     L["v12"] = dict(v, tabs={k: a["tab_" + k] for k in ("dig", "schedule", "timer", "mixer", "sets")},
-                    lines={k: a["line_" + k] for k in ("dig", "schedule", "mixer", "sets")})
+                    lines={k: a["line_" + k] for k in ("dig", "schedule", "mixer", "sets")},
+                    rec_steps=a["rec_steps"])
     return L

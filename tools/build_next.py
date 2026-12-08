@@ -22,7 +22,7 @@ SITE = "https://maki-site.onrender.com"
 STORE = "https://apps.apple.com/app/id6826535242"
 EMAIL = "admin@trailmagic.co.kr"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "12"  # cache tail for next.css / next.js, the app screens and clips
+V = "121"  # cache tail for next.css / next.js, the app screens and clips
 
 with open(os.path.join(ROOT, "tools", "clip_steps_12.json"), encoding="utf-8") as _fh:
     CLIP_STEPS = json.load(_fh)  # "<img>-<chapter>": [[start, end], ...] seconds, one per step
@@ -40,6 +40,18 @@ CLOUD = ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="no
 # Demo state of the hero dial: 120-minute set, 62:10 played, 57:50 left (same as the app design).
 DEMO_TOTAL, DEMO_ELAPSED, DEMO_TRACKS = 7200, 3730, 15
 R, C = 184, 200
+
+
+# Scroll progress at which each step of a chapter begins (one per step in CLIP_STEPS).
+STARTS = {"dig": [0, .25, .5, .75], "fx": [0, .2, .4, .6, .8], "rec": [0, .2, .4, .6, .78]}
+# The FX page's categories and effects, as the mixer's tiles name them (FXMixerCategory, mixerTileName; 1.2).
+FX_GROUPS = [
+    ("DELAY", ["DELAY", "ECHO", "DUB ECHO", "SHIFT ECHO", "MULTI TAP", "DIGI ECHO"]),
+    ("REVERB", ["REVERB", "SPACE"]),
+    ("MOD", ["CHORUS", "FLANGER", "PHASER"]),
+    ("FILTER", ["FILTER", "DRIVE", "CRUSH", "COMP"]),
+    ("GLITCH", ["ROLL", "GRAIN", "FX-ONE"]),
+]
 
 
 def mmss(sec):
@@ -152,11 +164,17 @@ def story(L, r):
     timer_caps = "\n".join([cap(hero, 0, ".3", "cap-hero"),
                             cap(label(tabs["timer"]) + f"<h2>{f[0]['h3']}</h2>", ".3", ".64"),
                             cap(label(tabs["timer"]) + f"<h2>{v['next']}</h2>", ".64", "2")])
-    d_in, d_ex = clip("dig", [0, .24, .48, .72])
+    def rail(items, cls):
+        """The steps of a chapter as a list; next.js lights the one playing (data-step)."""
+        lis = "".join(f'<li data-step="{i}"{" class=\"on\"" if i == 0 else ""}>{x}</li>' for i, x in enumerate(items))
+        return f'<ol class="rail {cls}">{lis}</ol>'
+
+    d_in, d_ex = clip("dig", STARTS["dig"])
     s_in, s_ex = clip("schedule", [0, .45])
-    x_in, x_ex = clip("fx", [0, .5])
-    c_in, c_ex = clip("rec", [0, .28, .8])
-    sets_img = (f'            <img class="still on" src="{r}assets/img/{img}-sets.webp?v={V}" width="786" height="1708" alt="" loading="lazy" decoding="async">')
+    x_in, x_ex = clip("fx", STARTS["fx"])
+    c_in, c_ex = clip("rec", STARTS["rec"])
+    fx_rail = rail([f'<b>{cat}</b><span>{" · ".join(names)}</span>' for cat, names in FX_GROUPS], "rail-fx")
+    rec_rail = rail([e(w) for w in v["rec_steps"]], "rail-row")
     out = [
         chapter("timer", timer_caps, t_in, "clip-screen", f"maki {tabs['timer']}", t_ex,
                 '      <span class="anchor" id="features"></span>\n'),
@@ -164,12 +182,10 @@ def story(L, r):
                 d_in, "clip-screen", f"maki {tabs['dig']}: {lines['dig']}", d_ex),
         chapter("schedule", cap(label(tabs["schedule"]) + f"<h2>{v['schedule']}</h2>" + lede(lines["schedule"])),
                 s_in, "clip-screen", f"maki {tabs['schedule']}: {lines['schedule']}", s_ex),
-        chapter("fx", cap(label(tabs["mixer"]) + f"<h2>{f[3]['h3']}</h2>" + lede(lines["mixer"])),
-                x_in, "clip-screen", f"maki {tabs['mixer']} · FX", x_ex),
-        chapter("rec", cap(label(tabs["mixer"]) + f"<h2>{f[4]['h3']}</h2>"),
-                c_in, "clip-screen", f"maki {tabs['mixer']} · REC", c_ex),
-        chapter("sets", cap(label(tabs["sets"]) + f"<h2>{v['sets']}</h2>" + lede(lines["sets"])),
-                sets_img, "", f"maki {tabs['sets']}: {lines['sets']}"),
+        chapter("fx", cap(label(f"{tabs['mixer']} · FX") + f"<h2>{f[3]['h3']}</h2>" + fx_rail),
+                x_in, "clip-screen", f"maki {tabs['mixer']} · FX: " + ", ".join(c for c, _ in FX_GROUPS), x_ex),
+        chapter("rec", cap(label(f"{tabs['mixer']} · {tabs['sets']}") + f"<h2>{v['sets']}</h2>" + rec_rail),
+                c_in, "clip-screen", f"maki {tabs['mixer']} · {tabs['sets']}: " + " → ".join(v["rec_steps"]), c_ex),
     ]
     return "\n\n".join(out)
 
@@ -177,7 +193,7 @@ def story(L, r):
 def shots(L):
     """Every screen image and clip a page needs (main() checks they exist)."""
     img = L["img"]
-    names = [f"img/{img}-sets.webp"]
+    names = []
     for key in ("timer", "dig", "schedule", "fx", "rec"):
         names.append(f"clips/{img}-{key}.mp4")
         names += [f"img/{img}-{key}-{k}.webp" for k in ["p"] + list(range(len(CLIP_STEPS[f"{img}-{key}"])))]
