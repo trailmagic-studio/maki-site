@@ -146,6 +146,9 @@ html:not(.js) .clip { display: none; }
   background: var(--glass); border: 1px solid var(--line-2); color: #c9cdf0; font-size: 14px; font-weight: 700; letter-spacing: .01em; }
 .tab-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--g1), var(--g3)); }
 .lede { margin: 20px 0 0; max-width: 30em; color: var(--muted); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; }
+/* The phone's holder: no box of its own on wide screens; on phones it is what stays on screen (see the end). */
+.pin { display: contents; }
+.rail.rail-mini { display: none; }
 /* A chapter's steps; the one on screen is lit (next.js, data-step). Without script all are lit. */
 .rail { list-style: none; margin: 26px 0 0; padding: 0; }
 .rail li { transition: opacity .35s ease; }
@@ -306,6 +309,32 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3 { letter-spacing: -.035em; 
   .rail-row { gap: 4px 8px; font-size: 14px; }
   .rail-row li + li::before { margin-inline-end: 8px; }
 }
+/* Phones: the caption is read first and scrolls away; then the app screen stays on screen as large as the
+   screen allows, with a one-line marker of the step above it where a chapter has steps to name. */
+@media (max-width: 760px) {
+  .js .stage { position: static; top: auto; height: 100%; display: block; overflow: visible; padding: 0; }
+  .js .stage-grid { display: flex; flex-direction: column; align-items: center; height: 100%; gap: 0; grid-template-rows: none; }
+  .js .caps { flex: none; width: 100%; padding: 30px 0 22px; }
+  .js .cap, .js .story:not(.story-timer) .cap { opacity: 1; transform: none; pointer-events: auto; transition: none; }
+  .js .story-timer .cap:not(.cap-hero) { display: none; }
+  /* the header steps aside while scrolling down (next.js), so the pinned screen uses the whole height */
+  .site-header { transition: transform .3s ease; }
+  html.head-away .site-header { transform: translateY(-100%); }
+  .js .pin { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%;
+    position: sticky; top: 8px; height: calc(100svh - 16px); }
+  .js .device, .js .story:not(.story-timer) .device { flex: none; width: auto; transform: none; opacity: 1;
+    height: min(calc(100svh - 16px - var(--mini, 0px)), calc((100vw - 24px) * 852 / 393)); }
+  .js .rail.rail-mini { display: flex; flex: none; margin: 0; max-width: 100%; }
+  .js .rail-mini.rail-row { flex-wrap: wrap; justify-content: center; gap: 2px 7px; font-size: 13px; line-height: 1.35; }
+  .js .rail-mini.rail-row li + li::before { margin-inline-end: 7px; }
+  .js .rail-cats { letter-spacing: .08em; font-weight: 800; }
+  .js .rail-cats li + li::before { content: "·"; }
+  html[dir="rtl"].js .rail-cats li + li::before { content: "·"; }
+  .js .rail.rail-note { display: grid; justify-items: center; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .js .rail-note li { grid-area: 1 / 1; opacity: 0; }
+  .js .rail-note li.on { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }

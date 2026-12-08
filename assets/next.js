@@ -125,6 +125,9 @@
       var h = 0;
       sec.querySelectorAll('.cap').forEach(function (c) { h = Math.max(h, c.scrollHeight); });
       sec.style.setProperty('--caph', Math.ceil(h) + 'px');
+      // phones: the step marker above the pinned phone takes its own height; the phone gets the rest
+      var m = sec.querySelector('.rail-mini');
+      sec.style.setProperty('--mini', m && m.offsetHeight ? Math.ceil(m.offsetHeight + 8) + 'px' : '0px');
     });
   }
   bands();
@@ -161,7 +164,16 @@
       }
     });
   }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  // Phones: the header steps aside while scrolling down, so the app screen can use the whole height; it comes back on the way up.
+  var phone = window.matchMedia('(max-width: 760px)'), lastY = window.scrollY, root = document.documentElement;
+  function header() {
+    var y = window.scrollY;
+    if (!phone.matches || y < 120) root.classList.remove('head-away');
+    else if (y > lastY + 6) root.classList.add('head-away');
+    else if (y < lastY - 6) root.classList.remove('head-away');
+    if (Math.abs(y - lastY) > 6 || y < 120) lastY = y;
+  }
+  function onScroll() { header(); if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { vh = window.innerHeight; bands(); onScroll(); });
   document.addEventListener('visibilitychange', function () {

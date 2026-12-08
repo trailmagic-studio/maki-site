@@ -7,6 +7,7 @@ All asset and language links are relative, so the same output works on Render an
 """
 import html
 import json
+import re
 import math
 import os
 import sys
@@ -22,7 +23,7 @@ SITE = "https://maki.trailmagic.co.kr"
 STORE = "https://apps.apple.com/app/id6826535242"
 EMAIL = "admin@trailmagic.co.kr"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "121"  # cache tail for next.css / next.js, the app screens and clips
+V = "122"  # cache tail for next.css / next.js, the app screens and clips
 
 with open(os.path.join(ROOT, "tools", "clip_steps_12.json"), encoding="utf-8") as _fh:
     CLIP_STEPS = json.load(_fh)  # "<img>-<chapter>": [[start, end], ...] seconds, one per step
@@ -123,14 +124,19 @@ def story(L, r):
           </div>
         </div>'''
 
-    def chapter(key, caps, inner, cls="", aria=None, extra="", before=""):
+    def chapter(key, caps, inner, cls="", aria=None, extra="", before="", mini=""):
+        # .pin holds the phone (and on phones a one-line step marker): layout-neutral on wide screens,
+        # the part that stays on screen on phones, where the caption is read first and scrolls away.
+        mini_html = f"          {mini}\n" if mini else ""
         return f'''    <section class="story story-{key}" data-story="{key}"{extra}>
 {before}      <div class="stage">
         <div class="wrap stage-grid">
           <div class="caps">
 {caps}
           </div>
-{phone(inner, cls, aria)}
+          <div class="pin">
+{mini_html}{phone(inner, cls, aria)}
+          </div>
         </div>
       </div>
     </section>'''
@@ -175,17 +181,22 @@ def story(L, r):
     c_in, c_ex = clip("rec", STARTS["rec"])
     fx_rail = rail([f'<b>{cat}</b><span>{" · ".join(names)}</span>' for cat, names in FX_GROUPS], "rail-fx")
     rec_rail = rail([e(w) for w in v["rec_steps"]], "rail-row")
+    def plain(html):
+        return e(re.sub(r"\s+", " ", re.sub(r"<br\s*/?>", " ", re.sub(r"</?(em|i|b)>", "", html))).strip())
+    mini_timer = rail([plain(f[0]["h3"]), plain(v["next"])], "rail-mini rail-note")
+    mini_fx = rail([cat for cat, _ in FX_GROUPS], "rail-mini rail-row rail-cats")
+    mini_rec = rail([e(w) for w in v["rec_steps"]], "rail-mini rail-row")
     out = [
         chapter("timer", timer_caps, t_in, "clip-screen", f"maki {tabs['timer']}", t_ex,
-                '      <span class="anchor" id="features"></span>\n'),
+                '      <span class="anchor" id="features"></span>\n', mini=mini_timer),
         chapter("dig", cap(label(tabs["dig"]) + f"<h2>{v['dig']}</h2>" + lede(lines["dig"])),
                 d_in, "clip-screen", f"maki {tabs['dig']}: {lines['dig']}", d_ex),
         chapter("schedule", cap(label(tabs["schedule"]) + f"<h2>{v['schedule']}</h2>" + lede(lines["schedule"])),
                 s_in, "clip-screen", f"maki {tabs['schedule']}: {lines['schedule']}", s_ex),
         chapter("fx", cap(label(f"{tabs['mixer']} · FX") + f"<h2>{f[3]['h3']}</h2>" + fx_rail),
-                x_in, "clip-screen", f"maki {tabs['mixer']} · FX: " + ", ".join(c for c, _ in FX_GROUPS), x_ex),
+                x_in, "clip-screen", f"maki {tabs['mixer']} · FX: " + ", ".join(c for c, _ in FX_GROUPS), x_ex, mini=mini_fx),
         chapter("rec", cap(label(f"{tabs['mixer']} · {tabs['sets']}") + f"<h2>{v['sets']}</h2>" + rec_rail),
-                c_in, "clip-screen", f"maki {tabs['mixer']} · {tabs['sets']}: " + " → ".join(v["rec_steps"]), c_ex),
+                c_in, "clip-screen", f"maki {tabs['mixer']} · {tabs['sets']}: " + " → ".join(v["rec_steps"]), c_ex, mini=mini_rec),
     ]
     return "\n\n".join(out)
 
