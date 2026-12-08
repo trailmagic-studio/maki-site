@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the maki 1.1 homepage (Soft theme) from tools/next_i18n.py.
+"""Build the maki homepage (1.2: five tabs, real screen recordings) from tools/next_i18n.py + tools/next_i18n_12.py.
 
 Run from the folder root:  python3 tools/build_next.py
 Writes index.html (Korean, root) and <code>/index.html for every other language in LANGS.
@@ -13,12 +13,19 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from next_i18n import LANGS  # noqa: E402
+from next_i18n_12 import apply  # noqa: E402
+
+for _L in LANGS:
+    apply(_L)
 
 SITE = "https://maki-site.onrender.com"
 STORE = "https://apps.apple.com/app/id6826535242"
 EMAIL = "admin@trailmagic.co.kr"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "7"  # cache tail for next.css / next.js and the app screens
+V = "12"  # cache tail for next.css / next.js, the app screens and clips
+
+with open(os.path.join(ROOT, "tools", "clip_steps_12.json"), encoding="utf-8") as _fh:
+    CLIP_STEPS = json.load(_fh)  # "<img>-<chapter>": [[start, end], ...] seconds, one per step
 
 e = lambda s: html.escape(s, quote=True)
 
@@ -88,13 +95,13 @@ def lang_menu(L):
 
 
 def story(L, r):
-    """The app shown big. Each chapter is a tall section with a sticky stage: a caption and a phone.
-    next.js turns scroll position into progress (0–1) per chapter: the timer counts down, the colours change per track,
-    the last track turns mint, then the overtime runs; the FX screens step through six effects; the other phones rise in."""
-    f, d, img = L["f"], L["dial"], L["img"]
-    pre, post = d["capsule"].split("{n}")
-    def h(i):
-        return f[i]["h3"]
+    """The app shown big, as it runs (1.2, 2026-12-08). Each chapter is a tall section with a sticky stage: captions and
+    a phone. Inside the phone a short screen recording of the real app plays one step at a time as you scroll
+    (next.js: data-steps = [start, end, loop, progress at which the step begins]). Under the video sit stills of the
+    end of every step: they show without script, with reduced motion, or until the video can play."""
+    v, img = L["v12"], L["img"]
+    tabs, lines = v["tabs"], v["lines"]
+    f = L["f"]
 
     def phone(inner, cls="", aria=None):
         role = f' role="img" aria-label="{e(aria)}"' if aria else ""
@@ -104,10 +111,9 @@ def story(L, r):
           </div>
         </div>'''
 
-    def chapter(key, caps, inner, cls="", aria=None, extra="", sid=""):
-        sid = f' id="{sid}"' if sid else ""
-        return f'''    <section class="story story-{key}"{sid} data-story="{key}"{extra}>
-      <div class="stage">
+    def chapter(key, caps, inner, cls="", aria=None, extra="", before=""):
+        return f'''    <section class="story story-{key}" data-story="{key}"{extra}>
+{before}      <div class="stage">
         <div class="wrap stage-grid">
           <div class="caps">
 {caps}
@@ -121,58 +127,60 @@ def story(L, r):
         rng = f' data-from="{a}" data-to="{b}"' if a is not None else ""
         return f'            <div class="cap {cls}"{rng}>{html}</div>'
 
-    def shot(name, alt, cls="", lazy=True):
-        return (f'            <img class="{cls}" src="{r}assets/img/{name}?v={V}" width="786" height="1704" alt="{e(alt)}"'
-                f'{" loading=\"lazy\"" if lazy else ""} decoding="async">')
+    def label(tab):
+        return f'<span class="tab-label">{e(tab)}</span>'
 
-    hero = (f'<span class="eyebrow"><i></i>{L["eyebrow"]}</span><h1>{L["h1"]}</h1>'
+    def lede(text):
+        return f'<p class="lede">{e(text)}</p>' if text else ""
+
+    def clip(key, starts, loops=()):
+        """Video of one chapter + a still for the end of each step. starts: scroll progress where each step begins."""
+        steps = CLIP_STEPS[f"{img}-{key}"]
+        data = [[a, b, 1 if i in loops else 0, starts[i]] for i, (a, b) in enumerate(steps)]
+        stills = "\n".join(
+            f'            <img class="still{" on" if i == 0 else ""}" src="{r}assets/img/{img}-{key}-{i}.webp?v={V}" width="786" height="1708" alt=""'
+            f'{" loading=\"lazy\"" if (i or key != "timer") else ""} decoding="async">' for i in range(len(steps)))
+        video = (f'            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" '
+                 f'poster="{r}assets/img/{img}-{key}-p.webp?v={V}" data-src="{r}assets/clips/{img}-{key}.mp4?v={V}"></video>')
+        return stills + "\n" + video, f" data-steps='{json.dumps(data)}'"
+
+    hero = (f'<span class="eyebrow"><i></i>{e(L["eyebrow"])}</span><h1>{L["h1"]}</h1>'
             f'<div class="ctas"><a class="btn btn-grad" href="{STORE}" rel="noopener">{APPLE}<span>{L["cta_store"]}</span></a>'
             f'<a class="btn btn-glass" href="#news">{L["cta_news"]}</a></div>')
-    timer_caps = "\n".join([cap(hero, 0, ".1", "cap-hero"), cap(f"<h2>{h(0)}</h2>", ".1", ".68"),
-                            cap(f"<h2>{h(1)}</h2>", ".68", "2", "cap-go")])
-    tp = DEMO_ELAPSED / DEMO_TOTAL
-    tx, ty = 170 + 168.5 * math.sin(2 * math.pi * tp), 170 - 168.5 * math.cos(2 * math.pi * tp)
-    tdash = round(tp * 1000, 1)
-    live = f'''            <img class="base" src="{r}assets/img/{img}-timer-base.webp?v={V}" width="786" height="1704" alt="" decoding="async">
-            <div class="live" aria-hidden="true">
-              <div class="t-glow"></div>
-              <div class="t-orb"><span class="mesh"></span></div>
-              <svg class="t-ring" viewBox="0 0 340 340">
-                <defs>
-                  <filter id="tGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
-                  <filter id="tSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
-                  <filter id="tDot" x="-400%" y="-400%" width="900%" height="900%"><feGaussianBlur stdDeviation="7"/></filter>
-                </defs>
-                <path class="arc arc-glow" d="M170 1.5 A168.5 168.5 0 1 1 169.99 1.5" pathLength="1000" stroke-dasharray="{tdash} 1000" filter="url(#tGlow)"/>
-                <path class="arc" d="M170 1.5 A168.5 168.5 0 1 1 169.99 1.5" pathLength="1000" stroke-dasharray="{tdash} 1000" filter="url(#tSoft)"/>
-                <g class="dot"><circle cx="{tx:.1f}" cy="{ty:.1f}" r="17" fill="#fff" opacity=".3" filter="url(#tDot)"/><circle cx="{tx:.1f}" cy="{ty:.1f}" r="9" fill="#fff" opacity=".55" filter="url(#tSoft)"/><circle cx="{tx:.1f}" cy="{ty:.1f}" r="8" fill="#fff"/></g>
-              </svg>
-              <span class="t-el">↑ <b data-el>{mmss(DEMO_ELAPSED)}</b></span>
-              <span class="t-rem" data-rem>{mmss(DEMO_TOTAL - DEMO_ELAPSED)}</span>
-              <span class="t-env">{SUN}<b>17:18</b>{CLOUD}<b>3°</b></span>
-              <span class="t-cap">{e(pre)}<b data-n>{DEMO_TRACKS}</b>{e(post)}</span>
-              <span class="t-last">{e(d["last"])}</span>
-            </div>'''
-    fx = f[3]
-    fx_imgs = "\n".join(shot(n, fx["alt"] if i == 0 else "", "on" if i == 0 else "") for i, n in enumerate(
-        f'{img}-fx-{k}.webp' for k in range(1, fx["frames"] + 1)))
+
+    t_in, t_ex = clip("timer", [0, .64], loops=(0,))
+    timer_caps = "\n".join([cap(hero, 0, ".3", "cap-hero"),
+                            cap(label(tabs["timer"]) + f"<h2>{f[0]['h3']}</h2>", ".3", ".64"),
+                            cap(label(tabs["timer"]) + f"<h2>{v['next']}</h2>", ".64", "2")])
+    d_in, d_ex = clip("dig", [0, .24, .48, .72])
+    s_in, s_ex = clip("schedule", [0, .45])
+    x_in, x_ex = clip("fx", [0, .5])
+    c_in, c_ex = clip("rec", [0, .28, .8])
+    sets_img = (f'            <img class="still on" src="{r}assets/img/{img}-sets.webp?v={V}" width="786" height="1708" alt="" loading="lazy" decoding="async">')
     out = [
-        chapter("timer", timer_caps, live, "timer-screen", d["aria"],
-                f' data-total="{DEMO_TOTAL}" data-elapsed="{DEMO_ELAPSED}"').replace(
-            '<div class="stage">', '<span class="anchor" id="features"></span>\n      <div class="stage">', 1),
-        chapter("timetable", cap(f"<h2>{h(2)}</h2>"), shot(f"{img}-timetable.webp", f[2]["alt"])),
-        chapter("fx", cap(f"<h2>{h(3)}</h2>"), fx_imgs, "fx-screen"),
-        chapter("rec", cap(f"<h2>{h(4)}</h2>"), shot(f"{img}-rec.webp", f[4]["alt"])),
-        chapter("history", cap(f"<h2>{h(5)}</h2>"), shot(f"{img}-history.webp", f[5]["alt"])),
+        chapter("timer", timer_caps, t_in, "clip-screen", f"maki {tabs['timer']}", t_ex,
+                '      <span class="anchor" id="features"></span>\n'),
+        chapter("dig", cap(label(tabs["dig"]) + f"<h2>{v['dig']}</h2>" + lede(lines["dig"])),
+                d_in, "clip-screen", f"maki {tabs['dig']}: {lines['dig']}", d_ex),
+        chapter("schedule", cap(label(tabs["schedule"]) + f"<h2>{v['schedule']}</h2>" + lede(lines["schedule"])),
+                s_in, "clip-screen", f"maki {tabs['schedule']}: {lines['schedule']}", s_ex),
+        chapter("fx", cap(label(tabs["mixer"]) + f"<h2>{f[3]['h3']}</h2>" + lede(lines["mixer"])),
+                x_in, "clip-screen", f"maki {tabs['mixer']} · FX", x_ex),
+        chapter("rec", cap(label(tabs["mixer"]) + f"<h2>{f[4]['h3']}</h2>"),
+                c_in, "clip-screen", f"maki {tabs['mixer']} · REC", c_ex),
+        chapter("sets", cap(label(tabs["sets"]) + f"<h2>{v['sets']}</h2>" + lede(lines["sets"])),
+                sets_img, "", f"maki {tabs['sets']}: {lines['sets']}"),
     ]
     return "\n\n".join(out)
 
 
 def shots(L):
-    """Every screen image a page needs (main() checks they exist)."""
+    """Every screen image and clip a page needs (main() checks they exist)."""
     img = L["img"]
-    names = [f"{img}-timer-base.webp", f"{img}-timetable.webp", f"{img}-rec.webp", f"{img}-history.webp"]
-    names += [f"{img}-fx-{k}.webp" for k in range(1, L["f"][3]["frames"] + 1)]
+    names = [f"img/{img}-sets.webp"]
+    for key in ("timer", "dig", "schedule", "fx", "rec"):
+        names.append(f"clips/{img}-{key}.mp4")
+        names += [f"img/{img}-{key}-{k}.webp" for k in ["p"] + list(range(len(CLIP_STEPS[f"{img}-{key}"])))]
     return names
 
 
@@ -216,12 +224,12 @@ def page(L):
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{e(L["og_title"])}">
   <meta property="og:description" content="{e(L["og_desc"])}">
-  <meta property="og:image" content="{SITE}/assets/img/og-v11-{"ko" if L["code"] == "ko" else "en"}.png">
+  <meta property="og:image" content="{SITE}/assets/img/og-v12-{"ko" if L["code"] == "ko" else "en"}.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{e(L["og_title"])}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{SITE}/assets/img/og-v11-{"ko" if L["code"] == "ko" else "en"}.png">
+  <meta name="twitter:image" content="{SITE}/assets/img/og-v12-{"ko" if L["code"] == "ko" else "en"}.png">
   <link rel="icon" type="image/png" sizes="32x32" href="{r}assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="{r}assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
@@ -309,7 +317,7 @@ def main():
         out = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         for name in shots(L):
-            if not os.path.exists(os.path.join(ROOT, "assets/img", name)):
+            if not os.path.exists(os.path.join(ROOT, "assets", name)):
                 sys.exit(f"missing image: {name}")
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(page(L))

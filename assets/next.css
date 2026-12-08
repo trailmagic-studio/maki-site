@@ -129,78 +129,35 @@ h1 em, h2 em { background: var(--grad-text); -webkit-background-clip: text; back
   -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 100%); mask: radial-gradient(closest-side, #000 20%, transparent 100%); }
 .screen { position: relative; width: 100%; height: 100%; display: grid; border-radius: 14% / 6.45%; overflow: hidden; container-type: inline-size;
   background: #05060b; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 90px rgba(4, 8, 40, .75), 0 0 60px rgba(90, 110, 255, .18); }
-.screen > img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; }
-.story-timetable { --g1: #2ae0ff; --g2: #3f6bff; --g3: #7a4dff; }
+.screen > img, .screen > video { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; display: block; }
+.story-timer { --g1: #ff6bd5; --g2: #8b5cff; --g3: #2ae0ff; }
+.story-dig { --g1: #ff9a3c; --g2: #ff6bd5; --g3: #6e8dff; }
+.story-schedule { --g1: #2ae0ff; --g2: #3f6bff; --g3: #7a4dff; }
 .story-fx { --g1: #ff9a3c; --g2: #ff6bd5; --g3: #8b5cff; }
 .story-rec { --g1: #b68cff; --g2: #ff6bd5; --g3: #6e8dff; }
-.story-history { --g1: #7fe3ff; --g2: #ff8fb8; --g3: #b24bff; }
-/* FX: six screens stacked; the one for the current scroll step is shown */
-.fx-screen > img { opacity: 0; transition: opacity .25s ease; }
-.fx-screen > img.on { opacity: 1; }
-
-/* ── The live timer drawn over the app screen (Figma "Aura · 1.1 reference"; sizes in app points, 393 wide) */
-@property --a0 { syntax: "<color>"; inherits: true; initial-value: #ff6bd5; }
-@property --a1 { syntax: "<color>"; inherits: true; initial-value: #8b5cff; }
-@property --a2 { syntax: "<color>"; inherits: true; initial-value: #5fd4ff; }
-@property --a3 { syntax: "<color>"; inherits: true; initial-value: #ff9a3c; }
-@property --a4 { syntax: "<color>"; inherits: true; initial-value: #1f3bff; }
-@property --a5 { syntax: "<color>"; inherits: true; initial-value: #8fe6ff; }
-@property --a6 { syntax: "<color>"; inherits: true; initial-value: #b24bff; }
-@property --a7 { syntax: "<color>"; inherits: true; initial-value: #3f6bff; }
-@property --a8 { syntax: "<color>"; inherits: true; initial-value: #2ae0ff; }
-.story-timer { --a0: #ff6bd5; --a1: #8b5cff; --a2: #5fd4ff; --a3: #ff9a3c; --a4: #1f3bff; --a5: #8fe6ff; --a6: #b24bff; --a7: #3f6bff; --a8: #2ae0ff;
-  --g1: var(--a0); --g2: var(--a1); --g3: var(--a8);
-  transition: --a0 1.6s ease-in-out, --a1 1.6s ease-in-out, --a2 1.6s ease-in-out, --a3 1.6s ease-in-out, --a4 1.6s ease-in-out,
-              --a5 1.6s ease-in-out, --a6 1.6s ease-in-out, --a7 1.6s ease-in-out, --a8 1.6s ease-in-out; }
-.live { grid-area: 1 / 1; position: relative; --u: calc(100cqw / 393); pointer-events: none; }
-.live > * { position: absolute; }
-.t-glow { left: calc(-24 * var(--u)); top: calc(513 * var(--u)); width: calc(442 * var(--u)); height: calc(300 * var(--u)); border-radius: 50%;
-  background: radial-gradient(closest-side, var(--a7), color-mix(in srgb, var(--a1) 60%, transparent) 50%, transparent);
-  filter: blur(calc(48 * var(--u))); opacity: .42; mix-blend-mode: screen; }
-.t-orb { left: calc(27 * var(--u)); top: calc(170 * var(--u)); width: calc(340 * var(--u)); height: calc(340 * var(--u)); border-radius: 50%;
-  overflow: hidden; filter: blur(calc(18 * var(--u))) saturate(1.1); }
-.t-orb .mesh { position: absolute; inset: -18%; border-radius: 50%; animation: aura-turn 45s linear infinite;
-  background:
-    radial-gradient(circle at 18% 18%, var(--a0), transparent 46%),
-    radial-gradient(circle at 50% 4%, var(--a1), transparent 44%),
-    radial-gradient(circle at 82% 18%, var(--a2), transparent 46%),
-    radial-gradient(circle at 4% 50%, var(--a3), transparent 44%),
-    radial-gradient(circle at 96% 50%, var(--a5), transparent 44%),
-    radial-gradient(circle at 18% 82%, var(--a6), transparent 46%),
-    radial-gradient(circle at 50% 96%, var(--a7), transparent 44%),
-    radial-gradient(circle at 82% 82%, var(--a8), transparent 46%),
-    var(--a4); }
-.t-orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(circle closest-side, rgba(5, 6, 11, .7) 0, rgba(5, 6, 11, .5) 52%, rgba(5, 6, 11, 0) 86%); }
-@keyframes aura-turn { to { transform: rotate(360deg); } }
-.t-ring { left: calc(27 * var(--u)); top: calc(170 * var(--u)); width: calc(340 * var(--u)); height: calc(340 * var(--u)); overflow: visible; }
-.t-ring .arc { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .7; }
-.t-ring .arc-glow { stroke-width: 10; opacity: .4; }
-.t-el, .t-rem, .t-env { left: 0; right: 0; display: flex; align-items: center; justify-content: center; color: var(--ink); white-space: nowrap; }
-.t-el { top: calc(268 * var(--u)); height: calc(20 * var(--u)); font: 500 calc(15 * var(--u))/1 var(--display); opacity: .8; }
-.t-el b { font-weight: 500; margin-left: .3em; font-variant-numeric: tabular-nums; }
-.t-rem { top: calc(290 * var(--u)); height: calc(104 * var(--u)); font: 700 calc(78 * var(--u))/1 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums;
-  text-shadow: 0 2px 24px rgba(5, 6, 11, .45); }
-.t-env { top: calc(386 * var(--u)); height: calc(19 * var(--u)); gap: calc(5 * var(--u)); font: 500 calc(14 * var(--u))/1 var(--display); opacity: .85; }
-.t-env b { font-weight: 500; margin-right: calc(10 * var(--u)); }
-.t-env b:last-child { margin-right: 0; }
-.t-env .ico { width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
-.t-cap, .t-last { left: 50%; transform: translate(-50%, -50%); border-radius: 999px; white-space: nowrap; transition: opacity .3s ease; }
-.t-cap { top: calc(465.5 * var(--u)); padding: calc(3 * var(--u)) calc(14 * var(--u)); background: rgba(255, 255, 255, .14);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 calc(12 * var(--u))/calc(29 * var(--u)) var(--text); color: var(--ink); }
-.t-cap b { font: 700 calc(22 * var(--u))/1 var(--display); margin: 0 calc(2 * var(--u)); vertical-align: calc(-2 * var(--u)); }
-.t-last { top: calc(214 * var(--u)); padding: calc(7 * var(--u)) calc(14 * var(--u)); background: var(--go); color: #05060b;
-  font: 700 calc(13 * var(--u))/calc(16 * var(--u)) var(--text); opacity: 0; }
-.timer-screen.is-last .t-last { opacity: 1; }
-.timer-screen.is-last .t-cap { opacity: 0; }
+.story-sets { --g1: #7fe3ff; --g2: #ff8fb8; --g3: #b24bff; }
+/* A chapter's phone: stills of the end of each step, and over them the screen recording once it can play. */
+.clip-screen .still { opacity: 0; transition: opacity .3s ease; }
+.clip-screen .still.on { opacity: 1; }
+.clip { opacity: 0; transition: opacity .35s ease; background: transparent; }
+.clip.ready { opacity: 1; }
+html:not(.js) .clip { display: none; }
+/* Chapter captions: the app's tab name, a title, and the app's own one-line description */
+.tab-label { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 6px 14px; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--line-2); color: #c9cdf0; font-size: 14px; font-weight: 700; letter-spacing: .01em; }
+.tab-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--g1), var(--g3)); }
+.lede { margin: 20px 0 0; max-width: 30em; color: var(--muted); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; }
 
 /* ── Scroll mode (script on) */
-.js .story-timer { height: 460vh; }
-/* the "features" link lands where the first feature caption shows (p ≈ .14) */
+.js .story-timer { height: 300vh; }
+/* the "features" link lands where the first feature caption shows (p ≈ .31) */
 .anchor { position: absolute; top: 0; }
-.js .anchor { top: calc(.14 * 360vh); }
-.js .story-fx { height: 380vh; }
-.js .story-timetable, .js .story-rec, .js .story-history { height: 210vh; }
+.js .anchor { top: calc(.31 * 200vh); }
+.js .story-dig { height: 400vh; }
+.js .story-schedule { height: 250vh; }
+.js .story-fx { height: 260vh; }
+.js .story-rec { height: 330vh; }
+.js .story-sets { height: 170vh; }
 .js .stage { position: sticky; top: var(--hh); height: calc(100svh - var(--hh)); padding: 0; display: flex; align-items: center; overflow: hidden; }
 .js .cap { opacity: 0; transform: translateY(18px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
 .js .cap.on { opacity: 1; transform: none; pointer-events: auto; }
@@ -275,6 +232,12 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3 { letter-spacing: -.035em; 
   .cap h2 { font-size: clamp(30px, 5.4vw, 44px); }
   .cap h1 { font-size: clamp(30px, 5.6vw, 46px); margin-top: 16px; }
   .device { height: min(calc(100svh - var(--hh) - var(--caph, 128px) - 52px), 760px); }
+  .tab-label { margin-bottom: 12px; }
+  .lede { margin: 12px auto 0; font-size: 15.5px; line-height: 1.5; max-width: 34em; }
+}
+/* short phone screens: keep the phone big, drop the one-line description */
+@media (max-width: 980px) and (max-height: 760px) {
+  .lede { display: none; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
@@ -296,14 +259,15 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3 { letter-spacing: -.035em; 
   .cap-hero .btn { min-height: 44px; padding: 0 16px; font-size: 14.5px; }
   .ctas { gap: 8px; margin-top: 18px; }
   .cap-hero .btn-glass { display: none; }   /* phones: one button; the news form is further down */
+  .tab-label { padding: 5px 12px; font-size: 13px; margin-bottom: 10px; }
+  .lede { font-size: 14.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn { transition: none; }
-  .fx-screen > img { transition: none; }
-  .t-orb .mesh { animation: none; }
-  .story-timer { transition: none; }
+  .clip { display: none; }
+  .clip-screen .still { transition: none; }
   .js .story:not(.story-timer) .device, .js .story:not(.story-timer) .cap { transform: none; opacity: 1; }
   .js .cap { transition: none; }
 }

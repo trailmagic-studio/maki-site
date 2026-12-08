@@ -1,4 +1,4 @@
-/* maki 1.1 website — newsletter form, language menu, scroll reveal, scroll story (live Aura timer, FX screens, rising phones) */
+/* maki website — newsletter form, language menu, scroll reveal, scroll story (screen recordings of the app, step by step) */
 (function () {
   var cfg = window.MAKI_CONFIG || {};
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -66,50 +66,56 @@
   if (!stories.length) return;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(v) { return 1 - Math.pow(1 - v, 3); }
-  function mmss(s) { s = Math.max(0, Math.round(s)); var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
 
-  // Aura palettes (Figma "Aura · 1.1 reference"): six for tracks, mint for the last track.
-  var PAL = [
-    ['#ff6bd5', '#8b5cff', '#5fd4ff', '#ff9a3c', '#1f3bff', '#8fe6ff', '#b24bff', '#3f6bff', '#2ae0ff'],
-    ['#2ae0ff', '#3f6bff', '#7a4dff', '#8fe6ff', '#1a2e8f', '#5fd4ff', '#2f8fff', '#5c7cff', '#9edcff'],
-    ['#ff9a3c', '#ff6bd5', '#8b5cff', '#ffc24a', '#3a1f9f', '#ff7a59', '#b24bff', '#5c3cff', '#ff8fb8'],
-    ['#b68cff', '#6e8dff', '#ff6bd5', '#8b5cff', '#241a7a', '#9edcff', '#5c7cff', '#c77dff', '#3f6bff'],
-    ['#7fe3ff', '#ff8fb8', '#6e8dff', '#b24bff', '#1f2e9f', '#ff6bd5', '#2ae0ff', '#8b5cff', '#9edcff'],
-    ['#ffc24a', '#3f6bff', '#ff6bd5', '#2ae0ff', '#16207a', '#ff9a3c', '#5c7cff', '#b68cff', '#8fe6ff']
-  ];
-  var MINT = ['#0f5e5a', '#2ad7b0', '#2f8fff', '#7af0c9', '#0b3a55', '#3ee6b5', '#2f8fff', '#b8ffe9', '#1fc9a0'];
-
-  // The timer: counts down with the scroll, a new colour every track, mint on the last track, then the overtime.
-  var T = document.querySelector('.story-timer'), timer = null;
-  if (T) {
-    var scr = T.querySelector('.timer-screen');
-    timer = {
-      total: +T.getAttribute('data-total'), start: +T.getAttribute('data-elapsed'),
-      el: T.querySelector('[data-el]'), rem: T.querySelector('[data-rem]'), n: T.querySelector('[data-n]'),
-      arcs: T.querySelectorAll('.t-ring .arc'), dots: T.querySelectorAll('.t-ring .dot circle'),
-      pal: -1, idle: 0, last: ''
-    };
-    timer.perTrack = (timer.total - timer.start) / 15;
-    timer.setPalette = function (i) {
-      if (i === timer.pal) return; timer.pal = i;
-      (i === 6 ? MINT : PAL[i]).forEach(function (c, k) { T.style.setProperty('--a' + k, c); });
-    };
-    timer.draw = function (elapsed) {
-      var t = timer, left = t.total - elapsed, prog = Math.min(1, elapsed / t.total), a = prog * 2 * Math.PI;
-      var key = Math.round(elapsed);
-      if (key === t.last) return; t.last = key;
-      var x = 170 + 168.5 * Math.sin(a), y = 170 - 168.5 * Math.cos(a);
-      t.arcs.forEach(function (el) { el.setAttribute('stroke-dasharray', (prog * 1000).toFixed(1) + ' 1000'); });
-      t.dots.forEach(function (c) { c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); });
-      t.el.textContent = mmss(elapsed);
-      t.rem.textContent = left >= 0 ? mmss(left) : '+' + mmss(-left);
-      var tracks = Math.max(1, Math.ceil(left / t.perTrack));
-      t.n.textContent = tracks;
-      var isLast = tracks === 1 || left < 0;
-      scr.classList.toggle('is-last', isLast);
-      if (!t.hold || isLast) t.setPalette(isLast ? 6 : (15 - tracks) % 6);
-    };
+  // Screen recordings of the real app (1.2). data-steps: [[start, end, loop, p], ...] — when p passes a step's p, that
+  // step's part of the video plays once (or loops) and stops on its last frame. Stills under the video show the end of
+  // each step; they stay when the video can't play (no autoplay, Low Power Mode, reduced motion).
+  var clips = [];
+  stories.forEach(function (sec) {
+    var raw = sec.getAttribute('data-steps'), v = sec.querySelector('video.clip');
+    if (!raw || !v) return;
+    clips.push({ sec: sec, v: v, steps: JSON.parse(raw), stills: sec.querySelectorAll('.still'), step: -1, seg: null, loaded: false, near: false, seen: false });
+  });
+  function loadClip(c) {
+    if (c.loaded || reduce) return;
+    c.loaded = true;
+    c.v.preload = 'auto';
+    c.v.src = c.v.getAttribute('data-src');
+    c.v.addEventListener('playing', function () { c.v.classList.add('ready'); });
+    c.v.addEventListener('seeked', function () { if (c.v.readyState >= 2 && c.played) c.v.classList.add('ready'); });
+    c.v.addEventListener('error', function () { c.v.classList.remove('ready'); });
   }
+  function playSeg(c) {
+    var s = c.seg;
+    if (!s || reduce || !c.loaded || !c.near) return;
+    var v = c.v;
+    try {
+      if (c.fresh || v.currentTime < s[0] - 0.05 || v.currentTime > s[1] + 0.05) v.currentTime = s[0];
+    } catch (err) { /* not seekable yet: play() starts at the start of the file */ }
+    c.fresh = false;
+    if (v.currentTime >= s[1] - 0.04 && !s[2]) return;     // already at the end of a one-shot step
+    var pr = v.play();
+    c.played = true;
+    if (pr && pr.catch) pr.catch(function () { v.classList.remove('ready'); });
+  }
+  function setStep(c, k) {
+    if (k === c.step) return;
+    c.step = k; c.seg = c.steps[k]; c.fresh = true;
+    c.stills.forEach(function (im, i) { im.classList.toggle('on', i === k); });
+    playSeg(c);
+  }
+  // Keep each playing step inside its range: loop it, or stop on its last frame.
+  function guard() {
+    clips.forEach(function (c) {
+      var v = c.v, s = c.seg;
+      if (!s || v.paused || !c.loaded) return;
+      if (v.currentTime >= s[1] - 0.04) {
+        if (s[2]) { v.currentTime = s[0]; } else { v.pause(); try { v.currentTime = Math.max(s[0], s[1] - 0.05); } catch (err) {} }
+      } else if (v.currentTime < s[0] - 0.3) { v.currentTime = s[0]; }
+    });
+    requestAnimationFrame(guard);
+  }
+  if (clips.length && !reduce) requestAnimationFrame(guard);
 
   // One column (phones, tablets): the caption gets a fixed band as tall as its tallest caption, so the phone never jumps.
   function bands() {
@@ -127,50 +133,37 @@
     var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 68;
     stories.forEach(function (sec) {
       var r = sec.getBoundingClientRect(), span = r.height - (vh - hh);
+      var c = null;
+      for (var i = 0; i < clips.length; i++) if (clips[i].sec === sec) c = clips[i];
+      if (c) {
+        var near = r.top < vh * 2.2 && r.bottom > -vh * 0.5;              // load a little before it arrives
+        if (near) loadClip(c);
+        var inView = r.top < vh && r.bottom > hh;
+        if (inView !== c.near) {
+          c.near = inView;
+          if (!inView) c.v.pause(); else playSeg(c);
+        }
+      }
       if (r.bottom < -vh || r.top > vh * 2) return;           // far away: skip
       var p = span > 0 ? clamp((hh - r.top) / span) : 0;
       var e = reduce ? 1 : ease(clamp((vh - r.top) / (vh * 0.9)));  // rises in as it arrives
       sec.style.setProperty('--p', p.toFixed(4));
       sec.style.setProperty('--e', e.toFixed(4));
-      sec.querySelectorAll('.cap[data-from]').forEach(function (c) {
-        c.classList.toggle('on', p >= +c.getAttribute('data-from') && p < +c.getAttribute('data-to'));
+      sec.querySelectorAll('.cap[data-from]').forEach(function (cp) {
+        cp.classList.toggle('on', p >= +cp.getAttribute('data-from') && p < +cp.getAttribute('data-to'));
       });
-      var kind = sec.getAttribute('data-story');
-      if (kind === 'fx') {
-        var imgs = sec.querySelectorAll('.fx-screen > img'), n = imgs.length;
-        var i = Math.min(n - 1, Math.floor(clamp((p - 0.06) / 0.88) * n));
-        imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
-      } else if (kind === 'timer' && timer) {
-        timer.p = p;
-        timer.hold = p < 0.1 && !reduce;   // at the top the colours cycle on their own
-        // 0–.1 hero (ticks by itself), .1–.68 the set runs out, .68–.95 overtime up to +02:10
-        var el;
-        if (p < 0.1) el = timer.start + timer.idle;
-        else if (p < 0.68) el = timer.start + (timer.total - timer.start) * clamp((p - 0.1) / 0.56);
-        else el = timer.total + 130 * clamp((p - 0.7) / 0.25);
-        timer.draw(el);
+      if (c) {
+        var k = 0;
+        for (var j = 0; j < c.steps.length; j++) if (p >= c.steps[j][3]) k = j;
+        setStep(c, k);
       }
     });
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { vh = window.innerHeight; bands(); onScroll(); });
+  document.addEventListener('visibilitychange', function () {
+    clips.forEach(function (c) { if (document.hidden) c.v.pause(); else if (c.near) playSeg(c); });
+  });
   update();
-
-  // At the top the timer runs by itself (one second a second, a new colour every 8 s), like a set in progress.
-  if (timer && !reduce) {
-    var beat = 0, run = null;
-    function tick() {
-      if (timer.p >= 0.1) return;
-      timer.idle = (timer.idle + 1) % 600; beat++;
-      if (beat % 8 === 0) timer.setPalette((timer.pal + 1) % 6);
-      timer.draw(timer.start + timer.idle);
-    }
-    function go() { if (!run) run = setInterval(tick, 1000); }
-    function halt() { clearInterval(run); run = null; }
-    go();
-    document.addEventListener('visibilitychange', function () { document.hidden ? halt() : go(); });
-  }
-  // Load all six FX screens early so stepping through them never shows a gap.
-  document.querySelectorAll('.fx-screen > img').forEach(function (im) { im.loading = 'eager'; });
 })();
