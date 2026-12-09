@@ -22,8 +22,10 @@ for _L in LANGS:
 SITE = "https://maki.trailmagic.co.kr"
 STORE = "https://apps.apple.com/app/id6826535242"
 EMAIL = "admin@trailmagic.co.kr"
+# Google Search Console, URL-prefix property https://maki.trailmagic.co.kr/ (HTML tag method, 12-09)
+GSC_TOKEN = "twocThF5F0uWgzTT3MFUM2d3ta84t_IOLV0FXuJeZZo"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "122"  # cache tail for next.css / next.js, the app screens and clips
+V = "123"  # cache tail for next.css / next.js, the app screens and clips
 
 with open(os.path.join(ROOT, "tools", "clip_steps_12.json"), encoding="utf-8") as _fh:
     CLIP_STEPS = json.load(_fh)  # "<img>-<chapter>": [[start, end], ...] seconds, one per step
@@ -44,7 +46,7 @@ R, C = 184, 200
 
 
 # Scroll progress at which each step of a chapter begins (one per step in CLIP_STEPS).
-STARTS = {"dig": [0, .25, .5, .75], "fx": [0, .2, .4, .6, .8], "rec": [0, .2, .4, .6, .78]}
+STARTS = {"timer": [0, .5], "dig": [0, .25, .5, .75], "fx": [0, .2, .4, .6, .8], "rec": [0, .2, .4, .6, .78]}
 # The FX page's categories and effects, as the mixer's tiles name them (FXMixerCategory, mixerTileName; 1.2).
 FX_GROUPS = [
     ("DELAY", ["DELAY", "ECHO", "DUB ECHO", "SHIFT ECHO", "MULTI TAP", "DIGI ECHO"]),
@@ -107,6 +109,11 @@ def lang_menu(L):
             '            <ul>\n' + "\n".join(items) + '\n            </ul>\n          </details>')
 
 
+def plain(html):
+    """Headline markup to one plain line (for captions, labels and the phone's step marker)."""
+    return e(re.sub(r"\s+", " ", re.sub(r"<br\s*/?>", " ", re.sub(r"<wbr>", "", re.sub(r"</?(em|i|b)>", "", html)))).strip())
+
+
 def story(L, r):
     """The app shown big, as it runs (1.2, 2026-12-08). Each chapter is a tall section with a sticky stage: captions and
     a phone. Inside the phone a short screen recording of the real app plays one step at a time as you scroll
@@ -162,14 +169,10 @@ def story(L, r):
                  f'poster="{r}assets/img/{img}-{key}-p.webp?v={V}" data-src="{r}assets/clips/{img}-{key}.mp4?v={V}"></video>')
         return stills + "\n" + video, f" data-steps='{json.dumps(data)}'"
 
-    hero = (f'<span class="eyebrow"><i></i>{e(L["eyebrow"])}</span><h1>{L["h1"]}</h1>'
-            f'<div class="ctas"><a class="btn btn-grad" href="{STORE}" rel="noopener">{APPLE}<span>{L["cta_store"]}</span></a>'
-            f'<a class="btn btn-glass" href="#news">{L["cta_news"]}</a></div>')
-
-    t_in, t_ex = clip("timer", [0, .64], loops=(0,))
-    timer_caps = "\n".join([cap(hero, 0, ".3", "cap-hero"),
-                            cap(label(tabs["timer"]) + f"<h2>{f[0]['h3']}</h2>", ".3", ".64"),
-                            cap(label(tabs["timer"]) + f"<h2>{v['next']}</h2>", ".64", "2")])
+    x = L["v13"]
+    t_in, t_ex = clip("timer", STARTS["timer"], loops=(0,))
+    timer_caps = "\n".join([cap(label(tabs["timer"]) + f"<h2>{x['timer_h']}</h2>" + lede(x["bpm_line"]), 0, STARTS["timer"][1]),
+                            cap(label(tabs["timer"]) + f"<h2>{v['next']}</h2>" + lede(x["line_timer"]), STARTS["timer"][1], "2")])
     def rail(items, cls):
         """The steps of a chapter as a list; next.js lights the one playing (data-step)."""
         lis = "".join(f'<li data-step="{i}"{" class=\"on\"" if i == 0 else ""}>{x}</li>' for i, x in enumerate(items))
@@ -181,14 +184,11 @@ def story(L, r):
     c_in, c_ex = clip("rec", STARTS["rec"])
     fx_rail = rail([f'<b>{cat}</b><span>{" · ".join(names)}</span>' for cat, names in FX_GROUPS], "rail-fx")
     rec_rail = rail([e(w) for w in v["rec_steps"]], "rail-row")
-    def plain(html):
-        return e(re.sub(r"\s+", " ", re.sub(r"<br\s*/?>", " ", re.sub(r"</?(em|i|b)>", "", html))).strip())
-    mini_timer = rail([plain(f[0]["h3"]), plain(v["next"])], "rail-mini rail-note")
+    mini_timer = rail([plain(x["timer_h"]), plain(v["next"])], "rail-mini rail-note")
     mini_fx = rail([cat for cat, _ in FX_GROUPS], "rail-mini rail-row rail-cats")
     mini_rec = rail([e(w) for w in v["rec_steps"]], "rail-mini rail-row")
     out = [
-        chapter("timer", timer_caps, t_in, "clip-screen", f"maki {tabs['timer']}", t_ex,
-                '      <span class="anchor" id="features"></span>\n', mini=mini_timer),
+        chapter("timer", timer_caps, t_in, "clip-screen", f"maki {tabs['timer']}: " + html.unescape(plain(x['timer_h'])), t_ex, mini=mini_timer),
         chapter("dig", cap(label(tabs["dig"]) + f"<h2>{v['dig']}</h2>" + lede(lines["dig"])),
                 d_in, "clip-screen", f"maki {tabs['dig']}: {lines['dig']}", d_ex),
         chapter("schedule", cap(label(tabs["schedule"]) + f"<h2>{v['schedule']}</h2>" + lede(lines["schedule"])),
@@ -208,7 +208,89 @@ def shots(L):
     for key in ("timer", "dig", "schedule", "fx", "rec"):
         names.append(f"clips/{img}-{key}.mp4")
         names += [f"img/{img}-{key}-{k}.webp" for k in ["p"] + list(range(len(CLIP_STEPS[f"{img}-{key}"])))]
+    names += [f"img/{img}-{n}.webp" for n in HERO_SHOTS] + [f"img/{img}-{n}.webp" for _, n in HL_SHOTS]
     return names
+
+
+PLAY = ('<svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.3 0-1.7l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></svg>'
+        '<svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg>')
+
+# Stills used outside the chapters (12-09): the hero's three screens and one per highlight card.
+HERO_SHOTS = ("dig-0", "timer-0", "fx-1")
+HL_SHOTS = (("timer", "timer-1"), ("dig", "dig-2"), ("schedule", "schedule-0"), ("fx", "fx-0"), ("rec", "rec-0"))
+
+
+def split_h1(h1):
+    """The 1.2 headline is 'lead<br>lead.<br><em>tagline</em>': the tagline becomes the hero's big line, the lead its subhead."""
+    lead, _, tag = h1.partition("<em>")
+    lead = re.sub(r"(<br>|<wbr>)+$", "", lead.strip())
+    return re.sub(r"<br\s*/?>", " ", lead).replace("<wbr>", ""), tag.replace("</em>", "").replace("<br>", " ")
+
+
+def hero(L, r):
+    """Apple-style hero (12-09): the product on black, its name and one big line, and a buy pill."""
+    img, p, x = L["img"], L["v12"]["plans"], L["v13"]
+    lead, tag = split_h1(L["h1"])
+    shots = "\n".join(
+        f'        <div class="hero-ph hero-ph-{pos}"><img src="{r}assets/img/{img}-{name}.webp?v={V}" width="786" height="1708" alt="" decoding="async"></div>'
+        for pos, name in zip("lcr", HERO_SHOTS))
+    return f"""    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+{shots}
+      </div>
+      <div class="wrap hero-foot">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span class="hero-name">maki</span><span class="hero-tag">{tag}</span></h1>
+          <p class="hero-sub">{lead}</p>
+        </div>
+        <div class="buy">
+          <span class="buy-note">{e(p["free_word"])} · maki Pro {e(x["trial"])}</span>
+          <a class="btn-blue" href="{STORE}" rel="noopener">{L["get"]}</a>
+        </div>
+      </div>
+    </section>"""
+
+
+def highlights(L, r):
+    """A carousel of one card per tab (Apple's highlights row): a short line on top, the app screen rising from below."""
+    v, x, img = L["v12"], L["v13"], L["img"]
+    tabs = v["tabs"]
+    caps = {"timer": x["timer_h"], "dig": v["dig"], "schedule": v["schedule"], "fx": L["f"][3]["h3"], "rec": v["sets"]}
+    names = {"timer": tabs["timer"], "dig": tabs["dig"], "schedule": tabs["schedule"], "fx": "FX", "rec": tabs["sets"]}
+    cards, dots = [], []
+    n = len(HL_SHOTS)
+    for i, (key, shot) in enumerate(HL_SHOTS):
+        cards.append(
+            f'          <li class="hl-card hl-{key}" id="hl-{i}" aria-label="{i + 1} / {n}: {e(names[key])}">\n'
+            f'            <p class="hl-cap">{plain(caps[key])}</p>\n'
+            f'            <img class="hl-shot" src="{r}assets/img/{img}-{shot}.webp?v={V}" width="786" height="1708" alt="" loading="lazy" decoding="async">\n'
+            f'          </li>')
+        cur = ' aria-current="true"' if i == 0 else ""
+        dots.append(f'<button type="button" class="hl-dot{" on" if i == 0 else ""}" aria-label="{e(names[key])}" aria-controls="hl-{i}"{cur}></button>')
+    return f"""    <section class="hl" id="features" aria-labelledby="hl-title">
+      <div class="wrap"><h2 class="hl-title" id="hl-title">{e(x["hl_title"])}</h2></div>
+      <div class="hl-track" data-hl>
+        <ul class="hl-list">
+{chr(10).join(cards)}
+        </ul>
+      </div>
+      <div class="hl-ctrl">
+        <div class="hl-dots">{"".join(dots)}</div>
+        <button type="button" class="hl-play" aria-label="{e(x["pause"])}" data-play="{e(x["play"])}" data-pause="{e(x["pause"])}">{PLAY}</button>
+      </div>
+    </section>"""
+
+
+def contact_section(L):
+    """Last words on the page (12-09): where to send bugs and ideas."""
+    x = L["v13"]
+    link = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+    return f"""    <section class="section contact" id="contact">
+      <div class="wrap reveal">
+        <h2>{e(x["contact_h"])}</h2>
+        <p>{e(x["contact_line"]).replace("{email}", link)}</p>
+      </div>
+    </section>"""
 
 
 def plans_section(L):
@@ -218,7 +300,7 @@ def plans_section(L):
         return "\n".join(f'            <li><b>{e(h)}</b><span>{e(t)}</span></li>' for h, t in rows)
     return f"""    <section class="section plans" id="plans">
       <div class="wrap reveal">
-        <h2 class="section-title">{p["h2"]}</h2>
+        <h2 class="section-title">{p["h2"].replace("<em>", "").replace("</em>", "")}</h2>
         <div class="plan-grid">
           <div class="plan">
             <h3>{e(p["free_word"])}</h3>
@@ -235,6 +317,7 @@ def plans_section(L):
           </div>
         </div>
         <p class="plan-note">{e(p["lifetime"])}</p>
+        <p class="plan-cta"><a class="btn-blue btn-lg" href="{STORE}" rel="noopener">{L["cta_store"]}</a></p>
       </div>
     </section>"""
 
@@ -255,9 +338,10 @@ def page(L):
     ld_json = json.dumps(ld, ensure_ascii=False, indent=2).replace("\n", "\n  ")
     msgs = e(json.dumps(L["msgs"], ensure_ascii=False))
     dir_attr = f' dir="{L["dir"]}"' if L.get("dir") else ""
-    nav = "\n".join(f'          <a class="hide-sm" href="{h}">{t}</a>' for h, t in L["nav"])
+    nav = "\n".join(f'          <a class="ln-link hide-sm" href="{h}">{t}</a>' for h, t in L["nav"])
     mixers = "\n".join(f'          <li><b>{n}</b><span>{s}</span></li>' for n, s in L["mixers"])
-    wordmark = f'<img class="wordmark" src="{r}assets/img/wordmark.svg" alt="maki" width="109" height="38">'
+    no_em = lambda h: h.replace("<em>", "").replace("</em>", "")
+    og = "ko" if code == "ko" else "en"
 
     return f"""<!doctype html>
 <html lang="{L["html_lang"]}"{dir_attr}>
@@ -267,10 +351,12 @@ def page(L):
 {redirect}  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{e(L["title"])}</title>
   <meta name="description" content="{e(L["desc"])}">
+  <meta name="google-site-verification" content="{GSC_TOKEN}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{url}">
 {alternates}
   <link rel="alternate" hreflang="x-default" href="{SITE}/en/">
-  <meta name="theme-color" content="#05060b">
+  <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6826535242">
   <meta property="og:type" content="website">
@@ -279,16 +365,15 @@ def page(L):
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{e(L["og_title"])}">
   <meta property="og:description" content="{e(L["og_desc"])}">
-  <meta property="og:image" content="{SITE}/assets/img/og-v12-{"ko" if L["code"] == "ko" else "en"}.png">
+  <meta property="og:image" content="{SITE}/assets/img/og-v12-{og}.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{e(L["og_title"])}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{SITE}/assets/img/og-v12-{"ko" if L["code"] == "ko" else "en"}.png">
+  <meta name="twitter:image" content="{SITE}/assets/img/og-v12-{og}.png">
   <link rel="icon" type="image/png" sizes="32x32" href="{r}assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="{r}assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
-  <link rel="preload" href="{r}assets/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{r}assets/next.css?v={V}">
   <script type="application/ld+json">
   {ld_json}
@@ -296,25 +381,29 @@ def page(L):
 </head>
 <body>
   <a class="skip" href="#main">{L["skip"]}</a>
-  <div class="aura" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="{rel_link(L, L)}" aria-label="{e(L["home_aria"])}">{wordmark}</a>
-      <nav class="nav" aria-label="{e(L["nav_aria"])}">
+  <header class="site-header ln">
+    <div class="ln-bar">
+      <a class="ln-name" href="{rel_link(L, L) or './'}" aria-label="{e(L["home_aria"])}">maki</a>
+      <nav class="ln-menu" aria-label="{e(L["nav_aria"])}">
 {nav}
 {lang_menu(L)}
-        <a class="btn btn-sm btn-grad" href="{STORE}" rel="noopener">{L["get"]}</a>
+        <a class="ln-buy" href="{STORE}" rel="noopener">{L["get"]}</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
+{hero(L, r)}
+
+{highlights(L, r)}
+
 {story(L, r)}
 
-    <section class="section" id="mixer">
-      <div class="wrap mixer-box reveal">
-        <h2>{L["mix_h2"]}</h2>
+    <section class="section mixer" id="mixer">
+      <div class="wrap reveal">
+        <p class="sec-eyebrow">{e(L["v12"]["tabs"]["mixer"])}</p>
+        <h2 class="section-title">{no_em(L["mix_h2"])}</h2>
         <ul class="mixer-list">
 {mixers}
         </ul>
@@ -323,13 +412,13 @@ def page(L):
 
     <section class="section news" id="news">
       <div class="wrap news-box reveal">
-        <h2>{L["news_h2"]}</h2>
+        <h2 class="section-title">{no_em(L["news_h2"])}</h2>
         <form class="news-form" data-subscribe data-lang="{code}" novalidate data-messages="{msgs}">
           <label class="hp" aria-hidden="true">{L["hp"]}<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="field">
             <label for="email-{code}" class="hp">{L["email_label"]}</label>
             <input id="email-{code}" type="email" name="email" inputmode="email" autocomplete="email" placeholder="{e(L["placeholder"])}" required maxlength="254">
-            <button class="btn btn-grad" type="submit">{L["submit"]}</button>
+            <button class="btn-blue" type="submit">{L["submit"]}</button>
           </div>
           <label class="consent">
             <input type="checkbox" name="consent" required>
@@ -341,15 +430,15 @@ def page(L):
     </section>
 
 {plans_section(L)}
+
+{contact_section(L)}
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="row">
-        <div class="foot-brand">
-          <a class="brand" href="{rel_link(L, L)}">{wordmark}</a>
-          <p class="slogan">{L["slogan"]}</p>
-        </div>
+      <p class="legal">{L["legal"]}</p>
+      <div class="foot-row">
+        <p class="foot-copy">maki · {L["slogan"]}</p>
         <nav aria-label="{e(L["foot_aria"])}">
           <a href="{support}">{L["foot_support"]}</a>
           <a href="{privacy}">{L["foot_privacy"]}</a>
@@ -357,7 +446,6 @@ def page(L):
           <a href="mailto:{EMAIL}">{EMAIL}</a>
         </nav>
       </div>
-      <p class="legal">{L["legal"]}</p>
     </div>
   </footer>
 

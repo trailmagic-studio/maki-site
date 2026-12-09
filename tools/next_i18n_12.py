@@ -270,3 +270,58 @@ def plans(L):
                                     "pro.sub.benefit.next")] + [(pro["Timetable"], pro["pro.feature.stage"])]
     terms = " · ".join([pro["pro.sub.plan.monthly"], pro["pro.sub.plan.yearly"], pro["pro.sub.trial.month"].replace("%d", "1")])
     return dict(free_word=free_word, h2=h2, free=free, paid=paid, terms=terms, lifetime=pro["pro.sub.lifetime"])
+
+
+# 12-09: Apple-style page (local nav, hero, highlights, compare, contact) and BPM in the timer chapter.
+# timer_h: the timer headline with BPM ("홈페이지에 timer쪽에 BPM적어주세요"). bpm_line: the first sentence of the app's own
+# BPM hint (Localizable.strings "Turn on the microphone to automatically detect and display BPM. Tap it for live estimates.").
+# The rest (highlights title, carousel buttons, contact line) written here: ko/en directly, the other 15 by Claude.
+# (timer_h, bpm_line, hl_title, play, pause, prev, next, contact_h, contact_line with {email})
+V13 = {
+    "ko": ("남은 시간, 남은 곡 수,<br><em>BPM까지</em>", "마이크를 켜면 BPM을 자동으로 감지해 표시합니다.", "maki 한눈에 보기.",
+           "재생", "일시 정지", "이전", "다음", "오류나 아이디어가 있나요?", "{email}로 보내주세요."),
+    "en": ("Time left, tracks left,<br><em>and the BPM</em>", "Turn on the microphone to automatically detect and display BPM.", "maki at a glance.",
+           "Play", "Pause", "Previous", "Next", "Found a bug or have an idea?", "Send it to {email}."),
+    "ja": ("残り時間、<wbr>残りトラック、<br><em>BPMまで</em>", "マイクをオンにするとBPMを自動検出して表示します。", "maki をひと目で。",
+           "再生", "一時停止", "前へ", "次へ", "不具合やアイデアはありますか？", "{email} までお送りください。"),
+    "zh-hans": ("剩余时间、剩余曲目，<br><em>还有 BPM</em>", "开启麦克风，即可自动检测并显示 BPM。", "maki 一览。",
+                "播放", "暂停", "上一个", "下一个", "发现错误或有好点子？", "请发送至 {email}。"),
+    "zh-hant": ("剩餘時間、剩餘曲目，<br><em>還有 BPM</em>", "開啟麥克風，即可自動偵測並顯示 BPM。", "maki 一覽。",
+                "播放", "暫停", "上一個", "下一個", "發現錯誤或有好點子？", "請寄到 {email}。"),
+    "fr": ("Temps restant, morceaux restants,<br><em>et le BPM</em>", "Active le micro pour détecter et afficher automatiquement le BPM.", "maki en un coup d'œil.",
+           "Lecture", "Pause", "Précédent", "Suivant", "Un bug ou une idée ?", "Écrivez-nous à {email}."),
+    "es": ("Tiempo restante, temas restantes<br><em>y los BPM</em>", "Activa el micrófono para detectar y mostrar los BPM automáticamente.", "maki de un vistazo.",
+           "Reproducir", "Pausa", "Anterior", "Siguiente", "¿Encontraste un error o tienes una idea?", "Escríbenos a {email}."),
+    "de": ("Zeit übrig, Tracks übrig<br><em>und die BPM</em>", "Aktiviere das Mikrofon, um BPM automatisch zu erkennen und anzuzeigen.", "maki auf einen Blick.",
+           "Abspielen", "Pause", "Zurück", "Weiter", "Einen Fehler gefunden oder eine Idee?", "Schreib uns an {email}."),
+    "it": ("Il tempo e i brani che restano,<br><em>e i BPM</em>", "Attiva il microfono per rilevare e mostrare automaticamente i BPM.", "maki in breve.",
+           "Riproduci", "Pausa", "Precedente", "Successivo", "Hai trovato un errore o hai un'idea?", "Scrivici a {email}."),
+    "pt-br": ("Tempo restante, faixas restantes<br><em>e o BPM</em>", "Ative o microfone para detectar e exibir o BPM automaticamente.", "maki em resumo.",
+              "Reproduzir", "Pausar", "Anterior", "Próximo", "Encontrou um erro ou tem uma ideia?", "Envie para {email}."),
+    "nl": ("Resterende tijd, resterende tracks<br><em>en de BPM</em>", "Zet de microfoon aan om BPM automatisch te herkennen en weer te geven.", "maki in één oogopslag.",
+           "Afspelen", "Pauzeren", "Vorige", "Volgende", "Een fout gevonden of een idee?", "Stuur het naar {email}."),
+    "id": ("Sisa waktu, sisa trek,<br><em>hingga BPM</em>", "Aktifkan mikrofon untuk mendeteksi dan menampilkan BPM secara otomatis.", "Sekilas tentang maki.",
+           "Putar", "Jeda", "Sebelumnya", "Berikutnya", "Menemukan bug atau punya ide?", "Kirim ke {email}."),
+    "ms": ("Baki masa, baki trek,<br><em>hingga BPM</em>", "Hidupkan mikrofon untuk mengesan dan memaparkan BPM secara automatik.", "maki secara ringkas.",
+           "Main", "Jeda", "Sebelumnya", "Seterusnya", "Jumpa pepijat atau ada idea?", "Hantar ke {email}."),
+    "vi": ("Thời gian còn lại, số bài còn lại<br><em>và cả BPM</em>", "Bật micrô để tự động phát hiện và hiển thị BPM.", "maki trong nháy mắt.",
+           "Phát", "Tạm dừng", "Trước", "Tiếp", "Phát hiện lỗi hoặc có ý tưởng?", "Hãy gửi về {email}."),
+    "th": ("เวลาที่เหลือ แทร็กที่เหลือ<br><em>และ BPM</em>", "เปิดไมโครโฟนเพื่อตรวจจับและแสดง BPM อัตโนมัติ", "maki ในภาพรวม",
+           "เล่น", "หยุดชั่วคราว", "ก่อนหน้า", "ถัดไป", "เจอข้อผิดพลาดหรือมีไอเดีย?", "ส่งมาที่ {email}"),
+    "hi": ("बचा हुआ समय, बचे हुए ट्रैक<br><em>और BPM भी</em>", "BPM अपने-आप पहचानने और दिखाने के लिए माइक्रोफ़ोन चालू करें।", "maki एक नज़र में।",
+           "चलाएँ", "रोकें", "पिछला", "अगला", "कोई गड़बड़ी मिली या कोई आइडिया है?", "{email} पर भेजें।"),
+    "ar": ("الوقت المتبقي والمقاطع المتبقية<br><em>وحتى BPM</em>", "فعّل الميكروفون لاكتشاف BPM وعرضه تلقائيًا.", "maki في لمحة.",
+           "تشغيل", "إيقاف مؤقت", "السابق", "التالي", "وجدت خطأ أو لديك فكرة؟", "أرسلها إلى {email}."),
+}
+
+_apply12 = apply
+
+
+def apply(L):  # noqa: F811 — 1.2 copy, then the 12-09 additions
+    _apply12(L)
+    keys = ("timer_h", "bpm_line", "hl_title", "play", "pause", "prev", "next_btn", "contact_h", "contact_line")
+    L["v13"] = dict(zip(keys, V13[L["code"]]))
+    a = APP[APP_CODE.get(L["code"], L["code"])]
+    L["v13"]["trial"] = a["pro"]["pro.sub.trial.month"].replace("%d", "1")
+    L["v13"]["line_timer"] = a["line_timer"]
+    return L

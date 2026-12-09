@@ -61,6 +61,55 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
+  // ── Highlights (12-09): one card per tab in a row that swipes; the dots and the play button work it like Apple's.
+  // It advances every few seconds while it is on screen and playing; reduced motion starts it paused.
+  (function () {
+    var sec = document.querySelector('.hl');
+    if (!sec) return;
+    var track = sec.querySelector('[data-hl]'), btn = sec.querySelector('.hl-play');
+    var cards = [].slice.call(sec.querySelectorAll('.hl-card')), dots = [].slice.call(sec.querySelectorAll('.hl-dot'));
+    var cur = 0, playing = !reduce, visible = false, timer = null, settle = null, DELAY = 5200;
+    function mid(el) { var r = el.getBoundingClientRect(); return r.left + r.width / 2; }
+    function mark(i) {
+      dots.forEach(function (d, k) {
+        d.classList.toggle('on', k === i);
+        if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    function go(i) {
+      cur = (i + cards.length) % cards.length;
+      track.scrollBy({ left: mid(cards[cur]) - mid(track), behavior: reduce ? 'auto' : 'smooth' });
+      mark(cur);
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (playing && visible) timer = setTimeout(function () { go(cur + 1); schedule(); }, DELAY);
+    }
+    function setPlaying(p) {
+      playing = p;
+      btn.classList.toggle('paused', !p);
+      btn.setAttribute('aria-label', btn.getAttribute(p ? 'data-pause' : 'data-play'));
+      schedule();
+    }
+    btn.addEventListener('click', function () { setPlaying(!playing); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); schedule(); }); });
+    track.addEventListener('scroll', function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        var m = mid(track), best = 0, bd = Infinity;
+        cards.forEach(function (c, k) { var dd = Math.abs(mid(c) - m); if (dd < bd) { bd = dd; best = k; } });
+        if (best !== cur) { cur = best; mark(cur); }
+        schedule();
+      }, 90);
+    }, { passive: true });
+    track.addEventListener('pointerdown', function () { clearTimeout(timer); }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; schedule(); }, { threshold: 0.45 }).observe(track);
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else schedule(); });
+    setPlaying(playing);
+  })();
+
   // ── Scroll story. Each [data-story] section is tall with a sticky stage; progress p (0–1) = how far it has been scrolled.
   var stories = [].slice.call(document.querySelectorAll('[data-story]'));
   if (!stories.length) return;

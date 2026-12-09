@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>maki — All-in-One DJ App · 挖片、行程、計時器、FX、錄音 | Trail Magic</title>
   <meta name="description" content="從挖片到演出，再到上傳混音。在店裡拍下唱片就能看 Discogs 價格和數位發行，在 DJ 台上看剩餘時間和剩餘曲數，演出後整理錄音並上傳到 Mixcloud。以五個分頁重新設計的 DJ App。">
+  <meta name="google-site-verification" content="twocThF5F0uWgzTT3MFUM2d3ta84t_IOLV0FXuJeZZo">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://maki.trailmagic.co.kr/zh-hant/">
   <link rel="alternate" hreflang="ko" href="https://maki.trailmagic.co.kr/">
   <link rel="alternate" hreflang="en" href="https://maki.trailmagic.co.kr/en/">
@@ -25,7 +27,7 @@
   <link rel="alternate" hreflang="hi" href="https://maki.trailmagic.co.kr/hi/">
   <link rel="alternate" hreflang="ar" href="https://maki.trailmagic.co.kr/ar/">
   <link rel="alternate" hreflang="x-default" href="https://maki.trailmagic.co.kr/en/">
-  <meta name="theme-color" content="#05060b">
+  <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6826535242">
   <meta property="og:type" content="website">
@@ -43,8 +45,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/next.css?v=122">
+  <link rel="stylesheet" href="../assets/next.css?v=123">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -71,15 +72,14 @@
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
-  <div class="aura" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="../zh-hant/" aria-label="maki 首頁"><img class="wordmark" src="../assets/img/wordmark.svg" alt="maki" width="109" height="38"></a>
-      <nav class="nav" aria-label="主選單">
-          <a class="hide-sm" href="#features">功能</a>
-          <a class="hide-sm" href="#mixer">混音台</a>
-          <a class="hide-sm" href="#news">消息</a>
+  <header class="site-header ln">
+    <div class="ln-bar">
+      <a class="ln-name" href="../zh-hant/" aria-label="maki 首頁">maki</a>
+      <nav class="ln-menu" aria-label="主選單">
+          <a class="ln-link hide-sm" href="#features">功能</a>
+          <a class="ln-link hide-sm" href="#mixer">混音台</a>
+          <a class="ln-link hide-sm" href="#news">消息</a>
           <details class="lang-menu">
             <summary aria-label="語言: 繁體中文"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></g></svg><span>繁中</span></summary>
             <ul>
@@ -102,28 +102,76 @@
             <li><a href="../ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a></li>
             </ul>
           </details>
-        <a class="btn btn-sm btn-grad" href="https://apps.apple.com/app/id6826535242" rel="noopener">取得</a>
+        <a class="ln-buy" href="https://apps.apple.com/app/id6826535242" rel="noopener">取得</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="story story-timer" data-story="timer" data-steps='[[0.0, 13.8, 1, 0], [13.8, 21.067, 0, 0.64]]'>
-      <span class="anchor" id="features"></span>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-ph hero-ph-l"><img src="../assets/img/en-dig-0.webp?v=123" width="786" height="1708" alt="" decoding="async"></div>
+        <div class="hero-ph hero-ph-c"><img src="../assets/img/en-timer-0.webp?v=123" width="786" height="1708" alt="" decoding="async"></div>
+        <div class="hero-ph hero-ph-r"><img src="../assets/img/en-fx-1.webp?v=123" width="786" height="1708" alt="" decoding="async"></div>
+      </div>
+      <div class="wrap hero-foot">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span class="hero-name">maki</span><span class="hero-tag">DJ 的工作，一個 App 搞定。</span></h1>
+          <p class="hero-sub">從挖片到演出， 再到上傳混音。</p>
+        </div>
+        <div class="buy">
+          <span class="buy-note">免費 · maki Pro 免費試用 1 個月</span>
+          <a class="btn-blue" href="https://apps.apple.com/app/id6826535242" rel="noopener">取得</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hl" id="features" aria-labelledby="hl-title">
+      <div class="wrap"><h2 class="hl-title" id="hl-title">maki 一覽。</h2></div>
+      <div class="hl-track" data-hl>
+        <ul class="hl-list">
+          <li class="hl-card hl-timer" id="hl-0" aria-label="1 / 5: 計時器">
+            <p class="hl-cap">剩餘時間、剩餘曲目， 還有 BPM</p>
+            <img class="hl-shot" src="../assets/img/en-timer-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+          </li>
+          <li class="hl-card hl-dig" id="hl-1" aria-label="2 / 5: Dig">
+            <p class="hl-cap">在店裡拍下唱片， 價格和數位版一目了然</p>
+            <img class="hl-shot" src="../assets/img/en-dig-2.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+          </li>
+          <li class="hl-card hl-schedule" id="hl-2" aria-label="3 / 5: 行程">
+            <p class="hl-cap">演出和行程， 集中在一處</p>
+            <img class="hl-shot" src="../assets/img/en-schedule-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+          </li>
+          <li class="hl-card hl-fx" id="hl-3" aria-label="4 / 5: FX">
+            <p class="hl-cap">不用效果器， 一支手機就能加 FX</p>
+            <img class="hl-shot" src="../assets/img/en-fx-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+          </li>
+          <li class="hl-card hl-rec" id="hl-4" aria-label="5 / 5: 我的 Set">
+            <p class="hl-cap">整理錄音， 直到上傳</p>
+            <img class="hl-shot" src="../assets/img/en-rec-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+          </li>
+        </ul>
+      </div>
+      <div class="hl-ctrl">
+        <div class="hl-dots"><button type="button" class="hl-dot on" aria-label="計時器" aria-controls="hl-0" aria-current="true"></button><button type="button" class="hl-dot" aria-label="Dig" aria-controls="hl-1"></button><button type="button" class="hl-dot" aria-label="行程" aria-controls="hl-2"></button><button type="button" class="hl-dot" aria-label="FX" aria-controls="hl-3"></button><button type="button" class="hl-dot" aria-label="我的 Set" aria-controls="hl-4"></button></div>
+        <button type="button" class="hl-play" aria-label="暫停" data-play="播放" data-pause="暫停"><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.3 0-1.7l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></svg><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg></button>
+      </div>
+    </section>
+
+    <section class="story story-timer" data-story="timer" data-steps='[[0.0, 13.8, 1, 0], [13.8, 21.067, 0, 0.5]]'>
       <div class="stage">
         <div class="wrap stage-grid">
           <div class="caps">
-            <div class="cap cap-hero" data-from="0" data-to=".3"><span class="eyebrow"><i></i>Dig. Play. Record. Share.</span><h1>從挖片到演出，<br>再到上傳混音。<br><em>DJ 的工作，一個 App 搞定。</em></h1><div class="ctas"><a class="btn btn-grad" href="https://apps.apple.com/app/id6826535242" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>在 App Store 下載</span></a><a class="btn btn-glass" href="#news">接收發布消息</a></div></div>
-            <div class="cap " data-from=".3" data-to=".64"><span class="tab-label">計時器</span><h2>剩餘時間，<br><em>還有剩餘曲目</em></h2></div>
-            <div class="cap " data-from=".64" data-to="2"><span class="tab-label">計時器</span><h2>下一首，<br><em>從你自己的曲庫裡找</em></h2></div>
+            <div class="cap " data-from="0" data-to="0.5"><span class="tab-label">計時器</span><h2>剩餘時間、剩餘曲目，<br><em>還有 BPM</em></h2><p class="lede">開啟麥克風，即可自動偵測並顯示 BPM。</p></div>
+            <div class="cap " data-from="0.5" data-to="2"><span class="tab-label">計時器</span><h2>下一首，<br><em>從你自己的曲庫裡找</em></h2><p class="lede">和以前一樣，新增了下一首推薦。</p></div>
           </div>
           <div class="pin">
-          <ol class="rail rail-mini rail-note"><li data-step="0" class="on">剩餘時間， 還有剩餘曲目</li><li data-step="1">下一首， 從你自己的曲庫裡找</li></ol>
+          <ol class="rail rail-mini rail-note"><li data-step="0" class="on">剩餘時間、剩餘曲目， 還有 BPM</li><li data-step="1">下一首， 從你自己的曲庫裡找</li></ol>
         <div class="device" dir="ltr">
-          <div class="screen clip-screen" role="img" aria-label="maki 計時器">
-            <img class="still on" src="../assets/img/en-timer-0.webp?v=122" width="786" height="1708" alt="" decoding="async">
-            <img class="still" src="../assets/img/en-timer-1.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="../assets/img/en-timer-p.webp?v=122" data-src="../assets/clips/en-timer.mp4?v=122"></video>
+          <div class="screen clip-screen" role="img" aria-label="maki 計時器: 剩餘時間、剩餘曲目， 還有 BPM">
+            <img class="still on" src="../assets/img/en-timer-0.webp?v=123" width="786" height="1708" alt="" decoding="async">
+            <img class="still" src="../assets/img/en-timer-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="../assets/img/en-timer-p.webp?v=123" data-src="../assets/clips/en-timer.mp4?v=123"></video>
           </div>
         </div>
           </div>
@@ -140,11 +188,11 @@
           <div class="pin">
         <div class="device" dir="ltr">
           <div class="screen clip-screen" role="img" aria-label="maki Dig: 在店裡拍下唱片，就能找到價格和數位發行。收藏和追蹤也在這裡。">
-            <img class="still on" src="../assets/img/en-dig-0.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-dig-1.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-dig-2.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-dig-3.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="../assets/img/en-dig-p.webp?v=122" data-src="../assets/clips/en-dig.mp4?v=122"></video>
+            <img class="still on" src="../assets/img/en-dig-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-dig-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-dig-2.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-dig-3.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="../assets/img/en-dig-p.webp?v=123" data-src="../assets/clips/en-dig.mp4?v=123"></video>
           </div>
         </div>
           </div>
@@ -161,9 +209,9 @@
           <div class="pin">
         <div class="device" dir="ltr">
           <div class="screen clip-screen" role="img" aria-label="maki 行程: 在同一處查看演出、當地時間、行程間隔和出行準備。">
-            <img class="still on" src="../assets/img/en-schedule-0.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-schedule-1.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="../assets/img/en-schedule-p.webp?v=122" data-src="../assets/clips/en-schedule.mp4?v=122"></video>
+            <img class="still on" src="../assets/img/en-schedule-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-schedule-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="../assets/img/en-schedule-p.webp?v=123" data-src="../assets/clips/en-schedule.mp4?v=123"></video>
           </div>
         </div>
           </div>
@@ -181,12 +229,12 @@
           <ol class="rail rail-mini rail-row rail-cats"><li data-step="0" class="on">DELAY</li><li data-step="1">REVERB</li><li data-step="2">MOD</li><li data-step="3">FILTER</li><li data-step="4">GLITCH</li></ol>
         <div class="device" dir="ltr">
           <div class="screen clip-screen" role="img" aria-label="maki 混音器 · FX: DELAY, REVERB, MOD, FILTER, GLITCH">
-            <img class="still on" src="../assets/img/en-fx-0.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-fx-1.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-fx-2.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-fx-3.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-fx-4.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="../assets/img/en-fx-p.webp?v=122" data-src="../assets/clips/en-fx.mp4?v=122"></video>
+            <img class="still on" src="../assets/img/en-fx-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-fx-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-fx-2.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-fx-3.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-fx-4.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="../assets/img/en-fx-p.webp?v=123" data-src="../assets/clips/en-fx.mp4?v=123"></video>
           </div>
         </div>
           </div>
@@ -204,12 +252,12 @@
           <ol class="rail rail-mini rail-row"><li data-step="0" class="on">錄音</li><li data-step="1">檢查</li><li data-step="2">編輯</li><li data-step="3">母帶處理</li><li data-step="4">上傳</li></ol>
         <div class="device" dir="ltr">
           <div class="screen clip-screen" role="img" aria-label="maki 混音器 · 我的 Set: 錄音 → 檢查 → 編輯 → 母帶處理 → 上傳">
-            <img class="still on" src="../assets/img/en-rec-0.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-rec-1.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-rec-2.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-rec-3.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="../assets/img/en-rec-4.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="../assets/img/en-rec-p.webp?v=122" data-src="../assets/clips/en-rec.mp4?v=122"></video>
+            <img class="still on" src="../assets/img/en-rec-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-rec-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-rec-2.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-rec-3.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="../assets/img/en-rec-4.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="../assets/img/en-rec-p.webp?v=123" data-src="../assets/clips/en-rec.mp4?v=123"></video>
           </div>
         </div>
           </div>
@@ -217,9 +265,10 @@
       </div>
     </section>
 
-    <section class="section" id="mixer">
-      <div class="wrap mixer-box reveal">
-        <h2>接上混音台，<br><em>就是效果器和錄音機</em></h2>
+    <section class="section mixer" id="mixer">
+      <div class="wrap reveal">
+        <p class="sec-eyebrow">混音器</p>
+        <h2 class="section-title">接上混音台，<br>就是效果器和錄音機</h2>
         <ul class="mixer-list">
           <li><b>Allen &amp; Heath Xone:96</b><span>隨插即用</span></li>
           <li><b>Pioneer DJ DJM 系列</b><span>設定後使用</span></li>
@@ -229,13 +278,13 @@
 
     <section class="section news" id="news">
       <div class="wrap news-box reveal">
-        <h2><em>搶先</em>接收發布消息</h2>
+        <h2 class="section-title">搶先接收發布消息</h2>
         <form class="news-form" data-subscribe data-lang="zh-hant" novalidate data-messages="{&quot;ok&quot;: &quot;訂閱成功。有新消息時我們會寄信給你。&quot;, &quot;exists&quot;: &quot;這個 Email 已經訂閱了。&quot;, &quot;invalid&quot;: &quot;請確認 Email 地址。&quot;, &quot;consent&quot;: &quot;需要同意接收 Email 才能訂閱。&quot;, &quot;error&quot;: &quot;目前無法訂閱。請稍後再試，或寄信至 admin@trailmagic.co.kr。&quot;}">
           <label class="hp" aria-hidden="true">網站<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="field">
             <label for="email-zh-hant" class="hp">Email</label>
             <input id="email-zh-hant" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Email 地址" required maxlength="254">
-            <button class="btn btn-grad" type="submit">訂閱</button>
+            <button class="btn-blue" type="submit">訂閱</button>
           </div>
           <label class="consent">
             <input type="checkbox" name="consent" required>
@@ -248,7 +297,7 @@
 
     <section class="section plans" id="plans">
       <div class="wrap reveal">
-        <h2 class="section-title">免費版與<em>maki Pro</em></h2>
+        <h2 class="section-title">免費版與maki Pro</h2>
         <div class="plan-grid">
           <div class="plan">
             <h3>免費</h3>
@@ -274,17 +323,23 @@
           </div>
         </div>
         <p class="plan-note">終身通行證可繼續使用原有的 FX、錄音和舞台營運功能。訂閱會加上 1.2 帶來的新功能。</p>
+        <p class="plan-cta"><a class="btn-blue btn-lg" href="https://apps.apple.com/app/id6826535242" rel="noopener">在 App Store 下載</a></p>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap reveal">
+        <h2>發現錯誤或有好點子？</h2>
+        <p>請寄到 <a href="mailto:admin@trailmagic.co.kr">admin@trailmagic.co.kr</a>。</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="row">
-        <div class="foot-brand">
-          <a class="brand" href="../zh-hant/"><img class="wordmark" src="../assets/img/wordmark.svg" alt="maki" width="109" height="38"></a>
-          <p class="slogan">Dig. Play. Record. Share.</p>
-        </div>
+      <p class="legal">© 2026 Trail Magic · Minkyu Lee。Allen &amp; Heath、Xone、Pioneer DJ 和 DJM 是其各自所有者的商標，maki 與這些公司沒有關聯。App Store、iPhone、iPad 和 Apple Watch 是 Apple Inc. 的商標。</p>
+      <div class="foot-row">
+        <p class="foot-copy">maki · Dig. Play. Record. Share.</p>
         <nav aria-label="頁尾選單">
           <a href="https://maki.trailmagic.co.kr/en/support/">支援（英文）</a>
           <a href="https://maki.trailmagic.co.kr/en/privacy/">隱私權政策（英文）</a>
@@ -292,11 +347,10 @@
           <a href="mailto:admin@trailmagic.co.kr">admin@trailmagic.co.kr</a>
         </nav>
       </div>
-      <p class="legal">© 2026 Trail Magic · Minkyu Lee。Allen &amp; Heath、Xone、Pioneer DJ 和 DJM 是其各自所有者的商標，maki 與這些公司沒有關聯。App Store、iPhone、iPad 和 Apple Watch 是 Apple Inc. 的商標。</p>
     </div>
   </footer>
 
   <script src="../assets/config.js"></script>
-  <script src="../assets/next.js?v=122" defer></script>
+  <script src="../assets/next.js?v=123" defer></script>
 </body>
 </html>

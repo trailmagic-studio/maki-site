@@ -30,6 +30,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>maki — All-in-One DJ App · 디깅, 일정, 타이머, FX, 녹음 | Trail Magic</title>
   <meta name="description" content="디깅부터 공연, 믹스 업로드까지. 매장에서 판을 비추면 Discogs 가격과 음원을, 부스에서는 남은 시간과 남은 곡 수를, 셋이 끝나면 녹음을 다듬어 Mixcloud에. 다섯 탭으로 다시 짠 DJ 앱.">
+  <meta name="google-site-verification" content="twocThF5F0uWgzTT3MFUM2d3ta84t_IOLV0FXuJeZZo">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://maki.trailmagic.co.kr/">
   <link rel="alternate" hreflang="ko" href="https://maki.trailmagic.co.kr/">
   <link rel="alternate" hreflang="en" href="https://maki.trailmagic.co.kr/en/">
@@ -49,7 +51,7 @@
   <link rel="alternate" hreflang="hi" href="https://maki.trailmagic.co.kr/hi/">
   <link rel="alternate" hreflang="ar" href="https://maki.trailmagic.co.kr/ar/">
   <link rel="alternate" hreflang="x-default" href="https://maki.trailmagic.co.kr/en/">
-  <meta name="theme-color" content="#05060b">
+  <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <meta name="apple-itunes-app" content="app-id=6826535242">
   <meta property="og:type" content="website">
@@ -67,8 +69,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/next.css?v=122">
+  <link rel="stylesheet" href="assets/next.css?v=123">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -95,15 +96,14 @@
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
-  <div class="aura" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="" aria-label="maki 홈"><img class="wordmark" src="assets/img/wordmark.svg" alt="maki" width="109" height="38"></a>
-      <nav class="nav" aria-label="주요 메뉴">
-          <a class="hide-sm" href="#features">기능</a>
-          <a class="hide-sm" href="#mixer">믹서</a>
-          <a class="hide-sm" href="#news">소식</a>
+  <header class="site-header ln">
+    <div class="ln-bar">
+      <a class="ln-name" href="./" aria-label="maki 홈">maki</a>
+      <nav class="ln-menu" aria-label="주요 메뉴">
+          <a class="ln-link hide-sm" href="#features">기능</a>
+          <a class="ln-link hide-sm" href="#mixer">믹서</a>
+          <a class="ln-link hide-sm" href="#news">소식</a>
           <details class="lang-menu">
             <summary aria-label="언어: 한국어"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></g></svg><span>KO</span></summary>
             <ul>
@@ -126,28 +126,76 @@
             <li><a href="ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a></li>
             </ul>
           </details>
-        <a class="btn btn-sm btn-grad" href="https://apps.apple.com/app/id6826535242" rel="noopener">받기</a>
+        <a class="ln-buy" href="https://apps.apple.com/app/id6826535242" rel="noopener">받기</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="story story-timer" data-story="timer" data-steps='[[0.0, 13.5, 1, 0], [13.5, 20.767, 0, 0.64]]'>
-      <span class="anchor" id="features"></span>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-ph hero-ph-l"><img src="assets/img/ko-dig-0.webp?v=123" width="786" height="1708" alt="" decoding="async"></div>
+        <div class="hero-ph hero-ph-c"><img src="assets/img/ko-timer-0.webp?v=123" width="786" height="1708" alt="" decoding="async"></div>
+        <div class="hero-ph hero-ph-r"><img src="assets/img/ko-fx-1.webp?v=123" width="786" height="1708" alt="" decoding="async"></div>
+      </div>
+      <div class="wrap hero-foot">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span class="hero-name">maki</span><span class="hero-tag">DJ의 일을 한 앱에.</span></h1>
+          <p class="hero-sub">디깅부터 공연, 믹스 업로드까지.</p>
+        </div>
+        <div class="buy">
+          <span class="buy-note">무료 · maki Pro 1개월 무료 체험</span>
+          <a class="btn-blue" href="https://apps.apple.com/app/id6826535242" rel="noopener">받기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hl" id="features" aria-labelledby="hl-title">
+      <div class="wrap"><h2 class="hl-title" id="hl-title">maki 한눈에 보기.</h2></div>
+      <div class="hl-track" data-hl>
+        <ul class="hl-list">
+          <li class="hl-card hl-timer" id="hl-0" aria-label="1 / 5: 타이머">
+            <p class="hl-cap">남은 시간, 남은 곡 수, BPM까지</p>
+            <img class="hl-shot" src="assets/img/ko-timer-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+          </li>
+          <li class="hl-card hl-dig" id="hl-1" aria-label="2 / 5: 디깅">
+            <p class="hl-cap">매장에서 판을 비추면, 가격과 음원까지</p>
+            <img class="hl-shot" src="assets/img/ko-dig-2.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+          </li>
+          <li class="hl-card hl-schedule" id="hl-2" aria-label="3 / 5: 일정">
+            <p class="hl-cap">공연과 이동을 한곳에서</p>
+            <img class="hl-shot" src="assets/img/ko-schedule-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+          </li>
+          <li class="hl-card hl-fx" id="hl-3" aria-label="4 / 5: FX">
+            <p class="hl-cap">이펙터 없이, 폰 하나로 FX</p>
+            <img class="hl-shot" src="assets/img/ko-fx-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+          </li>
+          <li class="hl-card hl-rec" id="hl-4" aria-label="5 / 5: 내 셋">
+            <p class="hl-cap">녹음을 다듬어 올리기까지</p>
+            <img class="hl-shot" src="assets/img/ko-rec-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+          </li>
+        </ul>
+      </div>
+      <div class="hl-ctrl">
+        <div class="hl-dots"><button type="button" class="hl-dot on" aria-label="타이머" aria-controls="hl-0" aria-current="true"></button><button type="button" class="hl-dot" aria-label="디깅" aria-controls="hl-1"></button><button type="button" class="hl-dot" aria-label="일정" aria-controls="hl-2"></button><button type="button" class="hl-dot" aria-label="FX" aria-controls="hl-3"></button><button type="button" class="hl-dot" aria-label="내 셋" aria-controls="hl-4"></button></div>
+        <button type="button" class="hl-play" aria-label="일시 정지" data-play="재생" data-pause="일시 정지"><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.3 0-1.7l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></svg><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg></button>
+      </div>
+    </section>
+
+    <section class="story story-timer" data-story="timer" data-steps='[[0.0, 13.5, 1, 0], [13.5, 20.767, 0, 0.5]]'>
       <div class="stage">
         <div class="wrap stage-grid">
           <div class="caps">
-            <div class="cap cap-hero" data-from="0" data-to=".3"><span class="eyebrow"><i></i>Dig. Play. Record. Share.</span><h1>디깅부터 공연,<br>믹스 업로드까지.<br><em>DJ의 일을 한 앱에.</em></h1><div class="ctas"><a class="btn btn-grad" href="https://apps.apple.com/app/id6826535242" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>App Store에서 받기</span></a><a class="btn btn-glass" href="#news">출시 소식 받기</a></div></div>
-            <div class="cap " data-from=".3" data-to=".64"><span class="tab-label">타이머</span><h2>남은 시간,<br><em>남은 곡 수까지</em></h2></div>
-            <div class="cap " data-from=".64" data-to="2"><span class="tab-label">타이머</span><h2>다음 곡은<br><em>내 보관함에서</em></h2></div>
+            <div class="cap " data-from="0" data-to="0.5"><span class="tab-label">타이머</span><h2>남은 시간, 남은 곡 수,<br><em>BPM까지</em></h2><p class="lede">마이크를 켜면 BPM을 자동으로 감지해 표시합니다.</p></div>
+            <div class="cap " data-from="0.5" data-to="2"><span class="tab-label">타이머</span><h2>다음 곡은<br><em>내 보관함에서</em></h2><p class="lede">그대로예요. 다음 곡 추천이 생겼어요.</p></div>
           </div>
           <div class="pin">
-          <ol class="rail rail-mini rail-note"><li data-step="0" class="on">남은 시간, 남은 곡 수까지</li><li data-step="1">다음 곡은 내 보관함에서</li></ol>
+          <ol class="rail rail-mini rail-note"><li data-step="0" class="on">남은 시간, 남은 곡 수, BPM까지</li><li data-step="1">다음 곡은 내 보관함에서</li></ol>
         <div class="device" dir="ltr">
-          <div class="screen clip-screen" role="img" aria-label="maki 타이머">
-            <img class="still on" src="assets/img/ko-timer-0.webp?v=122" width="786" height="1708" alt="" decoding="async">
-            <img class="still" src="assets/img/ko-timer-1.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="assets/img/ko-timer-p.webp?v=122" data-src="assets/clips/ko-timer.mp4?v=122"></video>
+          <div class="screen clip-screen" role="img" aria-label="maki 타이머: 남은 시간, 남은 곡 수, BPM까지">
+            <img class="still on" src="assets/img/ko-timer-0.webp?v=123" width="786" height="1708" alt="" decoding="async">
+            <img class="still" src="assets/img/ko-timer-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="assets/img/ko-timer-p.webp?v=123" data-src="assets/clips/ko-timer.mp4?v=123"></video>
           </div>
         </div>
           </div>
@@ -164,11 +212,11 @@
           <div class="pin">
         <div class="device" dir="ltr">
           <div class="screen clip-screen" role="img" aria-label="maki 디깅: 매장에서 판을 찍으면 가격과 디지털 음원을 찾아요. 컬렉션과 팔로잉도 여기에 있어요.">
-            <img class="still on" src="assets/img/ko-dig-0.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-dig-1.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-dig-2.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-dig-3.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="assets/img/ko-dig-p.webp?v=122" data-src="assets/clips/ko-dig.mp4?v=122"></video>
+            <img class="still on" src="assets/img/ko-dig-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-dig-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-dig-2.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-dig-3.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="assets/img/ko-dig-p.webp?v=123" data-src="assets/clips/ko-dig.mp4?v=123"></video>
           </div>
         </div>
           </div>
@@ -185,9 +233,9 @@
           <div class="pin">
         <div class="device" dir="ltr">
           <div class="screen clip-screen" role="img" aria-label="maki 일정: 공연과 현지 시간, 이동 여유, 이동 준비를 한곳에서 봐요.">
-            <img class="still on" src="assets/img/ko-schedule-0.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-schedule-1.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="assets/img/ko-schedule-p.webp?v=122" data-src="assets/clips/ko-schedule.mp4?v=122"></video>
+            <img class="still on" src="assets/img/ko-schedule-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-schedule-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="assets/img/ko-schedule-p.webp?v=123" data-src="assets/clips/ko-schedule.mp4?v=123"></video>
           </div>
         </div>
           </div>
@@ -205,12 +253,12 @@
           <ol class="rail rail-mini rail-row rail-cats"><li data-step="0" class="on">DELAY</li><li data-step="1">REVERB</li><li data-step="2">MOD</li><li data-step="3">FILTER</li><li data-step="4">GLITCH</li></ol>
         <div class="device" dir="ltr">
           <div class="screen clip-screen" role="img" aria-label="maki 믹서 · FX: DELAY, REVERB, MOD, FILTER, GLITCH">
-            <img class="still on" src="assets/img/ko-fx-0.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-fx-1.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-fx-2.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-fx-3.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-fx-4.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="assets/img/ko-fx-p.webp?v=122" data-src="assets/clips/ko-fx.mp4?v=122"></video>
+            <img class="still on" src="assets/img/ko-fx-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-fx-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-fx-2.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-fx-3.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-fx-4.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="assets/img/ko-fx-p.webp?v=123" data-src="assets/clips/ko-fx.mp4?v=123"></video>
           </div>
         </div>
           </div>
@@ -228,12 +276,12 @@
           <ol class="rail rail-mini rail-row"><li data-step="0" class="on">녹음</li><li data-step="1">검수</li><li data-step="2">편집</li><li data-step="3">마스터링</li><li data-step="4">업로드</li></ol>
         <div class="device" dir="ltr">
           <div class="screen clip-screen" role="img" aria-label="maki 믹서 · 내 셋: 녹음 → 검수 → 편집 → 마스터링 → 업로드">
-            <img class="still on" src="assets/img/ko-rec-0.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-rec-1.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-rec-2.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-rec-3.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <img class="still" src="assets/img/ko-rec-4.webp?v=122" width="786" height="1708" alt="" loading="lazy" decoding="async">
-            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="assets/img/ko-rec-p.webp?v=122" data-src="assets/clips/ko-rec.mp4?v=122"></video>
+            <img class="still on" src="assets/img/ko-rec-0.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-rec-1.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-rec-2.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-rec-3.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <img class="still" src="assets/img/ko-rec-4.webp?v=123" width="786" height="1708" alt="" loading="lazy" decoding="async">
+            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="assets/img/ko-rec-p.webp?v=123" data-src="assets/clips/ko-rec.mp4?v=123"></video>
           </div>
         </div>
           </div>
@@ -241,9 +289,10 @@
       </div>
     </section>
 
-    <section class="section" id="mixer">
-      <div class="wrap mixer-box reveal">
-        <h2>믹서에 꽂으면<br><em>이펙터이자 녹음기</em></h2>
+    <section class="section mixer" id="mixer">
+      <div class="wrap reveal">
+        <p class="sec-eyebrow">믹서</p>
+        <h2 class="section-title">믹서에 꽂으면<br>이펙터이자 녹음기</h2>
         <ul class="mixer-list">
           <li><b>Allen &amp; Heath Xone:96</b><span>바로 연결</span></li>
           <li><b>Pioneer DJ DJM 시리즈</b><span>설정 후 사용</span></li>
@@ -253,13 +302,13 @@
 
     <section class="section news" id="news">
       <div class="wrap news-box reveal">
-        <h2>출시 소식을 <em>먼저</em></h2>
+        <h2 class="section-title">출시 소식을 먼저</h2>
         <form class="news-form" data-subscribe data-lang="ko" novalidate data-messages="{&quot;ok&quot;: &quot;구독됐어요. 새 소식이 생기면 메일로 알려드릴게요.&quot;, &quot;exists&quot;: &quot;이미 구독 중인 이메일이에요.&quot;, &quot;invalid&quot;: &quot;이메일 주소를 다시 확인해 주세요.&quot;, &quot;consent&quot;: &quot;소식 수신에 동의해야 구독할 수 있어요.&quot;, &quot;error&quot;: &quot;지금은 구독할 수 없어요. 잠시 후 다시 시도하거나 admin@trailmagic.co.kr로 알려주세요.&quot;}">
           <label class="hp" aria-hidden="true">웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="field">
             <label for="email-ko" class="hp">이메일</label>
             <input id="email-ko" type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" required maxlength="254">
-            <button class="btn btn-grad" type="submit">소식 받기</button>
+            <button class="btn-blue" type="submit">소식 받기</button>
           </div>
           <label class="consent">
             <input type="checkbox" name="consent" required>
@@ -272,7 +321,7 @@
 
     <section class="section plans" id="plans">
       <div class="wrap reveal">
-        <h2 class="section-title">무료와 <em>maki Pro</em></h2>
+        <h2 class="section-title">무료와 maki Pro</h2>
         <div class="plan-grid">
           <div class="plan">
             <h3>무료</h3>
@@ -298,17 +347,23 @@
           </div>
         </div>
         <p class="plan-note">평생 이용권은 지금까지의 FX, 녹음, 무대 운영 기능을 그대로 씁니다. 구독은 1.2에서 새로 생긴 기능을 더합니다.</p>
+        <p class="plan-cta"><a class="btn-blue btn-lg" href="https://apps.apple.com/app/id6826535242" rel="noopener">App Store에서 받기</a></p>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap reveal">
+        <h2>오류나 아이디어가 있나요?</h2>
+        <p><a href="mailto:admin@trailmagic.co.kr">admin@trailmagic.co.kr</a>로 보내주세요.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="row">
-        <div class="foot-brand">
-          <a class="brand" href=""><img class="wordmark" src="assets/img/wordmark.svg" alt="maki" width="109" height="38"></a>
-          <p class="slogan">Dig. Play. Record. Share.</p>
-        </div>
+      <p class="legal">© 2026 Trail Magic · 이민규. Allen &amp; Heath와 Xone, Pioneer DJ와 DJM은 각 소유자의 상표이며, maki는 이들 회사와 제휴 관계가 없습니다. App Store, iPhone, iPad, Apple Watch는 Apple Inc.의 상표입니다.</p>
+      <div class="foot-row">
+        <p class="foot-copy">maki · Dig. Play. Record. Share.</p>
         <nav aria-label="사이트 정보">
           <a href="https://maki.trailmagic.co.kr/support/">지원</a>
           <a href="https://maki.trailmagic.co.kr/privacy/">개인정보 처리방침</a>
@@ -316,11 +371,10 @@
           <a href="mailto:admin@trailmagic.co.kr">admin@trailmagic.co.kr</a>
         </nav>
       </div>
-      <p class="legal">© 2026 Trail Magic · 이민규. Allen &amp; Heath와 Xone, Pioneer DJ와 DJM은 각 소유자의 상표이며, maki는 이들 회사와 제휴 관계가 없습니다. App Store, iPhone, iPad, Apple Watch는 Apple Inc.의 상표입니다.</p>
     </div>
   </footer>
 
   <script src="assets/config.js"></script>
-  <script src="assets/next.js?v=122" defer></script>
+  <script src="assets/next.js?v=123" defer></script>
 </body>
 </html>
