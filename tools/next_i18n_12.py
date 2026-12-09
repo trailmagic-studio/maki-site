@@ -325,3 +325,96 @@ def apply(L):  # noqa: F811 — 1.2 copy, then the 12-09 additions
     L["v13"]["trial"] = a["pro"]["pro.sub.trial.month"].replace("%d", "1")
     L["v13"]["line_timer"] = a["line_timer"]
     return L
+
+
+# 12-09 20:20 "아이패드랑 아이폰듀오의 타임테이블 기능과 애플워치 알람 파트도 넣어주세요".
+# stage_h / stage_lede: the stage timetable on iPad and the unfolded iPhone Duo (written here: ko/en directly, 15 by Claude).
+# watch_h: written here the same way. watch_lede: the app's own setting line, Localizable.strings "watch.haptics.detail".
+# (stage_h, stage_lede, watch_h, watch_lede)
+V13B = {
+    "ko": ("하룻밤 라인업을<br><em>한 화면에서</em>",
+           "지금 DJ와 남은 시간, 교대 시각, 다음 DJ, 다음 DJ까지 남은 곡 수까지. 5분 늘리거나 줄이면 뒤 순서가 함께 움직여요.",
+           "끝나기 전에,<br><em>손목을 톡</em>",
+           "마지막 3곡, 마지막 곡, 끝에서 손목을 톡 쳐요. 셋 동안 시계에서 maki를 열어 두세요."),
+    "en": ("The whole night's lineup,<br><em>on one screen</em>",
+           "The DJ on now and their time left, the handover, who's up next and the tracks until then. Add or take 5 minutes and the rest of the night moves with it.",
+           "Before the end,<br><em>a tap on the wrist</em>",
+           "Taps your wrist at the last 3 tracks, the last track and the end. Keep maki open on the watch during the set."),
+    "ja": ("一夜のラインナップを、<br><em>ひとつの<wbr>画面で</em>",
+           "出演中のDJと残り時間、交代時刻、次のDJ、次のDJまでの曲数まで。5分延ばしたり縮めたりすると、後の順番も一緒に動きます。",
+           "終わる前に、<br><em>手首に<wbr>トン</em>",
+           "ラスト3曲・ラスト1曲・終了時に手首をタップします。セット中はウォッチで maki を開いたままにしてください。"),
+    "zh-hans": ("整晚阵容，<br><em>一屏掌握</em>",
+                "正在演出的 DJ 与剩余时间、交接时刻、下一位 DJ，以及距下一位还有几首。加减 5 分钟，后面的顺序会一起调整。",
+                "结束之前，<br><em>手腕轻轻一点</em>",
+                "在最后 3 首、最后一首和结束时轻点手腕。演出期间请在手表上保持 maki 打开。"),
+    "zh-hant": ("整晚陣容，<br><em>一個畫面掌握</em>",
+                "正在演出的 DJ 與剩餘時間、交接時刻、下一位 DJ，以及距下一位還有幾首。加減 5 分鐘，後面的順序會一起調整。",
+                "結束之前，<br><em>手腕輕輕一點</em>",
+                "在最後 3 首、最後一首和結束時輕點手腕。演出期間請在手錶上保持 maki 開啟。"),
+    "fr": ("Toute la soirée,<br><em>sur un seul écran</em>",
+           "Le DJ sur scène et son temps restant, l'heure de relève, le DJ suivant et le nombre de titres d'ici là. Ajoutez ou retirez 5 minutes : la suite de la soirée se décale avec.",
+           "Avant la fin,<br><em>un tapotement au poignet</em>",
+           "Tapote votre poignet aux 3 derniers titres, au dernier titre et à la fin. Gardez maki ouvert sur la montre pendant le set."),
+    "es": ("Todo el line-up de la noche,<br><em>en una pantalla</em>",
+           "El DJ en cabina y su tiempo restante, la hora del relevo, quién sigue y cuántas pistas faltan. Suma o resta 5 minutos y el resto de la noche se mueve con él.",
+           "Antes del final,<br><em>un toque en la muñeca</em>",
+           "Toca tu muñeca en las últimas 3 pistas, la última pista y el final. Deja maki abierto en el reloj durante el set."),
+    "de": ("Das ganze Line-up der Nacht<br><em>auf einem Bildschirm</em>",
+           "Der DJ auf der Bühne und seine Restzeit, der Wechsel, wer als Nächstes spielt und wie viele Tracks bis dahin. 5 Minuten mehr oder weniger, und der Rest der Nacht rückt mit.",
+           "Vor dem Ende<br><em>ein Tippen am Handgelenk</em>",
+           "Tippt bei den letzten 3 Tracks, beim letzten Track und am Ende ans Handgelenk. Lass maki während des Sets auf der Watch geöffnet."),
+    "it": ("Tutta la line-up della notte,<br><em>in un solo schermo</em>",
+           "Il DJ sul palco e il suo tempo rimasto, l'ora del cambio, chi suona dopo e quanti brani mancano. Aggiungi o togli 5 minuti e il resto della serata si sposta di conseguenza.",
+           "Prima della fine,<br><em>un tocco al polso</em>",
+           "Tocca il polso agli ultimi 3 brani, all’ultimo brano e alla fine. Tieni maki aperto sull’orologio durante il set."),
+    "pt-br": ("O line-up da noite inteira<br><em>em uma tela</em>",
+              "O DJ no palco e o tempo que resta, a hora da troca, quem vem a seguir e quantas faixas faltam. Some ou tire 5 minutos e o resto da noite acompanha.",
+              "Antes do fim,<br><em>um toque no pulso</em>",
+              "Toca seu pulso nas últimas 3 faixas, na última faixa e no fim. Deixe o maki aberto no relógio durante o set."),
+    "nl": ("De hele line-up van de nacht<br><em>op één scherm</em>",
+           "De DJ die nu draait en de resterende tijd, de wissel, wie hierna komt en hoeveel tracks tot dan. Vijf minuten erbij of eraf, en de rest van de nacht schuift mee.",
+           "Voor het einde<br><em>een tik op je pols</em>",
+           "Tikt op je pols bij de laatste 3 tracks, de laatste track en het einde. Houd maki open op je watch tijdens de set."),
+    "id": ("Seluruh line-up malam ini<br><em>dalam satu layar</em>",
+           "DJ yang sedang tampil dan sisa waktunya, jam ganti, DJ berikutnya, dan berapa lagu lagi. Tambah atau kurangi 5 menit, urutan berikutnya ikut bergeser.",
+           "Sebelum selesai,<br><em>ketukan di pergelangan</em>",
+           "Mengetuk pergelangan di 3 lagu terakhir, lagu terakhir, dan akhir. Biarkan maki terbuka di jam selama set."),
+    "ms": ("Seluruh barisan malam ini<br><em>dalam satu skrin</em>",
+           "DJ yang sedang beraksi dan baki masanya, masa pertukaran, DJ seterusnya dan berapa lagu lagi. Tambah atau kurangkan 5 minit, susunan seterusnya turut beralih.",
+           "Sebelum tamat,<br><em>ketukan di pergelangan</em>",
+           "Mengetuk pergelangan pada 3 lagu terakhir, lagu terakhir dan penghujung. Biarkan maki terbuka pada jam semasa set."),
+    "vi": ("Cả line-up đêm nay<br><em>trên một màn hình</em>",
+           "DJ đang biểu diễn và thời gian còn lại, giờ đổi lượt, DJ tiếp theo và còn bao nhiêu bài. Thêm hoặc bớt 5 phút, các lượt sau cũng dời theo.",
+           "Trước khi kết thúc,<br><em>một cái chạm ở cổ tay</em>",
+           "Chạm vào cổ tay ở 3 bài cuối, bài cuối và khi kết thúc. Hãy để maki mở trên đồng hồ trong suốt set."),
+    "th": ("ไลน์อัปทั้งคืน<br><em>ในหน้าจอเดียว</em>",
+           "ดีเจที่กำลังเล่นและเวลาที่เหลือ เวลาเปลี่ยนคิว ดีเจคนถัดไป และจำนวนเพลงก่อนถึงคิว เพิ่มหรือลด 5 นาที คิวถัดไปก็เลื่อนตาม",
+           "ก่อนจบเซ็ต<br><em>แตะเบาๆ ที่ข้อมือ</em>",
+           "แตะข้อมือเมื่อเหลือ 3 เพลงสุดท้าย เพลงสุดท้าย และตอนจบ เปิด maki บนนาฬิกาค้างไว้ระหว่างเซ็ต"),
+    "hi": ("पूरी रात का लाइन-अप,<br><em>एक ही स्क्रीन पर</em>",
+           "मंच पर मौजूद DJ और उसका बचा समय, बदलाव का समय, अगला DJ और तब तक कितने ट्रैक। 5 मिनट बढ़ाएँ या घटाएँ, बाकी रात भी साथ खिसक जाती है।",
+           "अंत से पहले,<br><em>कलाई पर एक टैप</em>",
+           "आख़िरी 3 ट्रैक, आख़िरी ट्रैक और अंत पर कलाई पर टैप करता है। सेट के दौरान वॉच पर maki खुला रखें।"),
+    "ar": ("تشكيلة الليلة كلها<br><em>على شاشة واحدة</em>",
+           "الـDJ على المسرح والوقت المتبقي له، وموعد التبديل، ومن التالي، وكم مقطعًا حتى ذلك الحين. أضف 5 دقائق أو أنقصها فتتحرك بقية الليلة معها.",
+           "قبل النهاية،<br><em>نقرة على المعصم</em>",
+           "ينقر على معصمك عند آخر 3 مقاطع وآخر مقطع وعند النهاية. أبقِ maki مفتوحًا على الساعة أثناء العرض."),
+}
+
+# The app's own name for the setting (Localizable.strings "watch.haptics").
+WATCH_NAME = {"ko": "Apple Watch 진동", "en": "Apple Watch taps", "ja": "Apple Watch の振動", "zh-hans": "Apple Watch 振动",
+              "zh-hant": "Apple Watch 震動", "fr": "Tapotements Apple Watch", "es": "Toques en el Apple Watch",
+              "de": "Apple Watch-Tippen", "it": "Tocchi su Apple Watch", "pt-br": "Toques no Apple Watch",
+              "nl": "Tikken op Apple Watch", "id": "Ketukan Apple Watch", "ms": "Ketukan Apple Watch", "vi": "Chạm trên Apple Watch",
+              "th": "การแตะของ Apple Watch", "hi": "Apple Watch टैप", "ar": "نقرات Apple Watch"}
+
+_apply13 = apply
+
+
+def apply(L):  # noqa: F811 — 1.2 copy, 12-09 additions, then the stage timetable and Apple Watch parts
+    _apply13(L)
+    L["v13"].update(zip(("stage_h", "stage_lede", "watch_h", "watch_lede"), V13B[L["code"]]))
+    L["v13"]["watch_name"] = WATCH_NAME[L["code"]]
+    L["v13"]["stage_name"] = APP[APP_CODE.get(L["code"], L["code"])]["pro"]["pro.feature.stage"]
+    return L

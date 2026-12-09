@@ -25,7 +25,7 @@ EMAIL = "admin@trailmagic.co.kr"
 # Google Search Console, URL-prefix property https://maki.trailmagic.co.kr/ (HTML tag method, 12-09)
 GSC_TOKEN = "twocThF5F0uWgzTT3MFUM2d3ta84t_IOLV0FXuJeZZo"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "123"  # cache tail for next.css / next.js, the app screens and clips
+V = "124"  # cache tail for next.css / next.js, the app screens and clips
 
 with open(os.path.join(ROOT, "tools", "clip_steps_12.json"), encoding="utf-8") as _fh:
     CLIP_STEPS = json.load(_fh)  # "<img>-<chapter>": [[start, end], ...] seconds, one per step
@@ -209,6 +209,7 @@ def shots(L):
         names.append(f"clips/{img}-{key}.mp4")
         names += [f"img/{img}-{key}-{k}.webp" for k in ["p"] + list(range(len(CLIP_STEPS[f"{img}-{key}"])))]
     names += [f"img/{img}-{n}.webp" for n in HERO_SHOTS] + [f"img/{img}-{n}.webp" for _, n in HL_SHOTS]
+    names += [f"img/{img}-watch-{i}.webp" for i in (1, 2, 3)]
     return names
 
 
@@ -217,7 +218,8 @@ PLAY = ('<svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path fill
 
 # Stills used outside the chapters (12-09): the hero's three screens and one per highlight card.
 HERO_SHOTS = ("dig-0", "timer-0", "fx-1")
-HL_SHOTS = (("timer", "timer-1"), ("dig", "dig-2"), ("schedule", "schedule-0"), ("fx", "fx-0"), ("rec", "rec-0"))
+HL_SHOTS = (("timer", "timer-1"), ("dig", "dig-2"), ("schedule", "schedule-0"), ("fx", "fx-0"), ("rec", "rec-0"),
+            ("stage", "stage"), ("watch", "watch-2"))
 
 
 def split_h1(h1):
@@ -255,15 +257,19 @@ def highlights(L, r):
     """A carousel of one card per tab (Apple's highlights row): a short line on top, the app screen rising from below."""
     v, x, img = L["v12"], L["v13"], L["img"]
     tabs = v["tabs"]
-    caps = {"timer": x["timer_h"], "dig": v["dig"], "schedule": v["schedule"], "fx": L["f"][3]["h3"], "rec": v["sets"]}
-    names = {"timer": tabs["timer"], "dig": tabs["dig"], "schedule": tabs["schedule"], "fx": "FX", "rec": tabs["sets"]}
+    caps = {"timer": x["timer_h"], "dig": v["dig"], "schedule": v["schedule"], "fx": L["f"][3]["h3"], "rec": v["sets"],
+            "stage": x["stage_h"], "watch": x["watch_h"]}
+    names = {"timer": tabs["timer"], "dig": tabs["dig"], "schedule": tabs["schedule"], "fx": "FX", "rec": tabs["sets"],
+             "stage": "iPad · iPhone Duo", "watch": "Apple Watch"}
+    sizes = {"stage": (1600, 1200, " hl-shot-pad"), "watch": (615, 753, " hl-shot-watch")}
     cards, dots = [], []
     n = len(HL_SHOTS)
     for i, (key, shot) in enumerate(HL_SHOTS):
         cards.append(
             f'          <li class="hl-card hl-{key}" id="hl-{i}" aria-label="{i + 1} / {n}: {e(names[key])}">\n'
             f'            <p class="hl-cap">{plain(caps[key])}</p>\n'
-            f'            <img class="hl-shot" src="{r}assets/img/{img}-{shot}.webp?v={V}" width="786" height="1708" alt="" loading="lazy" decoding="async">\n'
+            f'            <img class="hl-shot{sizes.get(key, (0, 0, ""))[2]}" src="{r}assets/img/{img}-{shot}.webp?v={V}" '
+            f'width="{sizes.get(key, (786,))[0]}" height="{sizes.get(key, (0, 1708))[1]}" alt="" loading="lazy" decoding="async">\n'
             f'          </li>')
         cur = ' aria-current="true"' if i == 0 else ""
         dots.append(f'<button type="button" class="hl-dot{" on" if i == 0 else ""}" aria-label="{e(names[key])}" aria-controls="hl-{i}"{cur}></button>')
@@ -278,6 +284,39 @@ def highlights(L, r):
         <div class="hl-dots">{"".join(dots)}</div>
         <button type="button" class="hl-play" aria-label="{e(x["pause"])}" data-play="{e(x["play"])}" data-pause="{e(x["pause"])}">{PLAY}</button>
       </div>
+    </section>"""
+
+
+
+def extras(L, r):
+    """iPad / iPhone Duo stage timetable and Apple Watch taps (12-09 20:20), Apple-style: a centred head, then the device."""
+    x, img = L["v13"], L["img"]
+    no_em = lambda h: h.replace("<em>", "").replace("</em>", "")
+    watches = "\n".join(
+        f'          <li><figure class="watch"><img src="{r}assets/img/{img}-watch-{i}.webp?v={V}" width="615" height="753" '
+        f'alt="" loading="lazy" decoding="async"></figure></li>' for i in (1, 2, 3))
+    return f"""    <section class="section feature" id="stage" aria-labelledby="stage-title">
+      <div class="wrap feature-head reveal">
+        <p class="sec-eyebrow">iPad · iPhone Duo</p>
+        <h2 class="feature-title" id="stage-title">{no_em(x["stage_h"])}</h2>
+        <p class="feature-lede">{e(x["stage_lede"])}</p>
+        <p class="pro-tag"><span>maki Pro</span>{e(x["stage_name"])}</p>
+      </div>
+      <figure class="tablet reveal" dir="ltr">
+        <img src="{r}assets/img/{img}-stage.webp?v={V}" width="1600" height="1200" alt="maki {e(L["v12"]["tabs"]["schedule"])} · {e(x["stage_name"])}: {html.unescape(plain(x["stage_h"]))}" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section class="section feature" id="watch" aria-labelledby="watch-title">
+      <div class="wrap feature-head reveal">
+        <p class="sec-eyebrow">Apple Watch</p>
+        <h2 class="feature-title" id="watch-title">{no_em(x["watch_h"])}</h2>
+        <p class="feature-lede">{e(x["watch_lede"])}</p>
+        <p class="pro-tag"><span>maki Pro</span>{e(x["watch_name"])}</p>
+      </div>
+      <ul class="watch-row reveal" dir="ltr" aria-label="Apple Watch">
+{watches}
+      </ul>
     </section>"""
 
 
@@ -399,6 +438,8 @@ def page(L):
 {highlights(L, r)}
 
 {story(L, r)}
+
+{extras(L, r)}
 
     <section class="section mixer" id="mixer">
       <div class="wrap reveal">
