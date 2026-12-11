@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "minimum_macos": "15",
+  "architecture": "Apple silicon",
+  "artifact_url": "https://github.com/trailmagic-studio/maki-site/releases/download/desktop-v0.1.0-preview/maki-desktop-0.1.0-macos-arm64-preview.zip",
+  "artifact_sha256": "8d5f92a8623ae2efecb2bfac0d3cdfda4f33bde83d77183687d00c3cac340edb",
+  "artifact_bytes": 3416773,
+  "developer_id_signed": false,
+  "notarized": false
+}
