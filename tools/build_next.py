@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from next_i18n import LANGS  # noqa: E402
 from next_i18n_12 import apply  # noqa: E402
+from mac_preview import home_link as mac_home_link, build as build_mac  # noqa: E402
 
 for _L in LANGS:
     apply(_L)
@@ -25,7 +26,7 @@ EMAIL = "admin@trailmagic.co.kr"
 # Google Search Console, URL-prefix property https://maki.trailmagic.co.kr/ (HTML tag method, 12-09)
 GSC_TOKEN = "twocThF5F0uWgzTT3MFUM2d3ta84t_IOLV0FXuJeZZo"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "124"  # cache tail for next.css / next.js, the app screens and clips
+V = "125"  # cache tail for next.css / next.js, the app screens and clips
 
 with open(os.path.join(ROOT, "tools", "clip_steps_12.json"), encoding="utf-8") as _fh:
     CLIP_STEPS = json.load(_fh)  # "<img>-<chapter>": [[start, end], ...] seconds, one per step
@@ -162,9 +163,10 @@ def story(L, r):
         """Video of one chapter + a still for the end of each step. starts: scroll progress where each step begins."""
         steps = CLIP_STEPS[f"{img}-{key}"]
         data = [[a, b, 1 if i in loops else 0, starts[i]] for i, (a, b) in enumerate(steps)]
+        lazy_attr = ' loading="lazy"'
         stills = "\n".join(
             f'            <img class="still{" on" if i == 0 else ""}" src="{r}assets/img/{img}-{key}-{i}.webp?v={V}" width="786" height="1708" alt=""'
-            f'{" loading=\"lazy\"" if (i or key != "timer") else ""} decoding="async">' for i in range(len(steps)))
+            f'{lazy_attr if (i or key != "timer") else ""} decoding="async">' for i in range(len(steps)))
         video = (f'            <video class="clip" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" '
                  f'poster="{r}assets/img/{img}-{key}-p.webp?v={V}" data-src="{r}assets/clips/{img}-{key}.mp4?v={V}"></video>')
         return stills + "\n" + video, f" data-steps='{json.dumps(data)}'"
@@ -175,7 +177,8 @@ def story(L, r):
                             cap(label(tabs["timer"]) + f"<h2>{v['next']}</h2>" + lede(x["line_timer"]), STARTS["timer"][1], "2")])
     def rail(items, cls):
         """The steps of a chapter as a list; next.js lights the one playing (data-step)."""
-        lis = "".join(f'<li data-step="{i}"{" class=\"on\"" if i == 0 else ""}>{x}</li>' for i, x in enumerate(items))
+        on_attr = ' class="on"'
+        lis = "".join(f'<li data-step="{i}"{on_attr if i == 0 else ""}>{x}</li>' for i, x in enumerate(items))
         return f'<ol class="rail {cls}">{lis}</ol>'
 
     d_in, d_ex = clip("dig", STARTS["dig"])
@@ -232,6 +235,7 @@ def split_h1(h1):
 def hero(L, r):
     """Apple-style hero (12-09): the product on black, its name and one big line, and a buy pill."""
     img, p, x = L["img"], L["v12"]["plans"], L["v13"]
+    mac_href, mac_label = mac_home_link(L["code"], r)
     lead, tag = split_h1(L["h1"])
     shots = "\n".join(
         f'        <div class="hero-ph hero-ph-{pos}"><img src="{r}assets/img/{img}-{name}.webp?v={V}" width="786" height="1708" alt="" decoding="async"></div>'
@@ -244,6 +248,7 @@ def hero(L, r):
         <div class="hero-copy">
           <h1 id="hero-title"><span class="hero-name">maki</span><span class="hero-tag">{tag}</span></h1>
           <p class="hero-sub">{lead}</p>
+          <p class="mac-home-cta"><a href="{mac_href}">{e(mac_label)} <span aria-hidden="true">↗</span></a></p>
         </div>
         <div class="buy">
           <span class="buy-note">{e(p["free_word"])} · maki Pro {e(x["trial"])}</span>
@@ -364,6 +369,7 @@ def plans_section(L):
 def page(L):
     code = L["code"]
     r = rel_root(L)
+    mac_href, mac_label = mac_home_link(code, r)
     redirect = REDIRECT % json.dumps({o["code"]: rel_link(L, o) or "./" for o in LANGS}) if code == "ko" else ""
     url = SITE + L["path"]
     support = f"{SITE}/support/" if code == "ko" else f"{SITE}/en/support/"
@@ -484,6 +490,7 @@ def page(L):
           <a href="{support}">{L["foot_support"]}</a>
           <a href="{privacy}">{L["foot_privacy"]}</a>
           <a href="{STORE}" rel="noopener">App Store</a>
+          <a href="{mac_href}">{e(mac_label)}</a>
           <a href="mailto:{EMAIL}">{EMAIL}</a>
         </nav>
       </div>
@@ -508,7 +515,9 @@ def main():
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(page(L))
         print("wrote", rel)
+    build_mac()
 
 
 if __name__ == "__main__":
     main()
+
