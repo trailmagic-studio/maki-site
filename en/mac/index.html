@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>maki for Mac — Preview download</title>
-  <meta name="description" content="An early maki preview for Apple silicon Mac. Requires macOS 15 or later.">
+  <title>maki Studio — Free Mac beta</title>
+  <meta name="description" content="Organize your tracks and practice a two-deck mix on Mac. Download the free beta for Apple silicon or Intel.">
   <link rel="canonical" href="https://maki.trailmagic.co.kr/en/mac/">
   <link rel="alternate" hreflang="ko" href="https://maki.trailmagic.co.kr/mac/">
   <link rel="alternate" hreflang="en" href="https://maki.trailmagic.co.kr/en/mac/">
@@ -13,8 +13,8 @@
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="maki / Trail Magic">
-  <meta property="og:title" content="maki for Mac — Preview download">
-  <meta property="og:description" content="An early maki preview for Apple silicon Mac. Requires macOS 15 or later.">
+  <meta property="og:title" content="maki Studio — Free Mac beta">
+  <meta property="og:description" content="Organize your tracks and practice a two-deck mix on Mac. Download the free beta for Apple silicon or Intel.">
   <meta property="og:url" content="https://maki.trailmagic.co.kr/en/mac/">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
   <link rel="stylesheet" href="../../assets/next.css?v=125">
@@ -32,9 +32,29 @@
     </div>
   </header>
   <main class="wrap mac-main" id="main">
+    <section class="mac-intro" id="studio-beta" aria-labelledby="studio-title">
+      <p class="mac-eyebrow">Free Mac beta · 0.6.0-beta.1</p>
+      <h1 id="studio-title">maki Studio.</h1>
+      <p class="mac-lede">Pick tracks from your library, rehearse your next set on two decks, or practice your first mix in How to DJ.</p>
+      <p style="margin:28px 0 18px;line-height:1.5">Open About This Mac in the Apple menu. Choose Apple silicon for an Apple M-series chip or Intel for an Intel processor.</p>
+      <div class="mac-download" style="align-items:flex-start"><div><a class="btn-blue btn-lg" href="https://github.com/trailmagic-studio/maki-site/releases/download/studio-v0.6.0-beta.1/maki-Studio-0.6.0-beta.1-mac-arm64.zip" rel="noopener">Download for Apple silicon</a><p style="margin-top:10px">ZIP · 163.8 MB</p></div><div><a class="btn-blue btn-lg" href="https://github.com/trailmagic-studio/maki-site/releases/download/studio-v0.6.0-beta.1/maki-Studio-0.6.0-beta.1-mac-x64.zip" rel="noopener">Download for Intel</a><p style="margin-top:10px">ZIP · 173.2 MB</p></div></div>
+      <details class="mac-checksum"><summary>Check SHA-256 hashes</summary><code>Apple silicon · 1983b9869cbcedf95c69e83842ecf9a72009869e479eff07453dc4406df47601</code><code>Intel · db6f5e2ca035f53ac7d01341cda1afbb5bdfc64b9c3b5f0352f030977fa91f34</code>
+        <a href="https://github.com/trailmagic-studio/maki-site/releases/download/studio-v0.6.0-beta.1/SHA256SUMS-mac-0.6.0-beta.1.txt" rel="noopener">SHA256SUMS · TXT</a>
+      </details>
+      <aside class="mac-notice" aria-labelledby="studio-notice">
+        <h2 id="studio-notice">Before you install</h2>
+        <p>The build targets macOS 13 or later. Compatibility testing on real Macs is still in progress. Try it before relying on it at a gig.</p>
+        <p>This beta lacks Developer ID signing and Apple notarization. Gatekeeper may prevent it from opening. Keep your security settings enabled.</p>
+        <p>Local tools are free without signing in. iPhone subscription linking is in development. If you use your own OpenAI API key, OpenAI may bill your account separately.</p>
+      </aside>
+      <p class="mac-feedback" style="display:flex;gap:14px 26px;flex-wrap:wrap;margin:22px 0 56px;padding-bottom:32px;border-bottom:1px solid var(--line-2)">
+        <a href="mailto:admin@trailmagic.co.kr?subject=maki%20Studio%200.6.0-beta.1">Send beta feedback</a>
+        <a href="#mac-title">View the earlier Mac preview</a>
+      </p>
+    </section>
     <section class="mac-intro" aria-labelledby="mac-title">
       <p class="mac-eyebrow">Mac preview · 0.1.0</p>
-      <h1 id="mac-title">maki for Mac.</h1>
+      <h2 id="mac-title" style="margin-top:14px;font-size:clamp(30px,5vw,46px)">maki for Mac.</h2>
       <p class="mac-lede">An early preview of maki for your Apple silicon Mac.</p>
       <dl class="mac-specs">
         <div><dt>Version</dt><dd>0.1.0</dd></div>
