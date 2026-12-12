@@ -10,12 +10,23 @@ STORE = "https://apps.apple.com/app/id6826535242"
 EMAIL = "admin@trailmagic.co.kr"
 
 HOME_LABELS = {
-    "ko": "Mac용 프리뷰", "en": "Mac preview", "ja": "Macプレビュー版",
-    "zh-hans": "Mac 预览版", "zh-hant": "Mac 預覽版", "fr": "Aperçu pour Mac",
-    "es": "Versión preliminar para Mac", "de": "Mac-Vorschau", "it": "Anteprima per Mac",
-    "pt-br": "Prévia para Mac", "nl": "Preview voor Mac", "id": "Pratinjau Mac",
-    "ms": "Pratonton Mac", "vi": "Bản xem trước cho Mac", "th": "รุ่นพรีวิวสำหรับ Mac",
-    "hi": "Mac प्रीव्यू", "ar": "نسخة معاينة لـ Mac",
+    "ko": "Mac 무료 베타",
+    "en": "Free Mac beta",
+    "ja": "Mac版 無料ベータ",
+    "zh-hans": "Mac 免费测试版",
+    "zh-hant": "Mac 免費測試版",
+    "fr": "Bêta gratuite pour Mac",
+    "es": "Beta gratuita para Mac",
+    "de": "Kostenlose Mac-Beta",
+    "it": "Beta gratuita per Mac",
+    "pt-br": "Beta gratuita para Mac",
+    "nl": "Gratis bèta voor Mac",
+    "id": "Beta gratis untuk Mac",
+    "ms": "Beta percuma untuk Mac",
+    "vi": "Bản beta miễn phí cho Mac",
+    "th": "เวอร์ชันเบต้าฟรีสำหรับ Mac",
+    "hi": "Mac के लिए मुफ़्त बीटा",
+    "ar": "نسخة تجريبية مجانية لـ Mac"
 }
 
 COPY = {
@@ -52,6 +63,15 @@ COPY = {
         "ios": "Get the iPhone and iPad app on the App Store", "support": "Support", "privacy": "Privacy",
     },
 }
+
+
+# MAKI_STUDIO_BETA_0601
+STUDIO_BETA = {
+    "ko": "    <section class=\"mac-intro\" id=\"studio-beta\" aria-labelledby=\"studio-title\">\n      <p class=\"mac-eyebrow\">Mac 무료 베타 · 0.6.0-beta.1</p>\n      <h1 id=\"studio-title\">maki Studio.</h1>\n      <p class=\"mac-lede\">보관함에서 곡을 고르고 두 덱으로 다음 셋을 준비하세요. How to DJ에서 첫 믹스도 연습할 수 있습니다.</p>\n      <p style=\"margin:28px 0 18px;line-height:1.5\"> 메뉴의 ‘이 Mac에 관하여’에서 칩이 Apple M 시리즈면 Apple silicon을, 프로세서가 Intel이면 Intel을 선택하세요.</p>\n      <div class=\"mac-download\" style=\"align-items:flex-start\"><div><a class=\"btn-blue btn-lg\" href=\"https://github.com/trailmagic-studio/maki-site/releases/download/studio-v0.6.0-beta.1/maki-Studio-0.6.0-beta.1-mac-arm64.zip\" rel=\"noopener\">Apple silicon용 다운로드</a><p style=\"margin-top:10px\">ZIP · 163.8 MB</p></div><div><a class=\"btn-blue btn-lg\" href=\"https://github.com/trailmagic-studio/maki-site/releases/download/studio-v0.6.0-beta.1/maki-Studio-0.6.0-beta.1-mac-x64.zip\" rel=\"noopener\">Intel용 다운로드</a><p style=\"margin-top:10px\">ZIP · 173.2 MB</p></div></div>\n      <details class=\"mac-checksum\"><summary>파일별 SHA-256 확인</summary><code>Apple silicon · 1983b9869cbcedf95c69e83842ecf9a72009869e479eff07453dc4406df47601</code><code>Intel · db6f5e2ca035f53ac7d01341cda1afbb5bdfc64b9c3b5f0352f030977fa91f34</code>\n        <a href=\"https://github.com/trailmagic-studio/maki-site/releases/download/studio-v0.6.0-beta.1/SHA256SUMS-mac-0.6.0-beta.1.txt\" rel=\"noopener\">SHA256SUMS · TXT</a>\n      </details>\n      <aside class=\"mac-notice\" aria-labelledby=\"studio-notice\">\n        <h2 id=\"studio-notice\">설치 전 확인해 주세요</h2>\n        <p>설치 대상은 macOS 13 이상입니다. 실제 Mac에서의 호환성 검증은 진행 중입니다. 공연 전에 별도로 테스트해 주세요.</p>\n        <p>개발자 ID 서명과 Apple 공증을 거치지 않아 Gatekeeper가 실행을 차단할 수 있습니다. 보안 설정은 그대로 유지하세요.</p>\n        <p>로그인이나 결제 없이 로컬 기능을 사용할 수 있습니다. iPhone 구독 연동은 준비 중입니다. 개인 OpenAI API 키로 AI를 사용하면 해당 계정에 사용료가 따로 청구될 수 있습니다.</p>\n      </aside>\n      <p class=\"mac-feedback\" style=\"display:flex;gap:14px 26px;flex-wrap:wrap;margin:22px 0 56px;padding-bottom:32px;border-bottom:1px solid var(--line-2)\">\n        <a href=\"mailto:admin@trailmagic.co.kr?subject=maki%20Studio%200.6.0-beta.1\">베타 의견과 오류 제보</a>\n        <a href=\"#mac-title\">기존 Mac 프리뷰 보기</a>\n      </p>\n    </section>",
+    "en": "    <section class=\"mac-intro\" id=\"studio-beta\" aria-labelledby=\"studio-title\">\n      <p class=\"mac-eyebrow\">Free Mac beta · 0.6.0-beta.1</p>\n      <h1 id=\"studio-title\">maki Studio.</h1>\n      <p class=\"mac-lede\">Pick tracks from your library, rehearse your next set on two decks, or practice your first mix in How to DJ.</p>\n      <p style=\"margin:28px 0 18px;line-height:1.5\">Open About This Mac in the Apple menu. Choose Apple silicon for an Apple M-series chip or Intel for an Intel processor.</p>\n      <div class=\"mac-download\" style=\"align-items:flex-start\"><div><a class=\"btn-blue btn-lg\" href=\"https://github.com/trailmagic-studio/maki-site/releases/download/studio-v0.6.0-beta.1/maki-Studio-0.6.0-beta.1-mac-arm64.zip\" rel=\"noopener\">Download for Apple silicon</a><p style=\"margin-top:10px\">ZIP · 163.8 MB</p></div><div><a class=\"btn-blue btn-lg\" href=\"https://github.com/trailmagic-studio/maki-site/releases/download/studio-v0.6.0-beta.1/maki-Studio-0.6.0-beta.1-mac-x64.zip\" rel=\"noopener\">Download for Intel</a><p style=\"margin-top:10px\">ZIP · 173.2 MB</p></div></div>\n      <details class=\"mac-checksum\"><summary>Check SHA-256 hashes</summary><code>Apple silicon · 1983b9869cbcedf95c69e83842ecf9a72009869e479eff07453dc4406df47601</code><code>Intel · db6f5e2ca035f53ac7d01341cda1afbb5bdfc64b9c3b5f0352f030977fa91f34</code>\n        <a href=\"https://github.com/trailmagic-studio/maki-site/releases/download/studio-v0.6.0-beta.1/SHA256SUMS-mac-0.6.0-beta.1.txt\" rel=\"noopener\">SHA256SUMS · TXT</a>\n      </details>\n      <aside class=\"mac-notice\" aria-labelledby=\"studio-notice\">\n        <h2 id=\"studio-notice\">Before you install</h2>\n        <p>The build targets macOS 13 or later. Compatibility testing on real Macs is still in progress. Try it before relying on it at a gig.</p>\n        <p>This beta lacks Developer ID signing and Apple notarization. Gatekeeper may prevent it from opening. Keep your security settings enabled.</p>\n        <p>Local tools are free without signing in. iPhone subscription linking is in development. If you use your own OpenAI API key, OpenAI may bill your account separately.</p>\n      </aside>\n      <p class=\"mac-feedback\" style=\"display:flex;gap:14px 26px;flex-wrap:wrap;margin:22px 0 56px;padding-bottom:32px;border-bottom:1px solid var(--line-2)\">\n        <a href=\"mailto:admin@trailmagic.co.kr?subject=maki%20Studio%200.6.0-beta.1\">Send beta feedback</a>\n        <a href=\"#mac-title\">View the earlier Mac preview</a>\n      </p>\n    </section>"
+}
+COPY["ko"].update({"title": "maki Studio — Mac 무료 베타 다운로드", "description": "Mac에서 내 곡을 정리하고 두 덱으로 믹스를 연습하세요. Apple silicon과 Intel용 무료 베타를 제공합니다."})
+COPY["en"].update({"title": "maki Studio — Free Mac beta", "description": "Organize your tracks and practice a two-deck mix on Mac. Download the free beta for Apple silicon or Intel."})
 
 
 def release_metadata():
@@ -135,9 +155,10 @@ def page(language, release):
     </div>
   </header>
   <main class="wrap mac-main" id="main">
+{STUDIO_BETA[language]}
     <section class="mac-intro" aria-labelledby="mac-title">
       <p class="mac-eyebrow">{escape(c["eyebrow"])} · {version}</p>
-      <h1 id="mac-title">maki for Mac.</h1>
+      <h2 id="mac-title" style="margin-top:14px;font-size:clamp(30px,5vw,46px)">maki for Mac.</h2>
       <p class="mac-lede">{escape(c["lede"])}</p>
       <dl class="mac-specs">
         <div><dt>{escape(c["version"])}</dt><dd>{version}</dd></div>
