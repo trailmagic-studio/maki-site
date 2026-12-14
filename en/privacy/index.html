@@ -55,6 +55,7 @@
           <a href="#mic">Microphone &amp; Shazam</a>
           <a href="#mixer">Mixer, recording &amp; post-production</a>
           <a href="#dig">Digging</a>
+          <a href="#dj-ai">DJ AI Agent</a>
           <a href="#schedule">Schedule &amp; my info</a>
           <a href="#location">Location &amp; weather</a>
           <a href="#pro">Subscription, purchase &amp; trial</a>
@@ -71,7 +72,7 @@
           <div><b>Operator &amp; privacy contact</b><span>Trail Magic · Minkyu Lee · admin@trailmagic.co.kr</span></div>
           <a class="btn btn-ghost" href="mailto:admin@trailmagic.co.kr?subject=maki%20privacy">Contact</a>
         </div>
-        <p class="meta">Effective 7 December 2026 · previous version 2 December 2026. This revision adds digging, schedule, post-production, Mixcloud upload and subscription from app version 1.2, the relay server (including how photo recognition checks a subscription and the device), and a list of outside services. Anything marked "from 1.2" applies from app version 1.2. The app descriptions are based on a review of the iOS 1.0.2 code with later features added; the 1.2 parts are based on the 1.2 development code as of 7 December 2026. The Korean version is the original; if the two differ, the Korean version applies.</p>
+        <p class="meta">Effective 14 December 2026 · previous version 7 December 2026. Added DJ AI Agent and optional analytics for app version 1.2.3 and later.</p>
 
         <h2 id="summary">Summary</h2>
         <ul>
@@ -129,6 +130,12 @@
         <p>Release lists for the artists and labels you follow come from Discogs. For gigs nearby, the names and country codes of your home city (from your details) and of the cities in your schedule, with date ranges, are sent to Ticketmaster (United States) to get music events; the ones matching names you follow are picked on the device. The names you follow are never sent to Ticketmaster. The lists are fetched once a day, or when the places change (<a href="https://privacy.ticketmaster.com/" rel="noopener">Ticketmaster privacy policy</a>).</p>
         <h3>rekordbox import</h3>
         <p>A rekordbox XML file you choose is read on the device, and only the track list is stored there. The file is never sent anywhere.</p>
+
+        <h2 id="dj-ai">DJ AI Agent and optional analytics (from 1.2.3)</h2>
+        <p>You can skip the introduction. Your role, preferred sound and goal stay on this device to suggest a first question. Edit them in a new chat or delete them in AI Privacy. These preferences are not automatically added to AI requests or sent to the operator. They can appear in a suggested question you choose to send.</p>
+        <p>With your permission, your question, up to six recent AI messages, dates and time zone go through the maki relay on Supabase to OpenAI for replies. Details you type, including names and locations, may be included. Saved schedules, contacts, your track library and audio are not automatically attached. The relay checks Apple-signed app transaction information for access. An explicit MixesDB search sends the artist and title through the relay to MixesDB. RA links open when you select them.</p>
+        <p>The app clears chat when you leave the AI screen. maki does not save transcripts in its database and requests responses with storage turned off. Providers may retain security or abuse prevention records under their own policies. Processing may occur abroad. Network requests involve IP addresses and connection times. See <a href="https://platform.openai.com/docs/guides/your-data">OpenAI data controls</a> and <a href="https://supabase.com/privacy">Supabase privacy</a>. Withdraw AI consent in AI Privacy to stop future requests. This does not delete information already sent to providers.</p>
+        <p>Optional analytics for product improvement are off by default. Enable separately in AI Privacy to send only on-device topic or error codes through a separate endpoint. Analytics payloads exclude messages, preferences, user IDs and signed transactions. Counts are grouped by week starting Monday in Korea. With each update, totals older than the current and preceding 12 weeks are removed. The weekly operator email omits categories below five events and overall totals. Turn off to stop future contributions. Individual contributions cannot be isolated and deleted from totals.</p>
 
         <h2 id="schedule">Schedule and my info (from 1.2)</h2>
         <p>Gigs (name, venue, city, country, time zone, set times, travel and preparation time, status and notes) and your details (passport nationalities, passport expiry date, home country and city) are stored only on your device. maki never asks for your passport number.</p>
